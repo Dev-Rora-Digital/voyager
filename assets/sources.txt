@@ -15,3 +15,7 @@ seafair.jpg               <- https://static.wixstatic.com/media/416ad0_f3fbb1772
 independence-day.jpg      <- https://static.wixstatic.com/media/416ad0_24e21dc3133d4a91a1604dfa5ce774e7~mv2.jpeg
 misty-fjord-ak.jpg        <- https://static.wixstatic.com/media/416ad0_ee660326b9194a049280192fa52905ce~mv2.jpeg
 bc-sunrise.jpg            <- https://static.wixstatic.com/media/416ad0_30b32c7f5ed74d5593c68e14fb52b00f~mv2.jpeg
+# Stills and crops made from the files above
+foredeck, sunpad, lounge, upper-deck, deck-bar, chart, stateroom, pilothouse, wake (.jpg)  <- frames from hero.mp4
+stern.jpg                 <- crop of guests-on-deck.jpg
+vessel.webp, vessel-small.webp  <- vessel.png, trimmed
