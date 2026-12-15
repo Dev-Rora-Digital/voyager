@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guest portal | Voyager</title>
+<meta name="description" content="A sample of the Voyager guest portal: to-dos, itinerary, guests, preferences and spending for one charter.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c2427">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{color-scheme:light;--ink:#0c2427;--quiet:#3f5f62;--line:#c3d5d0;--panel:#f8fbfa;--teal:#1f6263;--ring:#0c2427;scrollbar-color:#8fb0aa #e6efec;accent-color:var(--teal)}
+html{scroll-padding-top:88px}
+body{background:#e6efec;color:var(--ink);font-size:16px}
+h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:700;letter-spacing:0;line-height:1.3}
+h2{font-size:20px}h3{font-size:18px}
+header{--ring:var(--coral);position:sticky;color:var(--foam);background:var(--deep)}
+header .bar{height:64px}
+header .back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+header .back:hover{text-decoration:underline}
+.sample{padding:10px var(--gut);background:#cfe0db;font-size:15px}
+/* this voyage */
+.trip{--ring:var(--coral);padding-block:32px;background:var(--water);color:var(--foam);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
+.trip h1{font-size:40px;line-height:1.15;letter-spacing:0}
+.trip p{color:#cfe1dd}
+.trip .days{text-align:right;font-size:16px}
+.trip .days b{display:block;font:400 56px/1 Marcellus,serif;color:var(--foam);font-variant-numeric:lining-nums}
+/* frame */
+.desk{display:grid;grid-template-columns:190px minmax(0,1fr);gap:32px;padding:28px var(--gut) 64px}
+.tabs{position:sticky;top:88px;align-self:start;display:grid;gap:2px}
+.tabs a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;text-decoration:none;font-weight:600;color:var(--quiet)}
+.tabs a:hover{background:#d8e6e2;color:var(--ink)}
+.tabs a[aria-current]{background:var(--ink);color:var(--foam)}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.panel{padding:24px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.wide{grid-column:1/-1}
+.panel>.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin:0 0 16px}
+.quiet{color:var(--quiet)}
+/* to do */
+.todo li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;border-top:1px solid var(--line)}
+.todo label{display:flex;gap:14px;align-items:center;min-height:56px;padding:8px 0;font-weight:600;cursor:pointer}
+.todo input{width:22px;height:22px;margin:0;flex:none;cursor:pointer}
+.todo span.due{color:var(--quiet);white-space:nowrap}
+.todo .late{color:#9c2f12;font-weight:700}
+.todo li:has(:checked) label{color:var(--quiet);font-weight:500;text-decoration:line-through}
+/* itinerary */
+.days-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days-row button{min-height:64px;padding:8px 4px;border-radius:6px;border:1px solid var(--line);background:#fff;font-weight:600;line-height:1.3;transition:background .18s,color .18s}
+.days-row small{display:block;font-size:14px;font-weight:500;color:var(--quiet)}
+.days-row button:hover{border-color:var(--teal)}
+.days-row button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--foam)}
+.days-row button[aria-pressed=true] small{color:#cfe1dd}
+.day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px;align-items:start}
+.day img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.day h3{font-size:22px}
+.day dl{margin:14px 0 0}
+.day dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.day dt{color:var(--quiet)}.day dd{margin:0;font-weight:500}
+/* guests */
+.who li{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;padding:11px 0;border-top:1px solid var(--line)}
+.who b{display:block}.who small{font-size:15px;color:var(--quiet)}
+.state{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;color:#1d5a45}
+.state.need{color:#9c2f12}.state .icon{width:18px;height:18px;stroke-width:2.2}
+/* spending */
+.spend{font-size:16px}.spend strong{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:16px;margin-top:18px}
+.bars .name{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;font-weight:600}
+.bars .name span{font-weight:500;color:var(--quiet);font-variant-numeric:tabular-nums}
+.meter{height:10px;border-radius:4px;background:#cddfda}
+.meter i{display:block;height:100%;border-radius:4px;background:var(--teal)}
+/* preferences */
+.prefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.prefs label{display:grid;gap:6px;font-weight:600;align-content:start}
+.prefs select,.prefs textarea{width:100%;min-height:48px;padding:11px 13px;font:16px/1.4 Manrope,sans-serif;color:var(--ink);background:#fff;border:1px solid #6f8f8c;border-radius:6px}
+.prefs textarea{min-height:96px;resize:vertical}
+.prefs ::placeholder{color:#55716f;opacity:1}
+.save{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.save .btn{background:var(--ink);color:var(--foam);min-height:48px}
+.save .btn:hover{background:#17454a}
+.crew{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px}
+.crew div:last-child{display:flex;flex-wrap:wrap;gap:4px 24px}
+.crew a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:1020px){
+ .desk{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:0}
+ .tabs{top:64px;z-index:5;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding:10px var(--gut);background:#e6efec;border-bottom:1px solid var(--line)}
+ .tabs::-webkit-scrollbar{display:none}.tabs a{flex:none}
+ html{scroll-padding-top:148px}
+}
+@media(max-width:760px){
+ .work{grid-template-columns:minmax(0,1fr);gap:14px}.panel{padding:20px 18px}
+ .trip{grid-template-columns:minmax(0,1fr);padding-block:24px}.trip h1{font-size:32px}
+ .trip .days{text-align:left}.trip .days b{display:inline;font-size:40px;margin-right:8px}
+ .day{grid-template-columns:minmax(0,1fr)}
+ .days-row{display:flex;overflow-x:auto;margin-inline:-18px;padding:4px 18px;scrollbar-width:none}.days-row::-webkit-scrollbar{display:none}
+ .days-row button{flex:0 0 76px}
+ .todo li{grid-template-columns:minmax(0,1fr)}.todo label{padding-bottom:0;min-height:44px}.todo span.due{padding:0 0 12px 36px}
+ .prefs{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-need" viewBox="0 0 24 24"><path d="M12 6v7M12 17.5v.1"/><circle cx="12" cy="12" r="10"/></symbol>
+</svg>
+
+<header>
+ <nav class="bar" aria-label="Main"><a class="logo" href="index.html" aria-label="Voyager home"><img src="assets/logo.png" alt="" width="34" height="34">VOYAGER</a><a class="back" href="index.html">Back to site</a></nav>
+</header>
+
+<main>
+<p class="sample"><b>Sample voyage.</b> The names, dates and amounts here are made up. Changes are saved only in this browser.</p>
+<section class="trip">
+ <div><h1>San Juan Islands and Victoria</h1><p><span id="when"></span>, 6 guests, three staterooms</p></div>
+ <p class="days" id="count"></p>
+</section>
+
+<div class="desk">
+ <nav class="tabs" id="tabs" aria-label="Your voyage"><a href="#todo">To do</a><a href="#itinerary">Itinerary</a><a href="#guests">Guests</a><a href="#spending">Spending</a><a href="#preferences">Preferences</a></nav>
+ <div class="work">
+  <section class="panel wide" id="todo" aria-labelledby="h-todo"><div class="top"><h2 id="h-todo">To do before you sail</h2><p class="quiet" id="left" role="status"></p></div><ul class="todo" id="tasks"></ul></section>
+
+  <section class="panel wide" id="itinerary" aria-labelledby="h-it"><div class="top"><h2 id="h-it">Itinerary</h2><p class="quiet">Draft. The captain may adjust it for weather and tides.</p></div>
+   <div class="days-row" id="days" role="group" aria-label="Days"></div>
+   <div class="day" id="day" aria-live="polite"><div><h3></h3><p class="quiet"></p><dl></dl></div><img src="assets/bell-harbor.jpg" alt="" width="1600" height="900"></div>
+  </section>
+
+  <section class="panel" id="guests" aria-labelledby="h-g"><div class="top"><h2 id="h-g">Guests</h2><p class="quiet" id="ready"></p></div><ul class="who" id="people"></ul></section>
+
+  <section class="panel" id="spending" aria-labelledby="h-s"><div class="top"><h2 id="h-s">Provisioning allowance</h2></div><p class="spend" id="spent"></p><div class="bars" id="bars"></div></section>
+
+  <section class="panel wide" id="preferences" aria-labelledby="h-p"><div class="top"><h2 id="h-p">Preferences</h2><p class="quiet">The crew plans meals and days around these.</p></div>
+   <form class="prefs" id="prefs">
+    <label>Pace<select name="pace"><option>A little of everything</option><option>Out and active most days</option><option>Slow, with plenty of time on deck</option></select></label>
+    <label>Breakfast<select name="breakfast"><option>Whenever we wake up</option><option>Together at 8:00</option><option>Together at 9:30</option></select></label>
+    <label>Food and allergies<textarea name="food" placeholder="Allergies, diets, favorite dishes"></textarea></label>
+    <label>Celebrating anything?<textarea name="party" placeholder="Birthdays, anniversaries, surprises to keep quiet about"></textarea></label>
+    <div class="save wide"><button class="btn" type="submit">Save preferences</button><p id="saved" role="status"></p></div>
+   </form>
+  </section>
+
+  <section class="panel wide crew" aria-labelledby="h-c"><div><h2 id="h-c">Questions about your trip?</h2><p class="quiet">Your charter team is a call or an email away.</p></div><div><a href="tel:+12068090980">(206) 809-0980</a><a href="mailto:info@voyagersuperyacht.com">info@voyagersuperyacht.com</a></div></section>
+ </div>
+</div>
+</main>
+
+<script>
+{
+/* sample data: replace these lists with the charter's own records once there is a login and a database */
+const start=new Date(2027,6,10);
+const tasks=[
+ {k:'sign',t:'Sign the charter agreement',due:[2026,11,1],done:true},
+ {k:'deposit',t:'Pay the deposit',due:[2026,11,8],done:true},
+ {k:'prefs',t:'Fill in your preferences',due:[2027,2,1]},
+ {k:'pass',t:'Confirm passports for Mateo and June',due:[2027,3,15]},
+ {k:'route',t:'Approve the itinerary',due:[2027,4,1]},
+ {k:'balance',t:'Pay the balance and allowance',due:[2027,5,10]}];
+const days=[
+ {n:'Seattle',img:'bell-harbor',alt:'Seattle’s skyline and Bell Harbor Marina at dusk',p:'Board at Lake Union and settle in before the Ballard Locks.',d:{Afternoon:'Through the locks to Elliott Bay',Evening:'Welcome dinner with the skyline',Overnight:'Bell Harbor Marina'}},
+ {n:'Port Townsend',img:'lounge',alt:'Main salon with panoramic windows',p:'North through Puget Sound to a Victorian harbor town.',d:{Morning:'Breakfast under way',Afternoon:'Galleries, or the trails at Fort Worden',Overnight:'Port Townsend'}},
+ {n:'Roche Harbor',img:'wake',alt:'Voyager between forested shores',p:'Across the strait to San Juan Island, watching for orcas.',d:{Morning:'Whale watching on the way',Afternoon:'Kayaks or the resort spa',Overnight:'Roche Harbor'}},
+ {n:'Sucia Island',img:'hero-poster',alt:'Voyager at anchor beneath a forested shore',p:'A marine park with no ferry, and a quiet day at anchor.',d:{Morning:'Hike the island trails',Afternoon:'Paddleboards and the beach club',Overnight:'At anchor'}},
+ {n:'Victoria',img:'onboard',alt:'A guest with a glass of wine on deck, a harbor behind',p:'Clear Canadian customs, then the Inner Harbour on foot.',d:{Morning:'Customs. Have passports ready',Afternoon:'Royal BC Museum, or tea at the Empress',Overnight:'Inner Harbour'}},
+ {n:'Brentwood Bay',img:'deck-bar',alt:'Wine and glasses on the upper deck',p:'An afternoon at The Butchart Gardens.',d:{Morning:'Short cruise around the peninsula',Afternoon:'The Butchart Gardens',Evening:'Chef’s dinner on deck',Overnight:'Brentwood Bay'}},
+ {n:'Friday Harbor',img:'upper-deck',alt:'Upper deck with bar and sofas',p:'Back into the United States, and home by seaplane.',d:{Morning:'Clear U.S. customs',Midday:'Farewell lunch in Friday Harbor',Afternoon:'Seaplane to Seattle'}}];
+const guests=[['Avery Quinn','Lead guest',1],['Rowan Quinn','Vegetarian',1],['Sam Okafor','No allergies',1],['Priya Nair','Nut allergy',1],['Mateo Silva','No allergies',0],['June Park','Pescatarian',0]];
+const budget=[['Fuel',6000,0],['Food and drink',5400,2100],['Excursions',3600,2900],['Harbor fees',1800,600],['Seaplane and transfers',1200,1200]];
+
+const $=id=>document.getElementById(id),usd=n=>'$'+n.toLocaleString('en-US');
+const fmt=(d,o)=>d.toLocaleDateString('en-US',o),plus=n=>new Date(start.getFullYear(),start.getMonth(),start.getDate()+n);
+/* private windows can refuse storage; the page still works, it just forgets */
+const load=k=>{try{return JSON.parse(localStorage.getItem('voyager-'+k))||{}}catch{return {}}};
+const keep=(k,v)=>{try{localStorage.setItem('voyager-'+k,JSON.stringify(v));return true}catch{return false}};
+const today=new Date();today.setHours(0,0,0,0);
+
+/* this voyage */
+$('when').textContent=`${fmt(start,{month:'long',day:'numeric'})} to ${fmt(plus(6),{day:'numeric'})}, ${start.getFullYear()}`;
+const n=Math.round((start-today)/864e5);
+$('count').innerHTML=n>0?`<b>${n}</b>${n===1?'day':'days'} until you sail`:n>-7?`<b>Day ${1-n}</b>of your voyage`:'Welcome home. We hope to see you again.';
+
+/* to do */
+const ticks=load('tasks'),isDone=t=>ticks[t.k]??!!t.done;
+$('tasks').innerHTML=tasks.map(t=>`<li><label><input type="checkbox" data-k="${t.k}"${isDone(t)?' checked':''}>${t.t}</label><span class="due"></span></li>`).join('');
+const boxes=[...$('tasks').querySelectorAll('input')];
+const tally=()=>{boxes.forEach((b,i)=>{const due=new Date(...tasks[i].due),late=!b.checked&&due<today,s=b.closest('li').querySelector('.due');
+  s.textContent=b.checked?'Done':`${late?'Overdue, was due':'Due'} ${fmt(due,{month:'short',day:'numeric',year:'numeric'})}`;s.classList.toggle('late',late)});
+ const left=boxes.filter(b=>!b.checked).length;$('left').textContent=left?`${left} left of ${boxes.length}`:'All done. See you on board.'};
+const tick=(k,on)=>{ticks[k]=on;boxes.find(b=>b.dataset.k===k).checked=on;keep('tasks',ticks);tally()};
+$('tasks').addEventListener('change',e=>tick(e.target.dataset.k,e.target.checked));tally();
+
+/* itinerary */
+$('days').innerHTML=days.map((d,i)=>`<button aria-label="Day ${i+1}, ${fmt(plus(i),{weekday:'long',month:'long',day:'numeric'})}, ${d.n}"><small>${fmt(plus(i),{weekday:'short'})}</small>${fmt(plus(i),{month:'short',day:'numeric'})}</button>`).join('');
+const tabs=[...$('days').children];
+const open=i=>{const d=days[i],box=$('day'),img=box.querySelector('img');tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ box.querySelector('h3').textContent=d.n;box.querySelector('p').textContent=d.p;img.src=`assets/${d.img}.jpg`;img.alt=d.alt;
+ box.querySelector('dl').innerHTML=Object.entries(d.d).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')};
+tabs.forEach((b,i)=>b.addEventListener('click',()=>open(i)));open(n<=0&&n>-7?-n:0);
+
+/* guests */
+$('people').innerHTML=guests.map(([a,b,ok])=>`<li><span><b>${a}</b><small>${b}</small></span><span class="state${ok?'':' need'}"><svg class="icon" aria-hidden="true"><use href="#i-${ok?'ok':'need'}"/></svg>${ok?'Passport ready':'Passport needed'}</span></li>`).join('');
+$('ready').textContent=`${guests.filter(g=>g[2]).length} of ${guests.length} ready`;
+
+/* spending: bar length is the share of that line's own plan already committed */
+const sum=i=>budget.reduce((t,b)=>t+b[i],0);
+$('spent').innerHTML=`<strong>${usd(sum(2))}</strong> committed of ${usd(sum(1))}`;
+$('bars').innerHTML=budget.map(([a,all,used])=>`<div><div class="name">${a}<span>${usd(used)} of ${usd(all)}</span></div><div class="meter" aria-hidden="true"><i style="width:${used/all*100}%"></i></div></div>`).join('');
+
+/* preferences */
+const form=$('prefs'),had=load('prefs');
+Object.entries(had).forEach(([k,v])=>{if(form.elements[k])form.elements[k].value=v});
+form.addEventListener('submit',e=>{e.preventDefault();const ok=keep('prefs',Object.fromEntries(new FormData(form)));
+ if(ok)tick('prefs',true);$('saved').textContent=ok?'Saved in this browser.':'This browser is blocking storage, so your preferences could not be saved.'});
+form.addEventListener('input',()=>{$('saved').textContent=''});
+
+/* show which part you are in */
+const links=[...$('tabs').children],parts=links.map(l=>document.querySelector(l.hash));
+const where=()=>{const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+ /* guests and spending sit side by side: take the one that was asked for, else the first in the row */
+ const tops=parts.map(p=>Math.round(p.getBoundingClientRect().top)),row=tops.findLast(t=>t<innerHeight*.35),asked=links.findIndex(l=>l.hash===location.hash);
+ const i=end?parts.length-1:asked>=0&&tops[asked]===row?asked:Math.max(0,tops.indexOf(row));
+ links.forEach((l,j)=>j===i?l.setAttribute('aria-current','location'):l.removeAttribute('aria-current'))};
+addEventListener('scroll',where,{passive:true});addEventListener('hashchange',where);where();
+}
+</script>
+</body>
+</html>

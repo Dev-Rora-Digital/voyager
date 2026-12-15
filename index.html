@@ -11,75 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <style>
-:root{color-scheme:dark;
---deep:#0c2427;--water:#12383d;--sky:#2b6a6a;--mist:#dbe9e5;--coral:#ff8a65;--foam:#eef6f3;--soft:#a9c8c3;
---ring:var(--coral);--gut:max(5vw,18px,(100% - 1240px)/2);--pad:clamp(72px,10vw,136px);--ease:cubic-bezier(.16,1,.3,1);
-scrollbar-color:#3d6b6e var(--deep);accent-color:var(--coral)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-html:has(dialog[open]){overflow:hidden}
-body{margin:0;background:var(--deep);color:var(--foam);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-::selection{background:var(--coral);color:var(--deep)}
-:focus-visible{outline:3px solid var(--ring);outline-offset:4px;border-radius:4px}
-img,svg{display:block;max-width:100%}
-a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
-h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}
-ul{list-style:none}
-h1,h2,h3,.say{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.06;text-wrap:balance}
-h1{font-size:clamp(46px,7.6vw,96px);letter-spacing:-.015em}
-h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.01em}
-h3{font-size:clamp(26px,2.6vw,34px)}
-p{text-wrap:pretty}
-.lede{color:var(--soft);font-size:clamp(17px,1.5vw,19px);max-width:52ch}
-section,footer{position:relative;padding:var(--pad) var(--gut)}
-.head{display:grid;gap:16px;margin-bottom:clamp(32px,4.5vw,60px)}
-.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--coral);color:var(--deep);font:700 16px/1.2 Manrope,sans-serif;text-decoration:none;white-space:nowrap;transition:background .25s,transform .35s var(--ease)}
-.btn .icon{transition:transform .35s var(--ease)}
-.btn:active{transform:scale(.97)}
-@media(hover:hover){.btn:hover{background:#ffa384}.btn:hover .icon{transform:translateX(4px)}}
-
-/* the voyage sentence: shared by the hero and the reservation form */
-.say{font-size:clamp(25px,3vw,38px);line-height:1.5;text-wrap:wrap}
-
-.say select,.say input{font:inherit;color:inherit;background:transparent;border:0;border-bottom:2px solid var(--coral);border-radius:0;padding:0 0 2px;max-width:100%;min-height:44px;cursor:pointer}
-.say select{appearance:none;field-sizing:content;padding-right:1.05em;text-overflow:ellipsis;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff8a65' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") right .1em center/.65em no-repeat}
-.say option,.say optgroup{font:16px Manrope,sans-serif;background:var(--deep);color:var(--foam)}
-
-/* header */
-header{position:fixed;inset:0 0 auto;z-index:20;transition:background .35s}
-header.solid{background:rgba(12,36,39,.96)}
-.bar{display:flex;align-items:center;gap:clamp(16px,2.2vw,30px);height:72px;padding-inline:var(--gut)}
-.logo{font:400 23px Marcellus,serif;letter-spacing:.08em;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto}
-.logo img{width:34px;height:34px;flex:none}
-.bar ul{display:flex;gap:clamp(16px,2.2vw,30px)}
-.bar ul a{display:block;padding:10px 0;text-decoration:none;font-size:16px;font-weight:500;background:linear-gradient(var(--coral),var(--coral)) left calc(100% - 8px)/0 2px no-repeat;transition:background-size .4s var(--ease)}
-.bar ul a[aria-current]{background-size:100% 2px}
-@media(hover:hover){.bar ul a:hover{background-size:100% 2px}}
-.bar .btn{min-height:44px;padding:0 20px;font-size:15px}
-.burger{display:none;width:48px;height:48px;margin-right:-11px;place-items:center}
-.burger .icon{width:28px;height:28px}
-@media(max-width:940px){.bar ul{display:none}.burger{display:grid}}
-
-/* full-screen menu */
-.menu{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;color:var(--foam);background:var(--deep);overflow-y:auto;overscroll-behavior:contain}
-.menu[open]{display:flex;flex-direction:column;animation:rise .45s var(--ease)}
-@keyframes rise{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
-.menu::before{content:"";position:absolute;inset:auto 0 0;height:min(56%,480px);background:linear-gradient(var(--deep),rgba(12,36,39,.55) 45%,rgba(12,36,39,.72)),url(assets/wake.jpg) 50% 70%/cover}
-.menu>*{position:relative}
-.menu .bar{flex:none}
-.menu ul{padding:clamp(4px,2vh,28px) var(--gut) 16px}
-.menu li a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 20px;padding:clamp(8px,1.5vh,18px) 0;text-decoration:none;font:400 clamp(32px,min(9.4vw,6vh),58px)/1.15 Marcellus,serif}
-.menu li span{font:500 16px/1.4 Manrope,sans-serif;color:var(--soft)}
-@media(max-width:560px){.menu li span{flex-basis:100%}}
-.menu li a:active{color:var(--coral)}
-@media(hover:hover){.menu li a{transition:transform .4s var(--ease),color .2s}.menu li a:hover{color:var(--coral);transform:translateX(10px)}}
-.menu .foot{margin-top:auto;padding:16px var(--gut) max(24px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-.menu .foot a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.menu .foot .btn{flex:1 1 260px;max-width:420px}
-
 /* hero */
 .hero{min-height:min(100svh,1000px);display:grid;align-content:end;gap:clamp(20px,3vw,34px);padding-block:120px clamp(32px,5vw,64px);overflow:hidden;isolation:isolate}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
@@ -238,13 +171,8 @@ header.solid{background:rgba(12,36,39,.96)}
 @media(max-width:860px){.ask{grid-template-columns:1fr}}
 @media(max-width:520px){.fields{grid-template-columns:1fr}.reserve .btn{width:100%}}
 
-footer{padding-block:36px max(36px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 32px;font-size:16px;color:var(--soft)}
-footer .logo{color:var(--foam);margin:0}
-footer nav{display:flex;gap:24px}
-footer nav a{display:inline-flex;align-items:center;min-height:44px}
-
-@media(max-width:350px){.say,.reserve .say{font-size:21px}.logo img{display:none}}
-@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero video{display:none}.hero{background:url(assets/hero-poster.jpg) center/cover}}
+@media(max-width:350px){.reserve .say{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.hero video{display:none}.hero{background:url(assets/hero-poster.jpg) center/cover}}
 </style>
 </head>
 <body>
@@ -260,11 +188,12 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
  <nav class="bar" aria-label="Main">
   <a class="logo" href="#home" aria-label="Voyager home"><img src="assets/logo.png" alt="" width="34" height="34">VOYAGER</a>
   <ul>
-   <li><a href="#destinations">Destinations</a></li>
-   <li><a href="#onboard">On board</a></li>
-   <li><a href="#experiences">Occasions</a></li>
-   <li><a href="#events">Events</a></li>
-   <li><a href="#reviews">Reviews</a></li>
+   <li><a href="destinations.html">Destinations</a></li>
+   <li><a href="yacht.html">The yacht</a></li>
+   <li><a href="experiences.html">Experiences</a></li>
+   <li><a href="pricing.html">Pricing</a></li>
+   <li><a href="about.html">About</a></li>
+   <li><a href="portal.html">Guest portal</a></li>
   </ul>
   <a class="btn" href="#contact">Reserve</a>
   <button class="burger" id="menu-open" aria-label="Open menu" aria-haspopup="dialog"><svg class="icon"><use href="#i-menu"/></svg></button>
@@ -277,14 +206,15 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
   <button class="burger" id="menu-close" aria-label="Close menu" autofocus><svg class="icon"><use href="#i-x"/></svg></button>
  </div>
  <ul>
-  <li><a href="#destinations">Destinations <span>Seattle to Southeast Alaska</span></a></li>
-  <li><a href="#onboard">On board <span>Step around her decks</span></a></li>
-  <li><a href="#experiences">Occasions <span>Six ways to spend your charter</span></a></li>
-  <li><a href="#events">Events <span>Holidays, July 4, Seafair</span></a></li>
-  <li><a href="#reviews">Reviews <span>4.9 out of 5 from guests</span></a></li>
+  <li><a href="destinations.html">Destinations <span>Seattle to Southeast Alaska</span></a></li>
+  <li><a href="yacht.html">The yacht <span>Every deck, from sky lounge to beach club</span></a></li>
+  <li><a href="experiences.html">Experiences <span>An evening, a day or a few weeks</span></a></li>
+  <li><a href="pricing.html">Pricing <span>What a charter costs, and common questions</span></a></li>
+  <li><a href="about.html">About <span>Our crew and how we look after the coast</span></a></li>
  </ul>
  <div class="foot">
   <a class="btn" href="#contact">Reserve your voyage <svg class="icon"><use href="#i-go"/></svg></a>
+  <a href="portal.html">Guest portal</a>
   <a href="tel:+12068090980">Call (206) 809-0980</a>
  </div>
 </dialog>
@@ -302,7 +232,7 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
 
 <section class="passage" id="destinations">
  <div class="sky" id="sky"></div>
- <div class="head"><h2>Sail her north</h2><p class="lede">Drag the yacht to travel from Seattle to Southeast Alaska.</p></div>
+ <div class="head"><h2>Sail her north</h2><p class="lede">Drag the yacht to travel from Seattle to Southeast Alaska.</p><a class="more" href="destinations.html">See every stop <svg class="icon"><use href="#i-go"/></svg></a></div>
  <div class="stop">
   <div class="copy" id="stop"><h3></h3><p></p><a class="btn" href="#contact"></a></div>
   <div class="lat" aria-hidden="true"><span id="lat"></span><small>° N</small></div>
@@ -316,7 +246,7 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
 </section>
 
 <section class="deck" id="onboard">
- <div class="head"><h2>Your private superyacht</h2><p class="lede">Voyager is an Ocean Alexander 90R. Walk her from stern to bow, or choose a point to step aboard.</p></div>
+ <div class="head"><h2>Your private superyacht</h2><p class="lede">Voyager is an Ocean Alexander 90R. Walk her from stern to bow, or choose a point to step aboard.</p><a class="more" href="yacht.html">See every deck <svg class="icon"><use href="#i-go"/></svg></a></div>
  <div class="ship" id="ship"><img src="assets/vessel.webp" alt="Side profile of Voyager" width="1629" height="617" loading="lazy"></div>
  <div class="below">
   <div class="drops" id="drops" role="group" aria-label="Places on board"></div>
@@ -326,7 +256,7 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
 </section>
 
 <section id="experiences">
- <div class="head"><h2>What’s the occasion?</h2></div>
+ <div class="head"><h2>What’s the occasion?</h2><a class="more" href="experiences.html">See all experiences <svg class="icon"><use href="#i-go"/></svg></a></div>
  <div class="occ">
   <ul id="occs"></ul>
   <figure id="occ" aria-live="polite"><img src="assets/hero-poster.jpg" alt="" width="1200" height="800" loading="lazy"><figcaption><p></p><a class="btn" href="#contact">Plan this <svg class="icon"><use href="#i-go"/></svg></a></figcaption></figure>
@@ -334,7 +264,7 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
 </section>
 
 <section class="events" id="events">
- <div class="head"><h2>Three dates that fill first</h2><p class="lede">Seattle’s best seats are afloat. Reserve these early.</p></div>
+ <div class="head"><h2>Three dates that fill first</h2><p class="lede">Seattle’s best seats are afloat. Reserve these early.</p><a class="more" href="experiences.html#year">See the whole year <svg class="icon"><use href="#i-go"/></svg></a></div>
  <div class="dates">
   <a class="date" href="#contact" data-dest="seattle" data-occ="holiday"><img src="assets/bc-sunrise.jpg" alt="Voyager at dusk with her lights glowing on the water" loading="lazy"><h3>Holiday parades, December</h3><p>Join the festive boat parades with lights on the water, warm drinks on deck and carols across the Sound.</p><span class="pick">Plan this date <svg class="icon"><use href="#i-go"/></svg></span></a>
   <a class="date" href="#contact" data-dest="seattle" data-occ="july4"><img src="assets/independence-day.jpg" alt="Fireworks over Lake Union" loading="lazy"><h3>Independence Day, July 4</h3><p>Lake Union fireworks, with dinner and drinks served on deck.</p><span class="pick">Plan this date <svg class="icon"><use href="#i-go"/></svg></span></a>
@@ -374,7 +304,7 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
     <p class="full" id="sent" role="status"></p>
    </div>
    <div class="direct">
-    <div><h3>What happens next</h3><p>Our charter team replies with an itinerary and pricing. Once you’ve picked your dates, we handle the rest.</p></div>
+    <div><h3>What happens next</h3><p>Our charter team replies with an itinerary and pricing. Once you’ve picked your dates, we handle the rest.</p><a href="pricing.html">What a charter costs</a></div>
     <div><h3>Rather talk?</h3><a href="tel:+12068090980">(206) 809-0980</a><a href="mailto:info@voyagersuperyacht.com">info@voyagersuperyacht.com</a><p>2520 Westlake Ave N, Seattle, WA 98109</p></div>
    </div>
   </div>
@@ -383,11 +313,13 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
 </main>
 
 <footer>
- <a class="logo" href="#home">VOYAGER</a>
- <span>© 2026 Voyager Expeditions LLC. Design mockup.</span>
+ <a class="logo" href="index.html">VOYAGER</a>
+ <nav aria-label="Footer"><a href="destinations.html">Destinations</a><a href="yacht.html">The yacht</a><a href="experiences.html">Experiences</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="portal.html">Guest portal</a></nav>
  <nav aria-label="Social"><a href="https://www.instagram.com/">Instagram</a><a href="https://www.facebook.com/">Facebook</a></nav>
+ <span>© 2026 Voyager Expeditions LLC. Design mockup.</span>
 </footer>
 
+<script src="site.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -407,7 +339,7 @@ const occs=[
  {k:'party',n:'A celebration',say:'a celebration',img:'guests-on-deck',alt:'Guests gathered on the upper deck',p:'Birthdays, company offsites and private events, with cocktails, music and the view from the deck.'},
  {k:'ring',n:'A wedding',say:'a wedding or engagement',img:'deck-bar',alt:'Wine and glasses on the upper deck, with mountains behind',p:'Proposals, elopements or honeymoons on a romantic private cruise, champagne in hand.'},
  {k:'map',n:'Something of our own',say:'a trip of our own design',img:'chart',alt:'The salon, with a chart of the coast on the wall',p:'From island-hopping to whale watching, we tailor the route to your vision, pace and destination.'}];
-const dates=[['holiday','the holiday boat parades'],['july4','July 4 fireworks'],['seafair','Seafair']];
+const dates=[['holiday','the holiday boat parades'],['july4','July 4 fireworks'],['seafair','Seafair'],['opening','Opening Day'],['game','a game day cruise'],['newyear','New Year’s Eve']];
 const rooms=[
  {n:'Beach club',x:3.5,y:78,img:'stern',alt:'Voyager’s stern, seen from above',p:'Step off the swim platform and into the water. A full set of water toys is on board.'},
  {n:'Upper deck',x:21,y:42,img:'upper-deck',alt:'Upper deck with bar, sofas and shade sail',p:'A bar, deep sofas and a shade sail, with Sonos audio throughout the yacht.'},
@@ -452,6 +384,9 @@ sail.addEventListener('input',()=>{goal=+sail.value;if(Math.abs(goal-pos)>.45)re
 sail.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,PageUp:1,ArrowLeft:-1,ArrowDown:-1,PageDown:-1}[e.key];
  if(d)sailTo(Math.min(4,Math.max(0,goal+d)));else if(e.key==='Home')sailTo(0);else if(e.key==='End')sailTo(4);else return;e.preventDefault()});
 draw(0);
+/* other pages link here with a plan, such as ?dest=alaska&occ=food */
+const asked=new URLSearchParams(location.search);
+['dest','occ'].forEach(f=>{const v=asked.get(f);if(v&&binds.some(s=>s.dataset.bind===f&&[...s.options].some(o=>o.value===v)))plan(f,v)});
 
 /* swap a photo and its words, with the new photo decoded first so nothing flashes */
 const tell=(box,d)=>{box.querySelector('img').alt=d.alt;box.querySelector('p').textContent=d.p};
@@ -499,18 +434,6 @@ const turn=d=>q.scrollTo({left:(page()+d)*q.clientWidth,behavior:calm.matches?'a
 $('prev').addEventListener('click',()=>turn(-1));$('next').addEventListener('click',()=>turn(1));
 q.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();turn(d)}});
 q.addEventListener('scroll',ends,{passive:true});ends();
-
-/* header and menu */
-const onS=()=>$('top').classList.toggle('solid',scrollY>40);
-addEventListener('scroll',onS,{passive:true});onS();
-const links=[...document.querySelectorAll('header ul a')];
-const seen=new IntersectionObserver(es=>es.forEach(e=>links.find(l=>l.hash==='#'+e.target.id).toggleAttribute('aria-current',e.isIntersecting)),{rootMargin:'-45% 0px -54%'});
-links.forEach(l=>seen.observe(document.querySelector(l.hash)));
-const menu=$('menu');
-$('menu-open').addEventListener('click',()=>menu.showModal());
-$('menu-close').addEventListener('click',()=>menu.close());
-menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.close()});
-matchMedia('(min-width:941px)').addEventListener('change',e=>e.matches&&menu.close());
 
 /* reservation */
 $('dt').min=new Date().toLocaleDateString('en-CA');

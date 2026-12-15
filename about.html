@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About | Voyager</title>
+<meta name="description" content="The crew behind Voyager, the yacht’s design, and how we look after the Pacific Northwest coast.">
+<meta name="theme-color" content="#0c2427">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.open{position:relative;min-height:min(86svh,820px);display:grid;align-content:end;padding-top:140px;isolation:isolate;overflow:hidden}
+.open>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.open::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(12,36,39,.55),rgba(12,36,39,.1) 30%,rgba(12,36,39,.94))}
+.open h1{max-width:9ch}
+.story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
+.story div{display:grid;gap:18px}
+.story p{max-width:60ch;color:#c6dad6}
+.story .big{font:400 clamp(24px,2.5vw,34px)/1.35 Marcellus,serif;color:var(--foam)}
+.story img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+@media(max-width:860px){.story{grid-template-columns:1fr}.story img{aspect-ratio:3/2}}
+.care{--ring:#0c2427;background:var(--mist);color:var(--deep)}
+.care .lede{color:#35565a}
+.care li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px clamp(24px,5vw,80px);padding:24px 0;border-top:1px solid #a9c3bd}
+.care li p{max-width:60ch;color:#2c4d51}
+@media(max-width:760px){.care li{grid-template-columns:1fr}}
+.prizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,64px)}
+.prizes h2{grid-column:1/-1}
+.prizes h3{font-size:25px;margin-bottom:8px}.prizes p{color:#c6dad6}
+@media(max-width:760px){.prizes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+</svg>
+
+<header id="top">
+ <nav class="bar" aria-label="Main">
+  <a class="logo" href="index.html" aria-label="Voyager home"><img src="assets/logo.png" alt="" width="34" height="34">VOYAGER</a>
+  <ul>
+   <li><a href="destinations.html">Destinations</a></li>
+   <li><a href="yacht.html">The yacht</a></li>
+   <li><a href="experiences.html">Experiences</a></li>
+   <li><a href="pricing.html">Pricing</a></li>
+   <li><a href="about.html" aria-current="page">About</a></li>
+   <li><a href="portal.html">Guest portal</a></li>
+  </ul>
+  <a class="btn" href="index.html#contact">Reserve</a>
+  <button class="burger" id="menu-open" aria-label="Open menu" aria-haspopup="dialog"><svg class="icon"><use href="#i-menu"/></svg></button>
+ </nav>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+ <div class="bar">
+  <a class="logo" href="index.html" aria-label="Voyager home"><img src="assets/logo.png" alt="" width="34" height="34">VOYAGER</a>
+  <button class="burger" id="menu-close" aria-label="Close menu" autofocus><svg class="icon"><use href="#i-x"/></svg></button>
+ </div>
+ <ul>
+  <li><a href="destinations.html">Destinations <span>Seattle to Southeast Alaska</span></a></li>
+  <li><a href="yacht.html">The yacht <span>Every deck, from sky lounge to beach club</span></a></li>
+  <li><a href="experiences.html">Experiences <span>An evening, a day or a few weeks</span></a></li>
+  <li><a href="pricing.html">Pricing <span>What a charter costs, and common questions</span></a></li>
+  <li><a href="about.html" aria-current="page">About <span>Our crew and how we look after the coast</span></a></li>
+ </ul>
+ <div class="foot">
+  <a class="btn" href="index.html#contact">Reserve your voyage <svg class="icon"><use href="#i-go"/></svg></a>
+  <a href="portal.html">Guest portal</a>
+  <a href="tel:+12068090980">Call (206) 809-0980</a>
+ </div>
+</dialog>
+
+<main>
+<section class="open"><img src="assets/wake.jpg" alt="Voyager under way between forested shores" width="1920" height="1080"><h1>We know this coast by heart</h1></section>
+<section class="story">
+ <div><p class="big">Our crew has logged more than 100,000 nautical miles, from Puget Sound to Glacier Bay and the fjords of Southeast Alaska.</p>
+ <p>Your captain holds a 200-ton Master license from the U.S. Coast Guard and has sailed these waters in person. That is how we know which coves are sheltered tonight, which harbor does the best breakfast and when the tide opens a way through.</p>
+ <p>Most of the photos you see were taken on our own trips and our guests’ charters.</p>
+ <a class="more" href="yacht.html">Meet the yacht <svg class="icon"><use href="#i-go"/></svg></a></div>
+ <img src="assets/pilothouse.jpg" alt="Voyager’s pilothouse and bow" width="1290" height="860" loading="lazy">
+</section>
+<section class="care"><div class="head"><h2>Leaving it as we found it</h2><p class="lede">This coast is the reason people come. Here is what we do to protect it.</p></div><ul>
+<li><h3>Silent nights</h3><p>A large lithium battery bank lets us turn the generators off for more than 12 hours a day. It is quieter for you, and for the sea life around us.</p></li>
+<li><h3>Less waste on board</h3><p>We have cut out nearly all single-use plastic, we compost and recycle, and our menus are plant-based and local where possible.</p></li>
+<li><h3>Offsets for every trip</h3><p>We run at fuel-efficient speeds and buy carbon offsets through Cool Effect for each voyage.</p></li>
+<li><h3>Trees and whales</h3><p>We have planted nearly 20,000 trees through The Nature Conservancy, and we support Wild Orca’s work for the Southern Resident killer whales.</p></li>
+<li><h3>$455,000 and counting</h3><p>Given to conservation and community causes, including through charter trips auctioned for local nonprofits.</p></li>
+</ul></section>
+<section class="prizes"><h2>Recognized for it</h2>
+<div><h3>LUXlife</h3><p>Best Yacht Charter in America, three years running, 2024 to 2026.</p></div>
+<div><h3>Luxury Travel Guide</h3><p>Global award for excellence in maritime luxury.</p></div>
+<div><h3>Four Seasons Hotel Seattle</h3><p>We are the hotel’s exclusive yacht partner.</p></div>
+</section>
+<section class="invite"><h2>Come sailing with us</h2><a class="btn" href="index.html#contact">Plan your voyage <svg class="icon"><use href="#i-go"/></svg></a></section>
+</main>
+
+<footer>
+ <a class="logo" href="index.html">VOYAGER</a>
+ <nav aria-label="Footer"><a href="destinations.html">Destinations</a><a href="yacht.html">The yacht</a><a href="experiences.html">Experiences</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="portal.html">Guest portal</a></nav>
+ <nav aria-label="Social"><a href="https://www.instagram.com/">Instagram</a><a href="https://www.facebook.com/">Facebook</a></nav>
+ <span>© 2026 Voyager Expeditions LLC. Design mockup.</span>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

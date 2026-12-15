@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Experiences | Voyager</title>
+<meta name="description" content="Sunset cruises, dinners, spa days, weddings and voyages to Alaska aboard Voyager, plus the Seattle events worth planning around.">
+<meta name="theme-color" content="#0c2427">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.lead .say{margin-top:8px}
+.found{color:var(--soft);min-height:1.6em}
+.trips{padding-top:0}
+.trips li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,3fr);gap:20px clamp(24px,4vw,56px);align-items:center;padding:clamp(20px,2.4vw,32px) 0;border-top:1px solid #2a4d50}
+.trips li[hidden]{display:none}
+.trips li>img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.trips h2{font-size:clamp(28px,3vw,42px);margin-bottom:10px}
+.trips p{max-width:48ch;color:#c6dad6}
+.fit p{color:var(--soft);margin-bottom:6px}
+@media(max-width:860px){.trips li{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.fit{grid-column:2}}
+@media(max-width:620px){.trips li{grid-template-columns:1fr}.fit{grid-column:auto}.trips li>img{aspect-ratio:16/10}}
+#none{padding:32px 0;border-top:1px solid #2a4d50}
+#none p{max-width:52ch;margin:10px 0 12px;color:#c6dad6}
+.year{--ring:#0c2427;background:var(--mist);color:var(--deep);scroll-margin-top:40px}
+.year .lede,.year li p{color:#35565a}
+.year li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,6fr) auto;gap:8px clamp(20px,4vw,56px);align-items:center;padding:22px 0;border-top:1px solid #a9c3bd}
+.year li>span{font-weight:700}
+.year h3{margin-bottom:6px}.year li p{max-width:56ch}
+.year .more .icon{color:#a63f1d}
+.year .next>span::after{content:"Next up";display:block;width:max-content;margin-top:6px;padding:2px 12px;border-radius:999px;background:var(--deep);color:var(--foam);font-size:14px}
+@media(max-width:760px){.year li{grid-template-columns:1fr}.year .next>span::after{display:inline-block;margin:0 0 0 12px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+</svg>
+
+<header id="top">
+ <nav class="bar" aria-label="Main">
+  <a class="logo" href="index.html" aria-label="Voyager home"><img src="assets/logo.png" alt="" width="34" height="34">VOYAGER</a>
+  <ul>
+   <li><a href="destinations.html">Destinations</a></li>
+   <li><a href="yacht.html">The yacht</a></li>
+   <li><a href="experiences.html" aria-current="page">Experiences</a></li>
+   <li><a href="pricing.html">Pricing</a></li>
+   <li><a href="about.html">About</a></li>
+   <li><a href="portal.html">Guest portal</a></li>
+  </ul>
+  <a class="btn" href="index.html#contact">Reserve</a>
+  <button class="burger" id="menu-open" aria-label="Open menu" aria-haspopup="dialog"><svg class="icon"><use href="#i-menu"/></svg></button>
+ </nav>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+ <div class="bar">
+  <a class="logo" href="index.html" aria-label="Voyager home"><img src="assets/logo.png" alt="" width="34" height="34">VOYAGER</a>
+  <button class="burger" id="menu-close" aria-label="Close menu" autofocus><svg class="icon"><use href="#i-x"/></svg></button>
+ </div>
+ <ul>
+  <li><a href="destinations.html">Destinations <span>Seattle to Southeast Alaska</span></a></li>
+  <li><a href="yacht.html">The yacht <span>Every deck, from sky lounge to beach club</span></a></li>
+  <li><a href="experiences.html" aria-current="page">Experiences <span>An evening, a day or a few weeks</span></a></li>
+  <li><a href="pricing.html">Pricing <span>What a charter costs, and common questions</span></a></li>
+  <li><a href="about.html">About <span>Our crew and how we look after the coast</span></a></li>
+ </ul>
+ <div class="foot">
+  <a class="btn" href="index.html#contact">Reserve your voyage <svg class="icon"><use href="#i-go"/></svg></a>
+  <a href="portal.html">Guest portal</a>
+  <a href="tel:+12068090980">Call (206) 809-0980</a>
+ </div>
+</dialog>
+
+<main>
+<section class="lead"><h1>Pick a day, or a month</h1>
+<p class="say">We have <select id="time" aria-label="How long you have"><option value="">any amount of time</option><option value="half">half a day</option><option value="full">a full day</option><option value="multi">several days</option></select> for <select id="party" aria-label="How many guests"><option value="1">up to six guests</option><option value="7">seven to twelve guests</option></select></p>
+<p class="found" id="found" role="status"></p></section>
+<section class="trips"><ul id="trips">
+<li data-time="half" data-max="12"><img src="assets/hero-poster.jpg" alt="Voyager at anchor beneath a forested shore" width="600" height="400" loading="lazy"><div><h2>Sunset cruise</h2><p>Through the Montlake Cut and along Lake Washington, back on Lake Union as the skyline turns gold.</p></div><div class="fit"><p>Half day<br>Up to 12 guests</p><a class="more" href="index.html?dest=seattle&amp;occ=scenic#contact" aria-label="Plan Sunset cruise">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div></li>
+<li data-time="half" data-max="12"><img src="assets/salon.jpg" alt="The galley counter, set with fruit and drinks" width="600" height="400" loading="lazy"><div><h2>Champagne brunch</h2><p>Pastries, omelets made to order and a spritz in hand while Seattle’s waterfront homes go by.</p></div><div class="fit"><p>Half day<br>Up to 12 guests</p><a class="more" href="index.html?dest=seattle&amp;occ=food#contact" aria-label="Plan Champagne brunch">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div></li>
+<li data-time="half" data-max="12"><img src="assets/deck-bar.jpg" alt="Wine and glasses on the upper deck" width="600" height="400" loading="lazy"><div><h2>Dinner extravaganza</h2><p>A menu of several courses from an award-winning chef, with wines to match and the city lit up outside.</p></div><div class="fit"><p>Half day<br>Up to 12 guests</p><a class="more" href="index.html?dest=seattle&amp;occ=food#contact" aria-label="Plan Dinner extravaganza">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div></li>
+<li data-time="half full" data-max="12"><img src="assets/sunpad.jpg" alt="Shaded sun pad on the foredeck" width="600" height="400" loading="lazy"><div><h2>Spa on the seas</h2><p>Couples massages, facials and body treatments, with therapists on board and nowhere to be.</p></div><div class="fit"><p>Half day or full day<br>Up to 12 guests</p><a class="more" href="index.html?dest=seattle&amp;occ=well#contact" aria-label="Plan Spa on the seas">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div></li>
+<li data-time="half full" data-max="12"><img src="assets/guests-on-deck.jpg" alt="Guests gathered on the upper deck" width="600" height="400" loading="lazy"><div><h2>Party at the dock</h2><p>Lake Union as your venue, with seaplanes landing behind you. Guests come and go as they like.</p></div><div class="fit"><p>Half day or full day<br>Up to 12 guests</p><a class="more" href="index.html?dest=seattle&amp;occ=party#contact" aria-label="Plan Party at the dock">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div></li>
+<li data-time="full" data-max="6"><img src="assets/bc-sunrise.jpg" alt="Voyager on still water at first light" width="600" height="400" loading="lazy"><div><h2>Weddings and engagements</h2><p>A proposal in a quiet cove, vows on the bow, or a honeymoon that simply keeps going.</p></div><div class="fit"><p>Full day<br>Up to 6 guests</p><a class="more" href="index.html?dest=seattle&amp;occ=ring#contact" aria-label="Plan Weddings and engagements">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div></li>
+<li data-time="multi" data-max="6"><img src="assets/bell-harbor.jpg" alt="Seattle’s skyline and Bell Harbor Marina at dusk" width="600" height="400" loading="lazy"><div><h2>Seattle and Puget Sound</h2><p>Out through the Ballard Locks to harbor towns, orcas and views of the Olympic Mountains.</p></div><div class="fit"><p>Several days or weeks<br>Up to 6 guests</p><a class="more" href="index.html?dest=seattle&amp;occ=scenic#contact" aria-label="Plan Seattle and Puget Sound">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div></li>
+<li data-time="multi" data-max="6"><img src="assets/misty-fjord-ak.jpg" alt="Misty fjord in Southeast Alaska" width="600" height="400" loading="lazy"><div><h2>The San Juans to Alaska</h2><p>Kayaks, glaciers, seaplane tours and wine tastings, on a route drawn up around you.</p></div><div class="fit"><p>Several days or weeks<br>Up to 6 guests</p><a class="more" href="index.html?dest=alaska&amp;occ=map#contact" aria-label="Plan The San Juans to Alaska">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div></li>
+</ul>
+<div id="none" hidden><h2>Nights on board are for up to six</h2><p>Voyager has three staterooms. With a larger group, choose a half or full day, or call us and we will work out a plan together.</p><a class="more" href="tel:+12068090980">Call (206) 809-0980 <svg class="icon"><use href="#i-go"/></svg></a></div></section>
+<section class="year" id="year"><div class="head"><h2>A year on Seattle’s water</h2><p class="lede">These dates fill early, so plan ahead.</p></div><ul id="dates">
+<li data-month="5"><span>May</span><div><h3>Opening Day</h3><p>Boating season begins with a parade of decorated boats and the Windermere Cup rowing races.</p></div><a class="more" href="index.html?dest=seattle&amp;occ=opening#contact" aria-label="Plan Opening Day">Plan this date <svg class="icon"><use href="#i-go"/></svg></a></li>
+<li data-month="7"><span>July 4</span><div><h3>Independence Day</h3><p>Fireworks over Lake Union, with dinner and drinks on deck.</p></div><a class="more" href="index.html?dest=seattle&amp;occ=july4#contact" aria-label="Plan Independence Day">Plan this date <svg class="icon"><use href="#i-go"/></svg></a></li>
+<li data-month="8"><span>August</span><div><h3>Seafair</h3><p>Jets overhead and hydroplanes on Lake Washington, seen from the Seafair log boom.</p></div><a class="more" href="index.html?dest=seattle&amp;occ=seafair#contact" aria-label="Plan Seafair">Plan this date <svg class="icon"><use href="#i-go"/></svg></a></li>
+<li data-month="9"><span>Autumn</span><div><h3>Game days</h3><p>Cruise to Husky Stadium, or start a Seahawks game on the water near Lumen Field.</p></div><a class="more" href="index.html?dest=seattle&amp;occ=game#contact" aria-label="Plan Game days">Plan this date <svg class="icon"><use href="#i-go"/></svg></a></li>
+<li data-month="12"><span>December</span><div><h3>Holiday boat parades</h3><p>Boats strung with lights, carols across the water and something warm to drink.</p></div><a class="more" href="index.html?dest=seattle&amp;occ=holiday#contact" aria-label="Plan Holiday boat parades">Plan this date <svg class="icon"><use href="#i-go"/></svg></a></li>
+<li data-month="12"><span>December 31</span><div><h3>New Year’s Eve</h3><p>Dinner, music and the midnight fireworks from the best seat in the city.</p></div><a class="more" href="index.html?dest=seattle&amp;occ=newyear#contact" aria-label="Plan New Year’s Eve">Plan this date <svg class="icon"><use href="#i-go"/></svg></a></li>
+</ul></section>
+<section class="invite"><h2>Have something else in mind?</h2><a class="btn" href="index.html?occ=map#contact">Tell us about it <svg class="icon"><use href="#i-go"/></svg></a></section>
+</main>
+
+<footer>
+ <a class="logo" href="index.html">VOYAGER</a>
+ <nav aria-label="Footer"><a href="destinations.html">Destinations</a><a href="yacht.html">The yacht</a><a href="experiences.html">Experiences</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="portal.html">Guest portal</a></nav>
+ <nav aria-label="Social"><a href="https://www.instagram.com/">Instagram</a><a href="https://www.facebook.com/">Facebook</a></nav>
+ <span>© 2026 Voyager Expeditions LLC. Design mockup.</span>
+</footer>
+
+<script src="site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),trips=[...$('trips').children];
+const fit=()=>{const t=$('time').value,g=+$('party').value;
+ trips.forEach(l=>l.hidden=!(!t||l.dataset.time.split(' ').includes(t))||+l.dataset.max<g);
+ const n=trips.filter(l=>!l.hidden).length;$('found').textContent=n?`${n} ${n===1?'experience fits':'experiences fit'}`:'';$('none').hidden=n>0};
+$('time').addEventListener('change',fit);$('party').addEventListener('change',fit);
+/* the browser may restore earlier choices */
+addEventListener('pageshow',fit);fit();
+/* mark the next date on the calendar */
+const now=new Date().getMonth()+1,dates=[...$('dates').children];
+(dates.find(d=>+d.dataset.month>=now)||dates[0]).classList.add('next');
+}
+</script>
+</body>
+</html>

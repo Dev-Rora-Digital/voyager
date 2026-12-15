@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pricing and questions | Voyager</title>
+<meta name="description" content="How a Voyager charter is priced, what the fee covers, and answers to common questions.">
+<meta name="theme-color" content="#0c2427">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.sum{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,6vw,96px);padding-top:0;align-items:start}
+.ask{display:grid;gap:28px}
+.ask label{display:grid;gap:8px;font-weight:600}
+.ask small{font-size:15px;font-weight:400;color:var(--soft)}
+.money{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--coral);font:400 clamp(36px,4.4vw,56px)/1.2 Marcellus,serif}
+.money:focus-within{outline:3px solid var(--ring);outline-offset:6px;border-radius:4px}
+.money input{width:100%;min-height:60px;padding:0;border:0;outline:0;background:none;color:inherit;font:inherit;font-variant-numeric:lining-nums}
+.ask input[type=range]{width:100%;height:44px;margin:0;cursor:pointer}
+.bill{margin:0;padding:clamp(24px,3vw,44px);border-radius:6px;background:var(--water)}
+.bill div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:18px 0;border-bottom:1px solid #33595d}
+.bill div:first-child{padding-top:0}
+.bill dt{font-weight:600}.bill dt small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.bill dd{margin:0;font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.bill .total{border:0;padding-bottom:0;align-items:baseline}
+.bill .total dt,.bill .total dd{font:400 clamp(26px,3vw,40px)/1.2 Marcellus,serif;font-variant-numeric:lining-nums}
+.small{grid-column:1/-1;color:var(--soft);font-size:16px;max-width:70ch}
+@media(max-width:860px){.sum{grid-template-columns:1fr}}
+.faq{--ring:#0c2427;background:var(--mist);color:var(--deep);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(32px,6vw,96px);align-items:start}
+.faq details{border-top:1px solid #a9c3bd}
+.faq details:last-child{border-bottom:1px solid #a9c3bd}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px;padding:14px 0;font:400 clamp(21px,2vw,26px)/1.25 Marcellus,serif;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:11px;height:11px;margin-right:6px;border:solid;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:translateY(3px) rotate(225deg)}
+.faq details p{max-width:64ch;padding-bottom:24px;color:#2c4d51}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+</svg>
+
+<header id="top">
+ <nav class="bar" aria-label="Main">
+  <a class="logo" href="index.html" aria-label="Voyager home"><img src="assets/logo.png" alt="" width="34" height="34">VOYAGER</a>
+  <ul>
+   <li><a href="destinations.html">Destinations</a></li>
+   <li><a href="yacht.html">The yacht</a></li>
+   <li><a href="experiences.html">Experiences</a></li>
+   <li><a href="pricing.html" aria-current="page">Pricing</a></li>
+   <li><a href="about.html">About</a></li>
+   <li><a href="portal.html">Guest portal</a></li>
+  </ul>
+  <a class="btn" href="index.html#contact">Reserve</a>
+  <button class="burger" id="menu-open" aria-label="Open menu" aria-haspopup="dialog"><svg class="icon"><use href="#i-menu"/></svg></button>
+ </nav>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+ <div class="bar">
+  <a class="logo" href="index.html" aria-label="Voyager home"><img src="assets/logo.png" alt="" width="34" height="34">VOYAGER</a>
+  <button class="burger" id="menu-close" aria-label="Close menu" autofocus><svg class="icon"><use href="#i-x"/></svg></button>
+ </div>
+ <ul>
+  <li><a href="destinations.html">Destinations <span>Seattle to Southeast Alaska</span></a></li>
+  <li><a href="yacht.html">The yacht <span>Every deck, from sky lounge to beach club</span></a></li>
+  <li><a href="experiences.html">Experiences <span>An evening, a day or a few weeks</span></a></li>
+  <li><a href="pricing.html" aria-current="page">Pricing <span>What a charter costs, and common questions</span></a></li>
+  <li><a href="about.html">About <span>Our crew and how we look after the coast</span></a></li>
+ </ul>
+ <div class="foot">
+  <a class="btn" href="index.html#contact">Reserve your voyage <svg class="icon"><use href="#i-go"/></svg></a>
+  <a href="portal.html">Guest portal</a>
+  <a href="tel:+12068090980">Call (206) 809-0980</a>
+ </div>
+</dialog>
+
+<main>
+<section class="lead"><h1>What a charter costs</h1><p class="lede">Three parts make up the price: the charter fee, an allowance for what you use, and a tip for the crew. Put in your quote to see the whole picture.</p></section>
+<section class="sum">
+ <div class="ask">
+  <label for="fee">Charter fee from your quote<span class="money">$<input id="fee" inputmode="numeric" autocomplete="off" value="50,000" aria-describedby="eg"></span><small id="eg">$50,000 is only an example, not our rate.</small></label>
+  <label for="tip"><span>Crew gratuity, <span id="pct">15%</span></span><input id="tip" type="range" min="15" max="20" value="15"><small>15 to 20% is typical.</small></label>
+  <a class="btn" href="index.html#contact">Ask for a quote <svg class="icon"><use href="#i-go"/></svg></a>
+ </div>
+ <dl class="bill" aria-live="polite">
+  <div><dt>Charter fee<small>Yacht, captain and crew, planning, internet, water toys</small></dt><dd id="b-fee"></dd></div>
+  <div><dt>Provisioning allowance, about 30%<small>Fuel, harbor fees, food and drink, transfers, excursions</small></dt><dd id="b-apa"></dd></div>
+  <div><dt>Crew gratuity<small>Worked out on the charter fee</small></dt><dd id="b-tip"></dd></div>
+  <div class="total"><dt>About</dt><dd id="b-all"></dd></div>
+ </dl>
+ <p class="small">This is a guide, not a quote. The allowance covers actual costs, so the final amount depends on your trip. Taxes are not included.</p>
+</section>
+<section class="faq" id="questions"><h2>Good questions</h2><div>
+<details open><summary>What does the charter fee cover?</summary><p>The yacht, her captain and base crew, planning your itinerary, internet, water toys and the experience on board. The fee depends on how long you sail and the time of year.</p></details><details><summary>What is the provisioning allowance?</summary><p>About 30% of the fee, set aside to pay for your actual costs: fuel, harbor fees, food and drink, transfers, excursions, and extras such as an award-winning chef, more crew or special decor.</p></details><details><summary>Can we customize the trip?</summary><p>Yes. We talk through your ideas first. Once you reserve, we send a preference sheet about what you like to do and anything you are celebrating, then review a few itineraries with you before settling on one.</p></details><details><summary>Can you arrange travel to and from the yacht?</summary><p>Yes. From the moment you land we can handle ground transport, seaplanes, dinner reservations, tickets and excursions.</p></details><details><summary>Do you offer concierge services?</summary><p>Yes. Ask us about event tickets, behind-the-scenes tours or something out of the ordinary, and we will do our best to make it happen.</p></details><details><summary>What do we need for Canada?</summary><p>Every guest clears Canadian customs with a passport and any other documents they need. Trips in British Columbia must start or end in the United States, for example from Roche Harbor to Dent Island.</p></details><details><summary>How many guests can come?</summary><p>Up to six overnight, in three staterooms, and up to twelve for a day or an evening.</p></details>
+</div></section>
+<section class="invite"><h2>Ready for real numbers?</h2><a class="btn" href="index.html#contact">Ask for a quote <svg class="icon"><use href="#i-go"/></svg></a></section>
+</main>
+
+<footer>
+ <a class="logo" href="index.html">VOYAGER</a>
+ <nav aria-label="Footer"><a href="destinations.html">Destinations</a><a href="yacht.html">The yacht</a><a href="experiences.html">Experiences</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="portal.html">Guest portal</a></nav>
+ <nav aria-label="Social"><a href="https://www.instagram.com/">Instagram</a><a href="https://www.facebook.com/">Facebook</a></nav>
+ <span>© 2026 Voyager Expeditions LLC. Design mockup.</span>
+</footer>
+
+<script src="site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const sum=()=>{const fee=Math.min(9999999,+$('fee').value.replace(/\D/g,'')),tip=+$('tip').value/100;
+ $('pct').textContent=$('tip').value+'%';
+ $('b-fee').textContent=usd(fee);$('b-apa').textContent=usd(fee*.3);$('b-tip').textContent=usd(fee*tip);$('b-all').textContent=usd(fee*(1.3+tip))};
+$('fee').addEventListener('input',sum);$('tip').addEventListener('input',sum);
+$('fee').addEventListener('blur',()=>{$('fee').value=Math.min(9999999,+$('fee').value.replace(/\D/g,'')).toLocaleString('en-US')});
+addEventListener('pageshow',sum);sum();
+}
+</script>
+</body>
+</html>

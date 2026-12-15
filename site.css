@@ -1,0 +1,90 @@
+/* shared by every page: palette, type, buttons, the voyage sentence, header, menu, footer */
+:root{color-scheme:dark;
+--deep:#0c2427;--water:#12383d;--sky:#2b6a6a;--mist:#dbe9e5;--coral:#ff8a65;--foam:#eef6f3;--soft:#a9c8c3;
+--ring:var(--coral);--gut:max(5vw,18px,(100% - 1240px)/2);--pad:clamp(72px,10vw,136px);--ease:cubic-bezier(.16,1,.3,1);
+scrollbar-color:#3d6b6e var(--deep);accent-color:var(--coral)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--deep);color:var(--foam);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+::selection{background:var(--coral);color:var(--deep)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:4px;border-radius:4px}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3,.say{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(46px,7.6vw,96px);letter-spacing:-.015em}
+h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.01em}
+h3{font-size:clamp(26px,2.6vw,34px)}
+p{text-wrap:pretty}
+.lede{color:var(--soft);font-size:clamp(17px,1.5vw,19px);max-width:52ch}
+section,footer{position:relative;padding:var(--pad) var(--gut)}
+.head{display:grid;gap:16px;margin-bottom:clamp(32px,4.5vw,60px)}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--coral);color:var(--deep);font:700 16px/1.2 Manrope,sans-serif;text-decoration:none;white-space:nowrap;transition:background .25s,transform .35s var(--ease)}
+.btn .icon{transition:transform .35s var(--ease)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:#ffa384}.btn:hover .icon{transform:translateX(4px)}}
+
+/* the voyage sentence: shared by the hero and the reservation form */
+.say{font-size:clamp(25px,3vw,38px);line-height:1.5;text-wrap:wrap}
+
+.say select,.say input{font:inherit;color:inherit;background:transparent;border:0;border-bottom:2px solid var(--coral);border-radius:0;padding:0 0 2px;max-width:100%;min-height:44px;cursor:pointer}
+.say select{appearance:none;field-sizing:content;padding-right:1.05em;text-overflow:ellipsis;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff8a65' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") right .1em center/.65em no-repeat}
+.say option,.say optgroup{font:16px Manrope,sans-serif;background:var(--deep);color:var(--foam)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .35s}
+header.solid{background:rgba(12,36,39,.96)}
+.bar{display:flex;align-items:center;gap:clamp(16px,2.2vw,30px);height:72px;padding-inline:var(--gut)}
+.logo{font:400 23px Marcellus,serif;letter-spacing:.08em;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto}
+.logo img{width:34px;height:34px;flex:none}
+.bar ul{display:flex;gap:clamp(16px,2.2vw,30px)}
+.bar ul a{display:block;padding:10px 0;text-decoration:none;font-size:16px;font-weight:500;background:linear-gradient(var(--coral),var(--coral)) left calc(100% - 8px)/0 2px no-repeat;transition:background-size .4s var(--ease)}
+.bar ul a[aria-current]{background-size:100% 2px}
+@media(hover:hover){.bar ul a:hover{background-size:100% 2px}}
+.bar .btn{min-height:44px;padding:0 20px;font-size:15px}
+.burger{display:none;width:48px;height:48px;margin-right:-11px;place-items:center}
+.burger .icon{width:28px;height:28px}
+@media(max-width:1020px){.bar ul{display:none}.burger{display:grid}}
+
+/* full-screen menu */
+.menu{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;color:var(--foam);background:var(--deep);overflow-y:auto;overscroll-behavior:contain}
+.menu[open]{display:flex;flex-direction:column;animation:rise .45s var(--ease)}
+@keyframes rise{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+.menu::before{content:"";position:absolute;inset:auto 0 0;height:min(56%,480px);background:linear-gradient(var(--deep),rgba(12,36,39,.55) 45%,rgba(12,36,39,.72)),url(assets/wake.jpg) 50% 70%/cover}
+.menu>*{position:relative}
+.menu .bar{flex:none}
+.menu ul{padding:clamp(4px,2vh,28px) var(--gut) 16px}
+.menu li a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 20px;padding:clamp(8px,1.5vh,18px) 0;text-decoration:none;font:400 clamp(32px,min(9.4vw,6vh),58px)/1.15 Marcellus,serif}
+.menu li span{font:500 16px/1.4 Manrope,sans-serif;color:var(--soft)}
+@media(max-width:560px){.menu li span{flex-basis:100%}}
+.menu li a:active{color:var(--coral)}
+@media(hover:hover){.menu li a{transition:transform .4s var(--ease),color .2s}.menu li a:hover{color:var(--coral);transform:translateX(10px)}}
+.menu .foot{margin-top:auto;padding:16px var(--gut) max(24px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.menu .foot a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.menu .foot .btn{flex:1 1 260px;max-width:420px}
+
+/* opening of an inside page */
+.lead{padding-block:calc(72px + clamp(48px,7vw,104px)) clamp(36px,5vw,64px);display:grid;gap:20px}
+.lead h1{max-width:15ch}
+.more{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;text-decoration:none}
+.more .icon{color:var(--coral);transition:transform .35s var(--ease)}
+@media(hover:hover){.more:hover{text-decoration:underline}.more:hover .icon{transform:translateX(4px)}}
+
+/* closing invitation, in the colour of the reservation form */
+.invite{--ring:#0c2427;background:var(--coral);color:var(--deep);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 48px;padding-block:clamp(56px,7vw,96px)}
+.invite h2{max-width:17ch}
+.invite .btn{background:var(--deep);color:var(--foam);min-height:58px;padding:0 32px}
+@media(hover:hover){.invite .btn:hover{background:#17454a}}
+
+/* footer */
+footer{padding-block:36px max(36px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 32px;font-size:16px;color:var(--soft)}
+footer .logo{color:var(--foam);margin:0}
+footer nav{display:flex;gap:24px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:350px){.btn{white-space:normal}.say{font-size:21px}.logo img{display:none}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The yacht | Voyager</title>
+<meta name="description" content="Every deck of Voyager, an Ocean Alexander 90R with three staterooms, a sky lounge and a beach club.">
+<meta name="theme-color" content="#0c2427">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.lead{background:linear-gradient(#1a4b4e,#1f5557)}
+/* her profile stays in view and the deck you are reading about lights up */
+.decks{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);background:linear-gradient(#1f5557,var(--water) 60%,var(--deep));padding-top:0}
+.profile{position:sticky;top:72px;align-self:start;height:calc(100svh - 72px);display:grid;align-content:center;gap:28px}
+.hull{position:relative;margin-left:calc(-.6*var(--gut))}
+.hull img{width:100%;height:auto}
+.hull .dim{opacity:.3}
+.hull .lit{position:absolute;inset:0;clip-path:inset(var(--a,0%) 0 var(--b,50%) 0);transition:clip-path .7s var(--ease);filter:drop-shadow(0 10px 18px rgba(4,16,18,.35))}
+.picker{display:flex;flex-wrap:wrap;gap:8px}
+.picker a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #5c8f8d;text-decoration:none;font-weight:600;transition:background .25s,color .25s}
+.picker a[aria-current]{background:var(--foam);border-color:var(--foam);color:var(--deep)}
+@media(hover:hover){.picker a:not([aria-current]):hover{border-color:var(--foam)}}
+.level{display:grid;gap:20px;align-content:center;min-height:100svh;padding-block:48px;scroll-margin-top:40px}
+.level h2{font-size:clamp(34px,4.2vw,56px)}.level .lede{color:#cfe1dd}
+.level>img{width:100%;height:auto;border-radius:6px;aspect-ratio:16/9;object-fit:cover}
+.level dl{margin:0;display:grid;gap:18px}
+.level dt{font:400 22px/1.25 Marcellus,serif}.level dd{margin:4px 0 0;color:#cfe1dd}
+@media(max-width:900px){
+ .decks{grid-template-columns:1fr;gap:0;background:var(--water)}
+ .profile{height:auto;z-index:5;top:72px;margin-inline:calc(-1*var(--gut));padding:12px var(--gut) 14px;gap:10px;background:#1f5557}
+ .hull{margin:0 auto;width:min(100%,58svh)}.picker{justify-content:center}.picker a{padding:0 15px;font-size:15px}
+ .level{min-height:0;padding-block:40px;scroll-margin-top:calc(min(100vw,58svh)*.38 + 100px)}
+}
+.facts{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px)}
+.facts dl{margin:0}
+.facts dl div{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-bottom:1px solid #2a4d50}
+.facts dt{color:var(--soft)}.facts dd{margin:0;text-align:right;font-weight:600}
+@media(max-width:860px){.facts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+</svg>
+
+<header id="top">
+ <nav class="bar" aria-label="Main">
+  <a class="logo" href="index.html" aria-label="Voyager home"><img src="assets/logo.png" alt="" width="34" height="34">VOYAGER</a>
+  <ul>
+   <li><a href="destinations.html">Destinations</a></li>
+   <li><a href="yacht.html" aria-current="page">The yacht</a></li>
+   <li><a href="experiences.html">Experiences</a></li>
+   <li><a href="pricing.html">Pricing</a></li>
+   <li><a href="about.html">About</a></li>
+   <li><a href="portal.html">Guest portal</a></li>
+  </ul>
+  <a class="btn" href="index.html#contact">Reserve</a>
+  <button class="burger" id="menu-open" aria-label="Open menu" aria-haspopup="dialog"><svg class="icon"><use href="#i-menu"/></svg></button>
+ </nav>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+ <div class="bar">
+  <a class="logo" href="index.html" aria-label="Voyager home"><img src="assets/logo.png" alt="" width="34" height="34">VOYAGER</a>
+  <button class="burger" id="menu-close" aria-label="Close menu" autofocus><svg class="icon"><use href="#i-x"/></svg></button>
+ </div>
+ <ul>
+  <li><a href="destinations.html">Destinations <span>Seattle to Southeast Alaska</span></a></li>
+  <li><a href="yacht.html" aria-current="page">The yacht <span>Every deck, from sky lounge to beach club</span></a></li>
+  <li><a href="experiences.html">Experiences <span>An evening, a day or a few weeks</span></a></li>
+  <li><a href="pricing.html">Pricing <span>What a charter costs, and common questions</span></a></li>
+  <li><a href="about.html">About <span>Our crew and how we look after the coast</span></a></li>
+ </ul>
+ <div class="foot">
+  <a class="btn" href="index.html#contact">Reserve your voyage <svg class="icon"><use href="#i-go"/></svg></a>
+  <a href="portal.html">Guest portal</a>
+  <a href="tel:+12068090980">Call (206) 809-0980</a>
+ </div>
+</dialog>
+
+<main>
+<section class="lead"><h1>Ninety feet, all yours</h1><p class="lede">Voyager was the first of Ocean Alexander’s 90R Revolution series. You charter the whole yacht, with her captain and crew.</p></section>
+<section class="decks">
+ <div class="profile"><div class="hull" id="hull"><img class="dim" src="assets/vessel.webp" alt="Side profile of Voyager" width="1629" height="617"><img class="lit" src="assets/vessel.webp" alt="" width="1629" height="617"></div>
+ <nav class="picker" aria-label="Decks"><a href="#upper">Upper</a><a href="#main">Main</a><a href="#lower">Lower</a></nav></div>
+ <div><article class="level" id="upper"><h2>The upper deck</h2><p class="lede">All-round views and fresh air, with the captain a few steps away.</p><img src="assets/upper-deck.jpg" alt="Upper deck with bar, sofas and shade sail" width="1400" height="788" loading="lazy"><dl><div><dt>Sky lounge</dt><dd>Deep seating, a bar and a drop-down TV, with glass on every side.</dd></div><div><dt>Sky deck</dt><dd>Open air behind the lounge, with a wet bar, a barbecue and two settees.</dd></div><div><dt>Command center</dt><dd>Join the captain at the main helm and watch the route unfold.</dd></div><div><dt>Bow lounge</dt><dd>A wide sun pad and settee, right at the front of the yacht.</dd></div></dl></article>
+<article class="level" id="main"><h2>The main deck</h2><p class="lede">Where everyone ends up: one long room with windows from floor to ceiling.</p><img src="assets/lounge.jpg" alt="Main salon with sofas and panoramic windows" width="1400" height="788" loading="lazy"><dl><div><dt>Salon</dt><dd>A sitting area with a drop-down TV, a wet bar and formal dining for eight.</dd></div><div><dt>Galley</dt><dd>A full chef’s kitchen. Keep it open and talk to the chef, or close it for a private dinner.</dd></div><div><dt>Main deck lounge</dt><dd>Dinner outdoors for eight, above the beach club.</dd></div></dl></article>
+<article class="level" id="lower"><h2>The lower deck</h2><p class="lede">Quiet cabins at the waterline, and a door straight into the sea.</p><img src="assets/stateroom.jpg" alt="A stateroom with a large bed and wood paneling" width="1400" height="788" loading="lazy"><dl><div><dt>VIP stateroom</dt><dd>The full width of the yacht, with a king bed, sitting area, walk-in closet and windows on both sides.</dd></div><div><dt>Two guest staterooms</dt><dd>Each made up with a king or two twins, with its own bathroom and a large window at sea level.</dd></div><div><dt>Beach club</dt><dd>A glass-roofed lounge at the stern for morning coffee, a swim or stargazing.</dd></div></dl></article></div>
+</section>
+<section class="facts"><h2>Good to know</h2><dl>
+<div><dt>Overnight guests</dt><dd>Up to 6, in three staterooms</dd></div>
+<div><dt>Day guests</dt><dd>Up to 12</dd></div>
+<div><dt>Dining</dt><dd>8 indoors, 8 on deck</dd></div>
+<div><dt>Captain</dt><dd>U.S. Coast Guard licensed, 200-ton Master</dd></div>
+<div><dt>Quiet time at anchor</dt><dd>12+ hours on battery, generators off</dd></div>
+<div><dt>On board</dt><dd>Wi-Fi, Sonos throughout, streaming TV, water toys</dd></div>
+</dl></section>
+<section class="invite"><h2>Come and see her for yourself</h2><a class="btn" href="index.html#contact">Plan your voyage <svg class="icon"><use href="#i-go"/></svg></a></section>
+</main>
+
+<footer>
+ <a class="logo" href="index.html">VOYAGER</a>
+ <nav aria-label="Footer"><a href="destinations.html">Destinations</a><a href="yacht.html">The yacht</a><a href="experiences.html">Experiences</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="portal.html">Guest portal</a></nav>
+ <nav aria-label="Social"><a href="https://www.instagram.com/">Instagram</a><a href="https://www.facebook.com/">Facebook</a></nav>
+ <span>© 2026 Voyager Expeditions LLC. Design mockup.</span>
+</footer>
+
+<script src="site.js"></script>
+<script>
+{
+/* light the deck being read; the numbers are how much of her profile to hide above and below it */
+const hull=document.getElementById('hull'),band={upper:['0%','49%'],main:['49%','29%'],lower:['69%','0%']};
+const links=[...document.querySelectorAll('.picker a')];
+const light=id=>{hull.style.setProperty('--a',band[id][0]);hull.style.setProperty('--b',band[id][1]);
+ links.forEach(l=>l.hash==='#'+id?l.setAttribute('aria-current','location'):l.removeAttribute('aria-current'))};
+/* on small screens the profile sits above the text, so reading starts below it */
+const levels=[...document.querySelectorAll('.level')],profile=document.querySelector('.profile'),stacked=matchMedia('(max-width:900px)');
+const read=()=>{const line=Math.max(innerHeight*.5,stacked.matches?profile.getBoundingClientRect().bottom+40:0);
+ light((levels.findLast(l=>l.getBoundingClientRect().top<line)||levels[0]).id)};
+addEventListener('scroll',read,{passive:true});addEventListener('resize',read);read();
+}
+</script>
+</body>
+</html>
