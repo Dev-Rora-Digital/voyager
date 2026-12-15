@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voyager superyacht website</title>
+<meta name="claude:search" content="A website mockup for Voyager, a luxury superyacht charter based in Seattle. It covers destinations from Puget Sound to Southeast Alaska, onboard experiences, the vessel, events, guest reviews and a reservation form. Deep fjord-green bands, illustrated dusk seascapes and a coral accent, like a premium travel or yacht charter landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--deep:#0c2427;--deep2:#12343a;--sea:#5fb3a8;--coral:#ff8a65;--foam:#e9f1ee;
+--bg:light-dark(#f4f6f3,#0a1a1c);--card:light-dark(#ffffff,#10272a);--ink:light-dark(#0c2427,#e6eeec);--soft:light-dark(#4b6266,#9fb5b3);--line:light-dark(#d6dfdc,#21403f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,76px)}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:24px;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.dark{background:var(--deep);color:var(--foam);--soft:#a9c2bf;--line:#244a4d;--card:#12343a}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:60ch}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:clamp(32px,5vw,56px)}
+.head h2{max-width:16ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font:600 15px Manrope,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:var(--coral);color:#1b0f0a}
+.btn.ghost{border-color:currentColor;background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.link{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(12,36,39,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;gap:24px;height:72px;padding-inline:max(5vw,16px)}
+.logo{font-family:Marcellus,serif;font-size:24px;letter-spacing:.08em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:30px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;font-size:15px;opacity:.88}
+.nav ul a:hover{opacity:1}
+.nav .btn{min-height:42px;padding:0 20px}
+#menu{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+@media(max-width:980px){
+ #menu{display:block}.nav .btn{display:none}
+ .nav ul{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;background:var(--deep);padding:8px max(5vw,16px) 24px;display:none}
+ .nav ul.open{display:flex}.nav ul a{display:block;padding:14px 0;font-size:18px;border-bottom:1px solid #244a4d}
+ .nav ul li.cta{display:block;margin-top:16px}.nav ul li.cta a{border:0;text-align:center;padding:0}
+}
+.nav ul li.cta{display:none}
+@media(max-width:980px){.nav ul li.cta{display:block}}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,940px);display:grid;align-items:end;color:#fff;background:var(--deep);overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;padding:140px max(5vw,16px) clamp(40px,6vw,72px);max-width:1240px;width:100%;margin-inline:auto;display:grid;gap:22px}
+.hero h1{max-width:12ch;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero .lede{color:#dbe8e5;max-width:52ch}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18)}
+.badge b{color:var(--coral)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stats div{border-top:1px solid var(--line);padding-top:18px}
+.stats strong{display:block;font:400 clamp(34px,4vw,54px)/1 Marcellus,serif}
+.stats span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* why */
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+.why ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px}
+.why li h3{font-size:21px;margin-bottom:8px}
+.why li p{color:var(--soft);font-size:15.5px}
+.why li svg{width:34px;height:34px;color:var(--sea);margin-bottom:14px}
+@media(max-width:900px){.why{grid-template-columns:1fr}}
+@media(max-width:560px){.why ul{grid-template-columns:1fr}}
+
+/* vessel */
+.vessel{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center}
+.boat{background:linear-gradient(#173d42,#0c2427);border-radius:24px;padding:clamp(16px,3vw,32px);overflow:hidden}
+.boat text{font:600 17px Manrope,sans-serif;fill:#e9f1ee}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:28px 0}
+.specs div{padding:14px 0;border-bottom:1px solid var(--line)}
+.specs dt{font-size:14px;color:var(--soft)}
+.specs dd{margin:2px 0 0;font-weight:600}
+@media(max-width:900px){.vessel{grid-template-columns:1fr}}
+@media(max-width:560px){.boat text{display:none}}
+
+/* route & destinations */
+.route{display:flex;flex-wrap:wrap;gap:8px 0;margin-bottom:40px;font-size:15px}
+.route span{display:flex;align-items:center;gap:10px;padding-right:12px}
+.route span:not(:last-child)::after{content:"";width:clamp(16px,4vw,56px);height:1px;background:var(--sea)}
+.route i{width:10px;height:10px;border-radius:50%;background:var(--coral);flex:none}
+.dest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.dest article{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.dest svg{aspect-ratio:4/3;width:100%;height:auto}
+.dest .t{padding:24px;display:grid;gap:10px;flex:1;align-content:start}
+.dest .t p{color:var(--soft)}
+.dest .t a{margin-top:6px;justify-self:start}
+@media(max-width:900px){.dest{grid-template-columns:1fr}.dest article{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.dest svg{height:100%;object-fit:cover;aspect-ratio:auto}}
+@media(max-width:560px){.dest article{display:flex}.dest svg{aspect-ratio:16/9}}
+
+/* experiences */
+.exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.exp article{background:var(--bg);padding:clamp(24px,3vw,36px);display:grid;gap:10px;align-content:start;transition:background .25s}
+.exp article:hover{background:var(--card)}
+.exp svg{width:40px;height:40px;color:var(--coral);margin-bottom:8px}
+.exp p{color:var(--soft);font-size:15.5px}
+@media(max-width:900px){.exp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.exp{grid-template-columns:1fr}}
+
+/* events */
+.events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ev{border-radius:20px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.ev svg{width:100%;height:auto;aspect-ratio:16/10}
+.ev .t{padding:22px 24px 26px;display:grid;gap:10px;flex:1;align-content:start}
+.ev .when{font-size:14px;color:var(--sea);font-weight:600}
+.ev p{color:var(--soft);font-size:15.5px}
+.ev .btn{justify-self:start;margin-top:8px;min-height:44px}
+@media(max-width:900px){.events{grid-template-columns:1fr}}
+
+/* partner */
+.partner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px 48px;align-items:center;padding:clamp(28px,4vw,48px);border-radius:24px;background:var(--deep2);color:var(--foam)}
+.partner .mark{font:400 22px/1.2 Marcellus,serif;border:1px solid #3f6a6c;border-radius:16px;padding:22px 26px;text-align:center}
+.partner p{color:#a9c2bf}
+.awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.award{display:flex;gap:18px;align-items:center;padding:24px;border-radius:20px;border:1px solid var(--line)}
+.award svg{width:56px;flex:none;color:var(--coral)}
+.award p{color:var(--soft);font-size:15px}
+@media(max-width:820px){.partner{grid-template-columns:1fr}.awards{grid-template-columns:1fr}}
+
+/* reviews */
+.rv{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.rv::-webkit-scrollbar{display:none}
+.rv figure{flex:0 0 min(420px,85%);scroll-snap-align:start;margin:0;padding:32px;border-radius:20px;background:var(--card);display:flex;flex-direction:column;gap:22px}
+.rv blockquote{margin:0;font:400 clamp(20px,2vw,24px)/1.35 Marcellus,serif;flex:1}
+.rv figcaption{font-size:15px;color:var(--soft)}
+.rv figcaption b{color:var(--ink);display:block}
+.stars{color:var(--coral);letter-spacing:3px;font-size:15px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;font-size:20px;cursor:pointer}
+.arrows button:hover{background:var(--card)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;position:relative}
+.steps div{position:relative;padding-top:38px}
+.steps div::before{content:"";position:absolute;top:8px;left:0;width:18px;height:18px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 6px rgba(255,138,101,.2)}
+.steps div:not(:last-child)::after{content:"";position:absolute;top:16px;left:34px;right:-16px;height:2px;background:linear-gradient(90deg,var(--sea),transparent)}
+.steps h3{margin-bottom:10px}
+.steps p{color:var(--soft)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.steps div:not(:last-child)::after{display:none}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+.info{display:grid;gap:22px;margin-top:32px;align-content:start}
+.info div span{display:block;font-size:14px;color:var(--soft)}
+.info div a,.info div p{font-size:19px;text-decoration:none}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--card);padding:clamp(22px,3vw,40px);border-radius:24px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+label.full,form .full{grid-column:1/-1}
+input,select,textarea{font:16px Manrope,sans-serif;color:inherit;background:transparent;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+select option{color:#0c2427}
+#sent{grid-column:1/-1;font-size:15px;color:var(--sea);min-height:1.4em}
+@media(max-width:900px){.contact{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+
+/* closing + footer */
+.closer{position:relative;overflow:hidden;color:#fff;text-align:center}
+.closer>svg{position:absolute;inset:0;width:100%;height:100%}
+.closer .in{position:relative;display:grid;gap:22px;justify-items:center}
+.closer h2{max-width:18ch}
+footer{background:#081a1c;color:#a9c2bf;font-size:15px}
+.fcols{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:#e9f1ee;font:600 15px Manrope,sans-serif;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #1d3a3c;margin-top:48px;padding-top:24px;font-size:14px}
+@media(max-width:760px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols>div:first-child{grid-column:1/-1}}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header id="top">
+ <nav class="nav" aria-label="Main">
+  <a class="logo" href="#home" aria-label="Voyager home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21h24l-3 5H8z"/><path d="M16 4v15M16 5l9 13H16"/><path d="M16 8l-7 11h7"/></svg>VOYAGER</a>
+  <ul id="links">
+   <li><a href="#destinations">Destinations</a></li>
+   <li><a href="#experiences">Experiences</a></li>
+   <li><a href="#onboard">Onboard</a></li>
+   <li><a href="#events">Events</a></li>
+   <li><a href="#about">About</a></li>
+   <li><a href="#contact">Contact</a></li>
+   <li class="cta"><a class="btn pri" href="#contact">Reserve now</a></li>
+  </ul>
+  <a class="btn pri" href="#contact">Reserve now</a>
+  <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2427"/><stop offset=".45" stop-color="#3c5c63"/><stop offset=".72" stop-color="#d99a84"/><stop offset=".8" stop-color="#ffc39a"/></linearGradient>
+   <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6f73"/><stop offset=".25" stop-color="#1f4146"/><stop offset="1" stop-color="#0a1f22"/></linearGradient>
+   <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2c4"/><stop offset=".35" stop-color="#ffb488" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a65" stop-opacity="0"/></radialGradient>
+   <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d4d3"/></linearGradient>
+   <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e1e22"/><stop offset="1" stop-color="#2b4a52"/></linearGradient>
+   <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#0c2427" stop-opacity="0"/><stop offset="1" stop-color="#0c2427" stop-opacity=".85"/></linearGradient>
+   <symbol id="yacht" viewBox="0 0 640 150">
+    <path d="M24 92h600l-12 10H30z" fill="#9fb0b0"/>
+    <path d="M18 92h612q-20 34-70 40H70q-34-4-52-40z" fill="url(#hull)"/>
+    <path d="M30 116h520q-12 10-30 12H70q-24-2-40-12z" fill="#0f2a2e"/>
+    <path d="M60 92V64h400l62 28z" fill="url(#hull)"/>
+    <path d="M86 72h366l36 15H86z" fill="url(#glass)"/>
+    <path d="M118 64l12-26h290l46 26z" fill="#f3f6f5"/>
+    <path d="M144 45h272l28 13H144z" fill="url(#glass)"/>
+    <path d="M176 38l14-20h180l30 20z" fill="#e8eeed"/>
+    <path d="M200 23h160l14 9H200z" fill="url(#glass)"/>
+    <path d="M206 18l14-12h120l20 12" fill="none" stroke="#dfe7e6" stroke-width="5"/>
+    <path d="M270 6V-4" stroke="#dfe7e6" stroke-width="3"/>
+    <g fill="#ffd2a6"><rect x="110" y="76" width="22" height="7" rx="2"/><rect x="232" y="76" width="30" height="7" rx="2"/><rect x="330" y="76" width="22" height="7" rx="2"/><rect x="184" y="48" width="26" height="6" rx="2"/><rect x="300" y="48" width="20" height="6" rx="2"/><circle cx="140" cy="104" r="3"/><circle cx="170" cy="104" r="3"/><circle cx="380" cy="104" r="3"/><circle cx="410" cy="104" r="3"/></g>
+   </symbol>
+  </defs>
+  <rect width="1440" height="900" fill="url(#sky)"/>
+  <circle cx="1040" cy="560" r="300" fill="url(#sun)"/>
+  <circle cx="1040" cy="600" r="46" fill="#fff0de"/>
+  <path d="M0 560 160 470 260 520 420 400 520 470 640 380 780 500 900 450 1040 540 1200 430 1320 500 1440 450V640H0z" fill="#8ea5a8" opacity=".55"/>
+  <path d="M1080 470l30-14 26 10" fill="none" stroke="#fff" stroke-width="5" opacity=".5"/>
+  <path d="M600 410l40-30 46 40" fill="none" stroke="#fff" stroke-width="6" opacity=".45"/>
+  <path d="M0 600 120 540 250 580 380 500 520 590 660 560 760 610H0z" fill="#4c6a6f"/>
+  <path d="M1440 590 1320 530 1200 570 1100 540 980 610H1440z" fill="#4c6a6f"/>
+  <path d="M0 612C80 600 140 560 220 575S380 620 520 618H0z" fill="#21403f"/>
+  <g fill="#173234">
+   <path d="M30 612l14-46 14 46zM70 612l18-62 18 62zM112 612l12-38 12 38zM150 612l16-52 16 52zM196 612l12-40 12 40zM236 615l14-44 14 44zM280 616l10-30 10 30z"/>
+   <path d="M1180 612l16-54 16 54zM1222 612l12-40 12 40zM1262 612l18-60 18 60zM1310 612l14-46 14 46zM1350 612l16-56 16 56zM1394 612l14-42 14 42z"/>
+   <path d="M1140 614c80-14 200-30 300-26v26z"/>
+  </g>
+  <rect y="612" width="1440" height="288" fill="url(#sea)"/>
+  <g stroke="#ffcfa8" stroke-linecap="round" opacity=".75">
+   <path d="M990 630h100M970 650h140M1000 672h80M960 694h160M1010 720h60M980 748h120" stroke-width="3"/>
+  </g>
+  <g stroke="#7f9ea0" stroke-linecap="round" opacity=".35" stroke-width="2">
+   <path d="M120 660h180M420 690h120M260 740h240M80 800h160M560 770h200M1200 700h140M1240 780h160M700 840h260"/>
+  </g>
+  <use href="#yacht" x="380" y="560" width="560" height="131"/>
+  <g opacity=".22" transform="translate(0 1350) scale(1 -1)"><use href="#yacht" x="380" y="560" width="560" height="131"/></g>
+  <path d="M370 690q280 14 580-4" stroke="#e9f1ee" stroke-width="2" opacity=".5" fill="none"/>
+  <rect width="1440" height="900" fill="url(#shade)"/>
+ </svg>
+ <div class="in">
+  <div class="badges"><span class="badge"><b>★ 4.9</b> average guest rating</span><span class="badge">Best Yacht Charter in America, LUXlife 2024 to 2026</span></div>
+  <h1>Welcome aboard Voyager</h1>
+  <p class="lede">The ultimate yacht charter in the Pacific Northwest. Cruise Seattle, the San Juans, Victoria, Desolation Sound and Southeast Alaska on a five-star superyacht built for luxury, adventure and moments that last.</p>
+  <div class="row"><a class="btn pri" href="#contact">Reserve your charter</a><a class="btn ghost" href="#experiences">Explore voyages</a></div>
+ </div>
+</section>
+
+<section class="band dark" aria-label="Voyager in numbers">
+ <div class="wrap stats">
+  <div><strong>100,000+</strong><span>nautical miles logged by our crew</span></div>
+  <div><strong>$455K+</strong><span>given to conservation efforts</span></div>
+  <div><strong>4.9 / 5</strong><span>average guest rating</span></div>
+  <div><strong>3 years</strong><span>running named best in America</span></div>
+ </div>
+</section>
+
+<section class="band" id="about">
+ <div class="wrap why">
+  <div>
+   <h2>Experience-first luxury, built around you</h2>
+   <p class="lede" style="margin-top:22px">Every Voyager charter is shaped around your pace and your people, with five-star hospitality from a crew who know these waters better than anyone.</p>
+   <p style="margin-top:28px"><a class="link" href="#contact">Plan a charter with us</a></p>
+  </div>
+  <ul>
+   <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 3l3 8 9 .5-7 5.5 2.5 9L16 21l-7.5 5 2.5-9-7-5.5 9-.5z"/></svg><h3>Five-star service</h3><p>Gourmet dining, white-glove hospitality, private karaoke, Sonos audio throughout and a full set of water toys.</p></li>
+   <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="16" cy="16" r="12"/><path d="M16 4v24M4 16h24M16 16l6-6"/></svg><h3>U.S.C.G. Master Captains</h3><p>A professional crew holding a 200-ton Master license and more than 100,000 nautical miles at sea.</p></li>
+   <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 24c4-3 7-3 10 0s7 3 10 0 5-2 6-1"/><path d="M8 20l6-12 4 7 3-4 5 9"/></svg><h3>Local insight</h3><p>Pacific Northwest guides who know the hidden coves and the anchorages that only open with the tide.</p></li>
+   <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 26C6 12 14 5 27 5c0 13-7 21-21 21z"/><path d="M6 26L19 13"/></svg><h3>Eco-luxury commitment</h3><p>Low-emission and carbon-offset cruising, recycling on board and vegetarian dining options.</p></li>
+   <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 27h22M7 27V12l9-7 9 7v15M13 27v-7h6v7"/></svg><h3>Trusted partnerships</h3><p>The exclusive yacht partner of the Four Seasons Hotel Seattle.</p></li>
+   <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z"/><path d="M12 5v19M20 8v19"/></svg><h3>Fully bespoke itineraries</h3><p>From glacial fjord escapes to Seattle yacht weddings, each charter is planned around you.</p></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band dark" id="onboard">
+ <div class="wrap vessel">
+  <div class="boat">
+   <svg viewBox="0 0 700 300" role="img" aria-label="Side profile of the Voyager, an Ocean Alexander 90R, with the sundeck, main salon, staterooms, beach club and swim platform labelled">
+    <path d="M0 240q350-18 700 0v60H0z" fill="#0a1f22"/>
+    <g stroke="#5fb3a8" stroke-width="1.2" opacity=".35"><path d="M40 262h120M220 276h200M480 260h160"/></g>
+    <use href="#yacht" x="40" y="110" width="620" height="146"/>
+    <g stroke="#ff8a65" stroke-width="1.5" fill="#ff8a65">
+     <path d="M330 118V60" fill="none"/><circle cx="330" cy="120" r="4"/>
+     <path d="M260 178V150h-60" fill="none"/><circle cx="260" cy="180" r="4"/>
+     <path d="M520 214v42" fill="none"/><circle cx="520" cy="212" r="4"/>
+     <path d="M95 210V150" fill="none"/><circle cx="95" cy="212" r="4"/>
+     <path d="M60 226l-10 48" fill="none"/><circle cx="60" cy="226" r="4"/>
+    </g>
+    <text x="300" y="52">Sundeck and flybridge</text>
+    <text x="110" y="144">Main salon</text>
+    <text x="470" y="282">Three staterooms</text>
+    <text x="40" y="142">Beach club</text>
+    <text x="10" y="292">Swim platform</text>
+   </svg>
+  </div>
+  <div>
+   <h2>Your private superyacht</h2>
+   <p class="lede" style="margin-top:20px">Discover the amenities, staterooms and culinary excellence that await on board Voyager, an Ocean Alexander 90R built for long days on the water and quiet nights at anchor.</p>
+   <dl class="specs">
+    <div><dt>Vessel</dt><dd>Ocean Alexander 90R</dd></div>
+    <div><dt>Accommodation</dt><dd>Three staterooms</dd></div>
+    <div><dt>On the water</dt><dd>Beach club and swim platform</dd></div>
+    <div><dt>Captaincy</dt><dd>200-ton Master license</dd></div>
+    <div><dt>Entertainment</dt><dd>Sonos audio and private karaoke</dd></div>
+    <div><dt>Home port</dt><dd>Westlake Ave, Seattle</dd></div>
+   </dl>
+   <div class="row"><a class="btn pri" href="#contact">Tour the vessel</a><a class="btn ghost" href="#experiences">See life on board</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="destinations">
+ <div class="wrap">
+  <div class="head"><h2>The horizon is yours</h2><p class="lede">Secluded anchorages, coastal towns and wilderness lodges, from the city skyline to Alaska's glacial fjords.</p></div>
+  <div class="route" aria-label="Cruising range"><span><i></i>Seattle</span><span><i></i>San Juan Islands</span><span><i></i>Victoria</span><span><i></i>Desolation Sound</span><span><i></i>Southeast Alaska</span></div>
+  <div class="dest">
+   <article>
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c3a6"/><stop offset="1" stop-color="#f4dccb"/></linearGradient></defs><rect width="400" height="300" fill="url(#d1)"/><path d="M0 190l70-40 60 30 90-60 80 50 100-30v60H0z" fill="#c6c9cf" opacity=".7"/><g fill="#2f4c52"><rect x="40" y="150" width="26" height="60"/><rect x="72" y="130" width="22" height="80"/><rect x="100" y="160" width="30" height="50"/><rect x="250" y="140" width="24" height="70"/><rect x="280" y="120" width="20" height="90"/><rect x="306" y="155" width="34" height="55"/><path d="M196 210V110h8v100zM180 106q20-16 40 0l-6 6h-28z"/><rect x="198" y="60" width="4" height="46"/></g><rect y="208" width="400" height="92" fill="#2b5a60"/><g stroke="#f6c3a6" stroke-width="2" opacity=".6"><path d="M60 232h60M200 248h90M120 270h70"/></g><use href="#yacht" x="210" y="214" width="150" height="35"/></svg>
+    <div class="t"><h3>Seattle and Puget Sound</h3><p>Cruise through iconic city skylines, island inlets and historic harbors, with waterfront dining and the Sound's natural beauty close at hand.</p><a class="link" href="#contact">Explore Seattle</a></div>
+   </article>
+   <article>
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd8d2"/><stop offset="1" stop-color="#e7efe9"/></linearGradient></defs><rect width="400" height="300" fill="url(#d2)"/><path d="M0 180q100-50 200-10t200-20v60H0z" fill="#88a9a5"/><path d="M30 200q60-40 140 0zM230 205q70-50 160-5z" fill="#3f6a5c"/><g fill="#24463b"><path d="M60 196l10-34 10 34zM86 194l12-42 12 42zM118 196l8-28 8 28zM270 198l12-44 12 44zM300 196l10-36 10 36zM330 198l14-46 14 46z"/></g><rect y="200" width="400" height="100" fill="#3d7b7d"/><g stroke="#e7efe9" stroke-width="2" opacity=".5"><path d="M40 230h80M220 250h120M90 276h90"/></g><path d="M150 252q14-18 30-4 4 10-30 4z" fill="#0f2a2e"/><path d="M168 236l6-14 2 14" fill="#0f2a2e"/></svg>
+    <div class="t"><h3>San Juan and Gulf Islands</h3><p>Island-hop through serene bays, remote parks and charming towns, with hiking, kayaking and orca sightings along the way.</p><a class="link" href="#contact">Explore the islands</a></div>
+   </article>
+   <article>
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9eb7c2"/><stop offset="1" stop-color="#dce8ea"/></linearGradient></defs><rect width="400" height="300" fill="url(#d3)"/><path d="M0 220 70 60l60 90 50-110 80 130 60-80 80 130z" fill="#6f8b95"/><path d="M70 60l22 50-14-8-8 14-10-24-12 18zM180 40l26 60-16-10-10 14-8-30-14 20zM320 110l20 34-12-6-8 10-6-18-8 8z" fill="#f4f8f9"/><path d="M0 220l90-60 60 60z M240 220l100-70 60 50v20z" fill="#2c4d4f"/><rect y="218" width="400" height="82" fill="#1f4a50"/><path d="M150 236h60l-6 6h-48zM220 260h40l-4 5h-32z" fill="#e9f3f4" opacity=".85"/><use href="#yacht" x="240" y="224" width="110" height="26"/></svg>
+    <div class="t"><h3>Coastal British Columbia and Alaska</h3><p>From Victoria to Desolation Sound and Alaska's fjords, explore untouched wilderness, dramatic scenery and remote luxury lodges.</p><a class="link" href="#contact">Explore the north</a></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="experiences" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><h2>Our premier voyages</h2><p class="lede">Half-day cruises, multi-day escapes and celebrations, each one shaped around your occasion.</p></div>
+  <div class="exp" id="exp"></div>
+ </div>
+</section>
+
+<section class="band dark" id="events">
+ <div class="wrap">
+  <div class="head"><h2>Upcoming events on the water</h2><p class="lede">Seattle's best seats are afloat. Reserve early, as event dates book out first.</p></div>
+  <div class="events" id="ev"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="partner">
+   <div class="mark">Four Seasons<br>Hotel Seattle</div>
+   <div><h3>Exclusive hospitality partner</h3><p style="margin-top:8px">Voyager is the exclusive yacht partner of the Four Seasons Hotel Seattle, pairing a night ashore with a day at sea.</p></div>
+   <a class="btn ghost" href="#contact">Ask about stay and sail</a>
+  </div>
+  <div class="awards">
+   <div class="award"><svg viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="20" r="16"/><path d="M14 33l-4 20 14-7 14 7-4-20"/><path d="M24 11l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L15 18l6-1z" fill="currentColor"/></svg><div><h3>Best Yacht Charter in America</h3><p>LUXlife Awards, named three years running, 2024 to 2026.</p></div></div>
+   <div class="award"><svg viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="20" r="16"/><path d="M14 33l-4 20 14-7 14 7-4-20"/><path d="M16 20l6 6 10-11"/></svg><div><h3>Excellence in Maritime Luxury</h3><p>LTG global award for luxury travel.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="rvh">
+ <div class="wrap">
+  <div class="head"><h2 id="rvh">Words from our guests</h2><div class="arrows"><button id="prev" aria-label="Previous review">←</button><button id="next" aria-label="Next review">→</button></div></div>
+  <div class="rv" id="rv" tabindex="0" aria-label="Guest reviews"></div>
+ </div>
+</section>
+
+<section class="band dark">
+ <div class="wrap">
+  <div class="head"><h2>Effortless planning, start to finish</h2><p class="lede">Three steps between you and the water. We handle everything else.</p></div>
+  <div class="steps">
+   <div><h3>Plan your trip</h3><p>Share your wishes, and we'll craft a custom luxury yachting experience to the destination of your choice.</p></div>
+   <div><h3>Pick your date</h3><p>Select your dates, and we'll connect with you to finalize every detail as part of the planning process.</p></div>
+   <div><h3>Pack your bags</h3><p>We'll handle the rest. Our goal is a once-in-a-lifetime charter, from the first pour to the last sunset.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="contact">
+ <div class="wrap contact">
+  <div>
+   <h2>Reserve your voyage</h2>
+   <p class="lede" style="margin-top:20px">Tell us about your occasion and preferred dates. Our charter team will come back to you with an itinerary and pricing.</p>
+   <div class="info">
+    <div><span>Phone</span><a href="tel:+12068090980">(206) 809-0980</a></div>
+    <div><span>Email</span><a href="mailto:info@voyagersuperyacht.com">info@voyagersuperyacht.com</a></div>
+    <div><span>Marina</span><p>2520 Westlake Ave N, Seattle, WA 98109</p></div>
+   </div>
+  </div>
+  <form id="f" novalidate>
+   <label>First name<input id="fn" name="fn" autocomplete="given-name"></label>
+   <label>Last name<input id="ln" name="ln" autocomplete="family-name"></label>
+   <label>Email<input id="em" name="em" type="email" autocomplete="email"></label>
+   <label>Phone<input id="ph" name="ph" type="tel" autocomplete="tel"></label>
+   <label>Experience<select id="xp" name="xp"><option>Scenic cruise</option><option>Culinary voyage</option><option>Wellness on the water</option><option>Celebration or private event</option><option>Wedding or engagement</option><option>Custom itinerary</option><option>Event charter</option></select></label>
+   <label>Preferred date<input id="dt" name="dt" type="date"></label>
+   <label class="full">Tell us about your voyage<textarea id="msg" name="msg" placeholder="Guests, occasion, destinations you have in mind"></textarea></label>
+   <div class="full row" style="align-items:center"><button class="btn pri" type="submit">Send enquiry</button></div>
+   <p id="sent" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<section class="band closer">
+ <svg viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2427"/><stop offset=".6" stop-color="#245057"/><stop offset="1" stop-color="#ff9e7a"/></linearGradient></defs><rect width="1440" height="500" fill="url(#cl)"/><path d="M0 420 200 330 380 390 560 300 760 400 960 320 1160 390 1440 310V500H0z" fill="#173b40"/><path d="M0 460q720-40 1440 0v40H0z" fill="#0c2427"/></svg>
+ <div class="in wrap">
+  <h2>Your once-in-a-lifetime voyage starts here</h2>
+  <p class="lede" style="color:#dbe8e5">Seattle to Southeast Alaska, half a day or a fortnight.</p>
+  <a class="btn pri" href="#contact">Reserve now</a>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div class="fcols">
+   <div><a class="logo" href="#home" style="color:#e9f1ee">VOYAGER</a><p style="margin-top:14px;max-width:34ch">Luxury superyacht charters across the Pacific Northwest, operated by Voyager Expeditions LLC.</p></div>
+   <div><h4>Destinations</h4><ul><li><a href="#destinations">Seattle and Puget Sound</a></li><li><a href="#destinations">San Juan Islands</a></li><li><a href="#destinations">British Columbia</a></li><li><a href="#destinations">Southeast Alaska</a></li></ul></div>
+   <div><h4>Voyager</h4><ul><li><a href="#experiences">Experiences</a></li><li><a href="#onboard">Onboard</a></li><li><a href="#events">Events</a></li><li><a href="#about">About</a></li></ul></div>
+   <div><h4>Contact</h4><ul><li><a href="tel:+12068090980">(206) 809-0980</a></li><li><a href="mailto:info@voyagersuperyacht.com">Email us</a></li><li><a href="https://www.instagram.com/">Instagram</a></li><li><a href="https://www.facebook.com/">Facebook</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Voyager Expeditions LLC</span><span>Design mockup. Illustrations stand in for final photography.</span></div>
+ </div>
+</footer>
+
+<script>
+{
+const ic={
+ scenic:'<path d="M3 24c4-3 7-3 10 0s7 3 10 0 5-2 6-1"/><circle cx="22" cy="10" r="4"/><path d="M4 18l6-8 5 6"/>',
+ food:'<path d="M9 4v10a3 3 0 0 0 6 0V4M12 4v24M22 4c-3 2-4 6-4 10h4v14"/>',
+ well:'<path d="M16 27c-6-4-10-8-10-13a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 5-4 9-10 13z"/>',
+ party:'<path d="M10 4l2 7-6 17 8-6 8 6-6-17 2-7"/><path d="M24 4l2 3M28 10l-3 1M6 6l2 2"/>',
+ ring:'<circle cx="16" cy="19" r="8"/><path d="M12 8l4-4 4 4-4 3z"/>',
+ map:'<path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z"/><path d="M12 5v19M20 8v19"/>'};
+const exp=[
+ ['scenic','Scenic cruises','Daytime tours or golden sunsets with stunning views of Seattle’s lakes, skyline and surrounding natural beauty.'],
+ ['food','Culinary voyages','Gourmet brunches or a dinner extravaganza with fine wine, curated menus and waterfront dining at its best.'],
+ ['well','Wellness on the water','Spa treatments such as facials and massages while cruising peacefully through calm, scenic waters.'],
+ ['party','Celebrations and private events','Birthdays, company offsites and celebrations with cocktails, music and unmatched views from dock or deck.'],
+ ['ring','Weddings and engagements','Proposals, elopements or honeymoons on a romantic private cruise, champagne in hand.'],
+ ['map','Custom itineraries','From island-hopping to whale watching, every charter is tailored to your vision, pace and destination.']];
+document.getElementById('exp').innerHTML=exp.map(([i,h,p])=>`<article><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg><h3>${h}</h3><p>${p}</p></article>`).join('');
+
+const scene=(sky,body)=>`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="${sky}"/>${body}</svg>`;
+const ev=[
+ ['December','Holiday parades','Join the festive boat parades with lights on the water, warm drinks on deck and carols across the Sound.',scene('#0e2a33','<g fill="#ffd2a6"><circle cx="40" cy="40" r="1.5"/><circle cx="120" cy="24" r="1.5"/><circle cx="300" cy="50" r="1.5"/><circle cx="360" cy="20" r="1.5"/></g><path d="M0 170l80-30 120 20 100-30 100 20v20H0z" fill="#173b40"/><rect y="168" width="400" height="82" fill="#0a1f22"/><g fill="#ff8a65"><circle cx="100" cy="150" r="3"/><circle cx="118" cy="146" r="3"/><circle cx="136" cy="150" r="3"/></g><g fill="#ffd2a6"><circle cx="250" cy="140" r="3"/><circle cx="268" cy="132" r="3"/><circle cx="286" cy="140" r="3"/><circle cx="304" cy="146" r="3"/></g><use href="#yacht" x="150" y="140" width="160" height="38"/><g stroke="#ffd2a6" stroke-width="2" opacity=".4"><path d="M170 196h120M190 214h80"/></g>')],
+ ['July 4','Independence Day','The best seat for the Lake Union fireworks, with dinner and drinks served on deck as the sky lights up.',scene('#10243a','<g stroke-width="2" fill="none"><g stroke="#ff8a65"><path d="M120 70l-24-20M120 70l24-20M120 70l0-30M120 70l-30 6M120 70l30 6M120 70l-20 22M120 70l20 22"/></g><g stroke="#ffd2a6"><path d="M270 50l-18-16M270 50l18-16M270 50v-24M270 50l-22 4M270 50l22 4M270 50l-14 18M270 50l14 18"/></g><g stroke="#5fb3a8"><path d="M330 100l-12-10M330 100l12-10M330 100v-16M330 100l-14 10M330 100l14 10"/></g></g><g fill="#1b3246"><rect x="20" y="140" width="30" height="40"/><rect x="56" y="120" width="22" height="60"/><rect x="300" y="130" width="34" height="50"/><rect x="340" y="110" width="22" height="70"/></g><rect y="178" width="400" height="72" fill="#0b1b2a"/><use href="#yacht" x="120" y="150" width="160" height="38"/>')],
+ ['Summer','Seafair','Watch the air show and hydroplane races from the water, with front-row views and the crew taking care of everything.',scene('#9fc7d6','<path d="M60 70l60-8 6-6 4 6 40 2-40 4-6 8z" fill="#33505a"/><path d="M220 50l50-6 5-5 3 5 32 2-32 3-5 7z" fill="#33505a"/><g stroke="#fff" stroke-width="3" opacity=".8" fill="none"><path d="M0 80q40-4 60-10M140 60q40-10 80-10"/></g><path d="M0 170l120-30 100 20 180-24v34H0z" fill="#5f8a8a"/><rect y="168" width="400" height="82" fill="#2b6a73"/><path d="M40 200l50-6 6 6h-56z" fill="#ff8a65"/><path d="M96 200q40-4 90 2" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><use href="#yacht" x="200" y="150" width="160" height="38"/>')]];
+document.getElementById('ev').innerHTML=ev.map(([w,h,p,s])=>`<article class="ev">${s}<div class="t"><span class="when">${w}</span><h3>${h}</h3><p>${p}</p><a class="btn pri" href="#contact">Reserve this event</a></div></article>`).join('');
+
+const rv=[
+ ['Voyager is an incredible boat and was perfect for our cruise around Seattle’s waterways.','John P','Newport Beach, CA','5.0'],
+ ['I am back and settled, still relishing our amazing voyage! The Voyager crew went above and beyond to make my birthday special.','Dana','Seattle, WA','4.9'],
+ ['We can’t say enough about the magical experience we had on board the Voyager.','Valerie and Kael Kelly','Charter guests','4.9'],
+ ['The Voyager is the ultimate in luxury, with sumptuous comfort, modern design, spacious interior and decks, and expansive views.','Jonathan Kil','Charter guest','4.9'],
+ ['Arrived back in the real world and am busy informing everyone within hearing distance of my best 10 days ever in 8 decades!','Linda Tulo','Charter guest','4.9']];
+const box=document.getElementById('rv');
+box.innerHTML=rv.map(([q,n,l,r])=>`<figure><span class="stars" aria-label="${r} out of 5">★★★★★ <span style="letter-spacing:0;color:var(--soft)">${r}</span></span><blockquote>“${q}”</blockquote><figcaption><b>${n}</b>${l}</figcaption></figure>`).join('');
+const step=d=>{const f=box.querySelector('figure');box.scrollBy({left:d*(f.offsetWidth+20),behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+const hd=document.getElementById('top');
+const onS=()=>hd.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onS,{passive:true});onS();
+
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o);hd.classList.add('solid')});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('fn').value.trim();document.getElementById('sent').textContent=`Thank you${n?', '+n.replace(/[<>&]/g,''):''}. In the live site this enquiry would go to the charter team; this mockup does not send it.`});
+}
+</script>
+</body>
+</html>

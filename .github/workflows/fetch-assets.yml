@@ -1,0 +1,23 @@
+name: Fetch site assets
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download photos and video from the live sites
+        run: |
+          grep -v '^#' assets/sources.txt | while read -r name url; do
+            [ -n "$name" ] || continue
+            curl -fsSL --retry 3 -o "assets/$name" "$url" && echo "ok $name" || echo "FAILED $name"
+          done
+          ls -la assets
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || git commit -m "Add photos and video from live Voyager sites"
+          git push
