@@ -1,24 +1,17 @@
-# name url
-hero.mp4 https://framerusercontent.com/assets/unSrJZCGnO4vYKfLTgHUcQuO8.mp4
-vessel.png https://framerusercontent.com/images/FE8lBU0Ymrx5TbRzhIid9AcWCY.png
-four-seasons.jpeg https://framerusercontent.com/images/0l4qY9ZN0wa3bSqWzvbbxNSJA.jpeg
-award-luxlife.png https://framerusercontent.com/images/wnGZmwSlyrXQhzBqjqMSS61kAE.png
-award-ltg.png https://framerusercontent.com/images/1AvLA5xEdhkVBckdcwSTIfprBO0.png
-exp-1.webp https://framerusercontent.com/images/5HQuD40yKpdXOrHgVmm2DXOGh3A.webp
-exp-2.webp https://framerusercontent.com/images/6gdg8oLZEwV9zeCgwDGTOt2c.webp
-exp-3.webp https://framerusercontent.com/images/YxxFm1LTRfwFGlA3h8r1cXZD3NM.webp
-exp-4.jpg https://framerusercontent.com/images/uqN7oHWovthNmc7EfOoAWT7v0.jpg
-exp-5.png https://framerusercontent.com/images/OzSCbJZase16aJAZvvocrjoyhCM.png
-exp-6.png https://framerusercontent.com/images/drajN4JlC1NeoCqc6JivgJwq84.png
-seafair.jpeg https://framerusercontent.com/images/oU0awmzSs8Gs3bqvIwGceUDOr3o.jpeg
-contact-banner.webp https://framerusercontent.com/images/s3cGWrUth7r503aRWzjRcVAgPjE.webp
-logo.png https://static.wixstatic.com/media/4e2df7_1e1f3363ce724407896944445d12c839~mv2.png
-logo-footer.png https://static.wixstatic.com/media/4e2df7_d22a7c1237c540ee8e21f178a24d1047~mv2.png
-onboard.jpeg https://static.wixstatic.com/media/416ad0_5d9a1630060546d687e68114d2e95d0b~mv2.jpeg
-bell-harbor.jpg https://static.wixstatic.com/media/416ad0_ad901226b4f44dcc999b05f1d7f88e3d~mv2.jpg
-partner.jpg https://static.wixstatic.com/media/416ad0_eca2328f2e904058beb4fdef6ffeb97a~mv2.jpg
-west-vancouver-island.jpeg https://static.wixstatic.com/media/4e2df7_aee357a6f076496fa745414e1eaad033~mv2.jpeg
-seafair-f35.jpeg https://static.wixstatic.com/media/416ad0_f3fbb1772a0a4b78971cc3cd757e2a3a~mv2.jpeg
-independence-day.jpeg https://static.wixstatic.com/media/416ad0_24e21dc3133d4a91a1604dfa5ce774e7~mv2.jpeg
-misty-fjord-ak.jpeg https://static.wixstatic.com/media/416ad0_ee660326b9194a049280192fa52905ce~mv2.jpeg
-bc-sunrise.jpeg https://static.wixstatic.com/media/416ad0_30b32c7f5ed74d5593c68e14fb52b00f~mv2.jpeg
+# Web-optimised copies of photos and video from the live Voyager sites.
+# file  <-  original source
+hero.mp4                  <- https://framerusercontent.com/assets/unSrJZCGnO4vYKfLTgHUcQuO8.mp4 (re-encoded 1080p, no audio)
+hero-poster.jpg           <- frame from hero.mp4
+vessel.png                <- https://framerusercontent.com/images/FE8lBU0Ymrx5TbRzhIid9AcWCY.png
+guests-on-deck.jpg        <- https://framerusercontent.com/images/0l4qY9ZN0wa3bSqWzvbbxNSJA.jpeg
+award-luxlife.png         <- https://framerusercontent.com/images/wnGZmwSlyrXQhzBqjqMSS61kAE.png
+award-ltg.png             <- https://framerusercontent.com/images/1AvLA5xEdhkVBckdcwSTIfprBO0.png
+logo.png                  <- https://static.wixstatic.com/media/4e2df7_1e1f3363ce724407896944445d12c839~mv2.png
+onboard.jpg               <- https://static.wixstatic.com/media/416ad0_5d9a1630060546d687e68114d2e95d0b~mv2.jpeg
+bell-harbor.jpg           <- https://static.wixstatic.com/media/416ad0_ad901226b4f44dcc999b05f1d7f88e3d~mv2.jpg
+salon.jpg                 <- https://static.wixstatic.com/media/416ad0_eca2328f2e904058beb4fdef6ffeb97a~mv2.jpg
+west-vancouver-island.jpg <- https://static.wixstatic.com/media/4e2df7_aee357a6f076496fa745414e1eaad033~mv2.jpeg
+seafair.jpg               <- https://static.wixstatic.com/media/416ad0_f3fbb1772a0a4b78971cc3cd757e2a3a~mv2.jpeg
+independence-day.jpg      <- https://static.wixstatic.com/media/416ad0_24e21dc3133d4a91a1604dfa5ce774e7~mv2.jpeg
+misty-fjord-ak.jpg        <- https://static.wixstatic.com/media/416ad0_ee660326b9194a049280192fa52905ce~mv2.jpeg
+bc-sunrise.jpg            <- https://static.wixstatic.com/media/416ad0_30b32c7f5ed74d5593c68e14fb52b00f~mv2.jpeg

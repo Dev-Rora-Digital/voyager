@@ -187,13 +187,27 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 @media(max-width:760px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols>div:first-child{grid-column:1/-1}}
 .note{font-size:13px;color:var(--soft);margin-top:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hero video,.closer .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,36,39,.55) 0%,rgba(12,36,39,.1) 35%,rgba(12,36,39,.85) 100%)}
+.closer .shade{background:rgba(12,36,39,.6)}
+.logo img{width:34px;height:34px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gallery figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/3}
+.gallery figure.wide{grid-column:1/-1;aspect-ratio:auto;background:#4f6166}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.dest img{aspect-ratio:4/3;width:100%;object-fit:cover}
+.ev img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.award img{width:96px;height:72px;object-fit:contain;flex:none;border-radius:10px;background:#4f6166;padding:6px}
+@media(max-width:900px){.dest article img{height:100%;aspect-ratio:auto}}
+@media(max-width:560px){.dest article img{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.hero video{display:none}.hero{background:#0c2427 url(assets/hero-poster.jpg) center/cover}}
 </style>
 </head>
 <body>
 
 <header id="top">
  <nav class="nav" aria-label="Main">
-  <a class="logo" href="#home" aria-label="Voyager home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21h24l-3 5H8z"/><path d="M16 4v15M16 5l9 13H16"/><path d="M16 8l-7 11h7"/></svg>VOYAGER</a>
+  <a class="logo" href="#home" aria-label="Voyager home"><img src="assets/logo.png" alt="" width="34" height="34">VOYAGER</a>
   <ul id="links">
    <li><a href="#destinations">Destinations</a></li>
    <li><a href="#experiences">Experiences</a></li>
@@ -210,55 +224,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <main>
 <section class="hero" id="home">
- <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs>
-   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2427"/><stop offset=".45" stop-color="#3c5c63"/><stop offset=".72" stop-color="#d99a84"/><stop offset=".8" stop-color="#ffc39a"/></linearGradient>
-   <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6f73"/><stop offset=".25" stop-color="#1f4146"/><stop offset="1" stop-color="#0a1f22"/></linearGradient>
-   <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2c4"/><stop offset=".35" stop-color="#ffb488" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a65" stop-opacity="0"/></radialGradient>
-   <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d4d3"/></linearGradient>
-   <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e1e22"/><stop offset="1" stop-color="#2b4a52"/></linearGradient>
-   <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#0c2427" stop-opacity="0"/><stop offset="1" stop-color="#0c2427" stop-opacity=".85"/></linearGradient>
-   <symbol id="yacht" viewBox="0 0 640 150">
-    <path d="M24 92h600l-12 10H30z" fill="#9fb0b0"/>
-    <path d="M18 92h612q-20 34-70 40H70q-34-4-52-40z" fill="url(#hull)"/>
-    <path d="M30 116h520q-12 10-30 12H70q-24-2-40-12z" fill="#0f2a2e"/>
-    <path d="M60 92V64h400l62 28z" fill="url(#hull)"/>
-    <path d="M86 72h366l36 15H86z" fill="url(#glass)"/>
-    <path d="M118 64l12-26h290l46 26z" fill="#f3f6f5"/>
-    <path d="M144 45h272l28 13H144z" fill="url(#glass)"/>
-    <path d="M176 38l14-20h180l30 20z" fill="#e8eeed"/>
-    <path d="M200 23h160l14 9H200z" fill="url(#glass)"/>
-    <path d="M206 18l14-12h120l20 12" fill="none" stroke="#dfe7e6" stroke-width="5"/>
-    <path d="M270 6V-4" stroke="#dfe7e6" stroke-width="3"/>
-    <g fill="#ffd2a6"><rect x="110" y="76" width="22" height="7" rx="2"/><rect x="232" y="76" width="30" height="7" rx="2"/><rect x="330" y="76" width="22" height="7" rx="2"/><rect x="184" y="48" width="26" height="6" rx="2"/><rect x="300" y="48" width="20" height="6" rx="2"/><circle cx="140" cy="104" r="3"/><circle cx="170" cy="104" r="3"/><circle cx="380" cy="104" r="3"/><circle cx="410" cy="104" r="3"/></g>
-   </symbol>
-  </defs>
-  <rect width="1440" height="900" fill="url(#sky)"/>
-  <circle cx="1040" cy="560" r="300" fill="url(#sun)"/>
-  <circle cx="1040" cy="600" r="46" fill="#fff0de"/>
-  <path d="M0 560 160 470 260 520 420 400 520 470 640 380 780 500 900 450 1040 540 1200 430 1320 500 1440 450V640H0z" fill="#8ea5a8" opacity=".55"/>
-  <path d="M1080 470l30-14 26 10" fill="none" stroke="#fff" stroke-width="5" opacity=".5"/>
-  <path d="M600 410l40-30 46 40" fill="none" stroke="#fff" stroke-width="6" opacity=".45"/>
-  <path d="M0 600 120 540 250 580 380 500 520 590 660 560 760 610H0z" fill="#4c6a6f"/>
-  <path d="M1440 590 1320 530 1200 570 1100 540 980 610H1440z" fill="#4c6a6f"/>
-  <path d="M0 612C80 600 140 560 220 575S380 620 520 618H0z" fill="#21403f"/>
-  <g fill="#173234">
-   <path d="M30 612l14-46 14 46zM70 612l18-62 18 62zM112 612l12-38 12 38zM150 612l16-52 16 52zM196 612l12-40 12 40zM236 615l14-44 14 44zM280 616l10-30 10 30z"/>
-   <path d="M1180 612l16-54 16 54zM1222 612l12-40 12 40zM1262 612l18-60 18 60zM1310 612l14-46 14 46zM1350 612l16-56 16 56zM1394 612l14-42 14 42z"/>
-   <path d="M1140 614c80-14 200-30 300-26v26z"/>
-  </g>
-  <rect y="612" width="1440" height="288" fill="url(#sea)"/>
-  <g stroke="#ffcfa8" stroke-linecap="round" opacity=".75">
-   <path d="M990 630h100M970 650h140M1000 672h80M960 694h160M1010 720h60M980 748h120" stroke-width="3"/>
-  </g>
-  <g stroke="#7f9ea0" stroke-linecap="round" opacity=".35" stroke-width="2">
-   <path d="M120 660h180M420 690h120M260 740h240M80 800h160M560 770h200M1200 700h140M1240 780h160M700 840h260"/>
-  </g>
-  <use href="#yacht" x="380" y="560" width="560" height="131"/>
-  <g opacity=".22" transform="translate(0 1350) scale(1 -1)"><use href="#yacht" x="380" y="560" width="560" height="131"/></g>
-  <path d="M370 690q280 14 580-4" stroke="#e9f1ee" stroke-width="2" opacity=".5" fill="none"/>
-  <rect width="1440" height="900" fill="url(#shade)"/>
- </svg>
+ <video autoplay muted loop playsinline poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+ <div class="shade"></div>
  <div class="in">
   <div class="badges"><span class="badge"><b>★ 4.9</b> average guest rating</span><span class="badge">Best Yacht Charter in America, LUXlife 2024 to 2026</span></div>
   <h1>Welcome aboard Voyager</h1>
@@ -296,24 +263,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <section class="band dark" id="onboard">
  <div class="wrap vessel">
-  <div class="boat">
-   <svg viewBox="0 0 700 300" role="img" aria-label="Side profile of the Voyager, an Ocean Alexander 90R, with the sundeck, main salon, staterooms, beach club and swim platform labelled">
-    <path d="M0 240q350-18 700 0v60H0z" fill="#0a1f22"/>
-    <g stroke="#5fb3a8" stroke-width="1.2" opacity=".35"><path d="M40 262h120M220 276h200M480 260h160"/></g>
-    <use href="#yacht" x="40" y="110" width="620" height="146"/>
-    <g stroke="#ff8a65" stroke-width="1.5" fill="#ff8a65">
-     <path d="M330 118V60" fill="none"/><circle cx="330" cy="120" r="4"/>
-     <path d="M260 178V150h-60" fill="none"/><circle cx="260" cy="180" r="4"/>
-     <path d="M520 214v42" fill="none"/><circle cx="520" cy="212" r="4"/>
-     <path d="M95 210V150" fill="none"/><circle cx="95" cy="212" r="4"/>
-     <path d="M60 226l-10 48" fill="none"/><circle cx="60" cy="226" r="4"/>
-    </g>
-    <text x="300" y="52">Sundeck and flybridge</text>
-    <text x="110" y="144">Main salon</text>
-    <text x="470" y="282">Three staterooms</text>
-    <text x="40" y="142">Beach club</text>
-    <text x="10" y="292">Swim platform</text>
-   </svg>
+  <div class="gallery">
+   <figure class="wide"><img src="assets/vessel.png" alt="Side profile of Voyager, an Ocean Alexander 90R" loading="lazy" width="1800" height="773"></figure>
+   <figure><img src="assets/salon.jpg" alt="Voyager's main salon and galley with panoramic windows" loading="lazy"></figure>
+   <figure><img src="assets/onboard.jpg" alt="A guest relaxing on deck with a glass of wine" loading="lazy"></figure>
   </div>
   <div>
    <h2>Your private superyacht</h2>
@@ -337,15 +290,15 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="route" aria-label="Cruising range"><span><i></i>Seattle</span><span><i></i>San Juan Islands</span><span><i></i>Victoria</span><span><i></i>Desolation Sound</span><span><i></i>Southeast Alaska</span></div>
   <div class="dest">
    <article>
-    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c3a6"/><stop offset="1" stop-color="#f4dccb"/></linearGradient></defs><rect width="400" height="300" fill="url(#d1)"/><path d="M0 190l70-40 60 30 90-60 80 50 100-30v60H0z" fill="#c6c9cf" opacity=".7"/><g fill="#2f4c52"><rect x="40" y="150" width="26" height="60"/><rect x="72" y="130" width="22" height="80"/><rect x="100" y="160" width="30" height="50"/><rect x="250" y="140" width="24" height="70"/><rect x="280" y="120" width="20" height="90"/><rect x="306" y="155" width="34" height="55"/><path d="M196 210V110h8v100zM180 106q20-16 40 0l-6 6h-28z"/><rect x="198" y="60" width="4" height="46"/></g><rect y="208" width="400" height="92" fill="#2b5a60"/><g stroke="#f6c3a6" stroke-width="2" opacity=".6"><path d="M60 232h60M200 248h90M120 270h70"/></g><use href="#yacht" x="210" y="214" width="150" height="35"/></svg>
+    <img src="assets/guests-on-deck.jpg" alt="Guests on the upper deck of Voyager on a sunny Seattle cruise" loading="lazy">
     <div class="t"><h3>Seattle and Puget Sound</h3><p>Cruise through iconic city skylines, island inlets and historic harbors, with waterfront dining and the Sound's natural beauty close at hand.</p><a class="link" href="#contact">Explore Seattle</a></div>
    </article>
    <article>
-    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd8d2"/><stop offset="1" stop-color="#e7efe9"/></linearGradient></defs><rect width="400" height="300" fill="url(#d2)"/><path d="M0 180q100-50 200-10t200-20v60H0z" fill="#88a9a5"/><path d="M30 200q60-40 140 0zM230 205q70-50 160-5z" fill="#3f6a5c"/><g fill="#24463b"><path d="M60 196l10-34 10 34zM86 194l12-42 12 42zM118 196l8-28 8 28zM270 198l12-44 12 44zM300 196l10-36 10 36zM330 198l14-46 14 46z"/></g><rect y="200" width="400" height="100" fill="#3d7b7d"/><g stroke="#e7efe9" stroke-width="2" opacity=".5"><path d="M40 230h80M220 250h120M90 276h90"/></g><path d="M150 252q14-18 30-4 4 10-30 4z" fill="#0f2a2e"/><path d="M168 236l6-14 2 14" fill="#0f2a2e"/></svg>
+    <img src="assets/west-vancouver-island.jpg" alt="Sunset over a calm island anchorage" loading="lazy">
     <div class="t"><h3>San Juan and Gulf Islands</h3><p>Island-hop through serene bays, remote parks and charming towns, with hiking, kayaking and orca sightings along the way.</p><a class="link" href="#contact">Explore the islands</a></div>
    </article>
    <article>
-    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9eb7c2"/><stop offset="1" stop-color="#dce8ea"/></linearGradient></defs><rect width="400" height="300" fill="url(#d3)"/><path d="M0 220 70 60l60 90 50-110 80 130 60-80 80 130z" fill="#6f8b95"/><path d="M70 60l22 50-14-8-8 14-10-24-12 18zM180 40l26 60-16-10-10 14-8-30-14 20zM320 110l20 34-12-6-8 10-6-18-8 8z" fill="#f4f8f9"/><path d="M0 220l90-60 60 60z M240 220l100-70 60 50v20z" fill="#2c4d4f"/><rect y="218" width="400" height="82" fill="#1f4a50"/><path d="M150 236h60l-6 6h-48zM220 260h40l-4 5h-32z" fill="#e9f3f4" opacity=".85"/><use href="#yacht" x="240" y="224" width="110" height="26"/></svg>
+    <img src="assets/misty-fjord-ak.jpg" alt="Misty Fjords, Alaska, from above" loading="lazy">
     <div class="t"><h3>Coastal British Columbia and Alaska</h3><p>From Victoria to Desolation Sound and Alaska's fjords, explore untouched wilderness, dramatic scenery and remote luxury lodges.</p><a class="link" href="#contact">Explore the north</a></div>
    </article>
   </div>
@@ -374,8 +327,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
    <a class="btn ghost" href="#contact">Ask about stay and sail</a>
   </div>
   <div class="awards">
-   <div class="award"><svg viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="20" r="16"/><path d="M14 33l-4 20 14-7 14 7-4-20"/><path d="M24 11l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L15 18l6-1z" fill="currentColor"/></svg><div><h3>Best Yacht Charter in America</h3><p>LUXlife Awards, named three years running, 2024 to 2026.</p></div></div>
-   <div class="award"><svg viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="20" r="16"/><path d="M14 33l-4 20 14-7 14 7-4-20"/><path d="M16 20l6 6 10-11"/></svg><div><h3>Excellence in Maritime Luxury</h3><p>LTG global award for luxury travel.</p></div></div>
+   <div class="award"><img src="assets/award-luxlife.png" alt="LUXlife Global Excellence Awards logo" loading="lazy"><div><h3>Best Yacht Charter in America</h3><p>LUXlife Awards, named three years running, 2024 to 2026.</p></div></div>
+   <div class="award"><img src="assets/award-ltg.png" alt="Luxury Travel Guide logo" loading="lazy"><div><h3>Excellence in Maritime Luxury</h3><p>LTG global award for luxury travel.</p></div></div>
   </div>
  </div>
 </section>
@@ -424,7 +377,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 </section>
 
 <section class="band closer">
- <svg viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2427"/><stop offset=".6" stop-color="#245057"/><stop offset="1" stop-color="#ff9e7a"/></linearGradient></defs><rect width="1440" height="500" fill="url(#cl)"/><path d="M0 420 200 330 380 390 560 300 760 400 960 320 1160 390 1440 310V500H0z" fill="#173b40"/><path d="M0 460q720-40 1440 0v40H0z" fill="#0c2427"/></svg>
+ <img class="bgimg" src="assets/bc-sunrise.jpg" alt="" loading="lazy"><div class="shade"></div>
  <div class="in wrap">
   <h2>Your once-in-a-lifetime voyage starts here</h2>
   <p class="lede" style="color:#dbe8e5">Seattle to Southeast Alaska, half a day or a fortnight.</p>
@@ -441,7 +394,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
    <div><h4>Voyager</h4><ul><li><a href="#experiences">Experiences</a></li><li><a href="#onboard">Onboard</a></li><li><a href="#events">Events</a></li><li><a href="#about">About</a></li></ul></div>
    <div><h4>Contact</h4><ul><li><a href="tel:+12068090980">(206) 809-0980</a></li><li><a href="mailto:info@voyagersuperyacht.com">Email us</a></li><li><a href="https://www.instagram.com/">Instagram</a></li><li><a href="https://www.facebook.com/">Facebook</a></li></ul></div>
   </div>
-  <div class="legal"><span>© 2026 Voyager Expeditions LLC</span><span>Design mockup. Illustrations stand in for final photography.</span></div>
+  <div class="legal"><span>© 2026 Voyager Expeditions LLC</span><span>Design mockup.</span></div>
  </div>
 </footer>
 
@@ -463,11 +416,11 @@ const exp=[
  ['map','Custom itineraries','From island-hopping to whale watching, every charter is tailored to your vision, pace and destination.']];
 document.getElementById('exp').innerHTML=exp.map(([i,h,p])=>`<article><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg><h3>${h}</h3><p>${p}</p></article>`).join('');
 
-const scene=(sky,body)=>`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="${sky}"/>${body}</svg>`;
+const pic=(f,a)=>`<img src="assets/${f}" alt="${a}" loading="lazy">`;
 const ev=[
- ['December','Holiday parades','Join the festive boat parades with lights on the water, warm drinks on deck and carols across the Sound.',scene('#0e2a33','<g fill="#ffd2a6"><circle cx="40" cy="40" r="1.5"/><circle cx="120" cy="24" r="1.5"/><circle cx="300" cy="50" r="1.5"/><circle cx="360" cy="20" r="1.5"/></g><path d="M0 170l80-30 120 20 100-30 100 20v20H0z" fill="#173b40"/><rect y="168" width="400" height="82" fill="#0a1f22"/><g fill="#ff8a65"><circle cx="100" cy="150" r="3"/><circle cx="118" cy="146" r="3"/><circle cx="136" cy="150" r="3"/></g><g fill="#ffd2a6"><circle cx="250" cy="140" r="3"/><circle cx="268" cy="132" r="3"/><circle cx="286" cy="140" r="3"/><circle cx="304" cy="146" r="3"/></g><use href="#yacht" x="150" y="140" width="160" height="38"/><g stroke="#ffd2a6" stroke-width="2" opacity=".4"><path d="M170 196h120M190 214h80"/></g>')],
- ['July 4','Independence Day','The best seat for the Lake Union fireworks, with dinner and drinks served on deck as the sky lights up.',scene('#10243a','<g stroke-width="2" fill="none"><g stroke="#ff8a65"><path d="M120 70l-24-20M120 70l24-20M120 70l0-30M120 70l-30 6M120 70l30 6M120 70l-20 22M120 70l20 22"/></g><g stroke="#ffd2a6"><path d="M270 50l-18-16M270 50l18-16M270 50v-24M270 50l-22 4M270 50l22 4M270 50l-14 18M270 50l14 18"/></g><g stroke="#5fb3a8"><path d="M330 100l-12-10M330 100l12-10M330 100v-16M330 100l-14 10M330 100l14 10"/></g></g><g fill="#1b3246"><rect x="20" y="140" width="30" height="40"/><rect x="56" y="120" width="22" height="60"/><rect x="300" y="130" width="34" height="50"/><rect x="340" y="110" width="22" height="70"/></g><rect y="178" width="400" height="72" fill="#0b1b2a"/><use href="#yacht" x="120" y="150" width="160" height="38"/>')],
- ['Summer','Seafair','Watch the air show and hydroplane races from the water, with front-row views and the crew taking care of everything.',scene('#9fc7d6','<path d="M60 70l60-8 6-6 4 6 40 2-40 4-6 8z" fill="#33505a"/><path d="M220 50l50-6 5-5 3 5 32 2-32 3-5 7z" fill="#33505a"/><g stroke="#fff" stroke-width="3" opacity=".8" fill="none"><path d="M0 80q40-4 60-10M140 60q40-10 80-10"/></g><path d="M0 170l120-30 100 20 180-24v34H0z" fill="#5f8a8a"/><rect y="168" width="400" height="82" fill="#2b6a73"/><path d="M40 200l50-6 6 6h-56z" fill="#ff8a65"/><path d="M96 200q40-4 90 2" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><use href="#yacht" x="200" y="150" width="160" height="38"/>')]];
+ ['December','Holiday parades','Join the festive boat parades with lights on the water, warm drinks on deck and carols across the Sound.',pic('bell-harbor.jpg','Seattle waterfront lit up at night')],
+ ['July 4','Independence Day','The best seat for the Lake Union fireworks, with dinner and drinks served on deck as the sky lights up.',pic('independence-day.jpg','Fireworks over Lake Union')],
+ ['Summer','Seafair','Watch the air show and hydroplane races from the water, with front-row views and the crew taking care of everything.',pic('seafair.jpg','An F-35 jet in the Seafair air show')]];
 document.getElementById('ev').innerHTML=ev.map(([w,h,p,s])=>`<article class="ev">${s}<div class="t"><span class="when">${w}</span><h3>${h}</h3><p>${p}</p><a class="btn pri" href="#contact">Reserve this event</a></div></article>`).join('');
 
 const rv=[
