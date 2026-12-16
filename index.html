@@ -350,11 +350,11 @@ const rooms=[
 
 /* one voyage, shown everywhere the sentence appears */
 const opt=([k,s])=>`<option value="${k}">${s}</option>`;
-const fill={dest:dests.map(d=>opt([d.k,d.say])).join(''),occ:occs.map(o=>opt([o.k,o.say])).join('')+`<optgroup label="Seattle events">${dates.map(opt).join('')}</optgroup>`};
+const fill={dest:`<option value="" disabled selected>Choose a destination</option>${dests.map(d=>opt([d.k,d.say])).join('')}`,occ:`<option value="" disabled selected>Choose an occasion</option>${occs.map(o=>opt([o.k,o.say])).join('')}<optgroup label="Seattle events">${dates.map(opt).join('')}</optgroup>`};
 const binds=[...document.querySelectorAll('[data-bind]')];
 const plan=(field,value)=>binds.filter(s=>s.dataset.bind===field&&s.value!==value).forEach(s=>{
  s.value=value;s.classList.remove('told');void s.offsetWidth;s.classList.add('told')});
-binds.forEach(s=>{s.innerHTML=fill[s.dataset.bind];s.addEventListener('change',()=>{plan(s.dataset.bind,s.value);if(s.dataset.bind==='dest')sailTo(dests.findIndex(d=>d.k===s.value))})});
+binds.forEach(s=>{s.innerHTML=fill[s.dataset.bind];s.addEventListener('change',()=>{plan(s.dataset.bind,s.value);if(s.dataset.bind==='dest'&&s.value)sailTo(dests.findIndex(d=>d.k===s.value))})});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-dest],a[data-occ]');if(!a)return;
  if(a.dataset.dest)plan('dest',a.dataset.dest);if(a.dataset.occ)plan('occ',a.dataset.occ)});
 
