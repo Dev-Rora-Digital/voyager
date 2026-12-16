@@ -66,4 +66,19 @@ document.getElementById('menu-open').addEventListener('click',()=>menu.showModal
 document.getElementById('menu-close').addEventListener('click',()=>menu.close());
 menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.close()});
 matchMedia('(min-width:1021px)').addEventListener('change',e=>{if(e.matches)menu.close();else items.forEach(i=>show(i,false))});
+
+/* entrances on scroll: each block rises once, the first time it is seen. The animation itself holds the
+   block hidden, so without this script everything simply shows. Parts with motion of their own are left out. */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const blocks='h2,h3,p,li,article,figure,details,form,.ask,.bill,.btn,.more,dl>div,section>img,.date';
+ const own='.sky,.stop,.rail,.ship,.below,.quotes,.hull,.inside,.picker,.chart';
+ const waiting=new Map(),seen=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{
+  const rise=waiting.get(e.target);seen.unobserve(e.target);waiting.delete(e.target);
+  rise.effect.updateTiming({delay:Math.min(i,5)*70});rise.play()}),{rootMargin:'0px 0px -6%'});
+ document.querySelectorAll('main>section:not(:first-of-type)').forEach(s=>s.querySelectorAll(blocks).forEach(b=>{
+  if(b.closest(own)||b.parentElement.closest(blocks))return;
+  const rise=b.animate({opacity:[0,1],transform:['translateY(28px)','none']},{duration:800,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+  rise.pause();waiting.set(b,rise);seen.observe(b)}));
+ addEventListener('beforeprint',()=>waiting.forEach(r=>r.finish()));
+}
 }

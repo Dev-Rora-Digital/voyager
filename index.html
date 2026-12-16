@@ -21,8 +21,10 @@
 .hero .go{display:flex;flex-wrap:wrap;align-items:center;gap:20px clamp(24px,4vw,56px)}
 .proof{font-size:16px;color:#cfe1dd;max-width:64ch}
 
-/* destinations: sail her north */
-.passage{padding-block:calc(72px + clamp(28px,5vw,56px)) clamp(20px,3vw,36px);min-height:max(660px,min(100svh,980px));display:flex;flex-direction:column;overflow:hidden;isolation:isolate;--p:0;scroll-margin-top:-72px}
+/* destinations: sail her north. The scene stays pinned while the spare height below it scrolls by, half a screen for each leg */
+.voyage{padding:0;scroll-margin-top:-72px}
+.voyage::after{content:"";display:block;height:200svh}
+.passage{position:sticky;top:0;padding:calc(72px + clamp(28px,5vw,56px)) var(--gut) clamp(20px,3vw,36px);min-height:max(660px,100svh);display:flex;flex-direction:column;overflow:hidden;isolation:isolate;--p:0}
 .sky{position:absolute;inset:0;z-index:-1;background:var(--water)}
 .sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sky img+img{--e:calc(var(--t,0)*130%);-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--e) - 30%),transparent var(--e));mask-image:linear-gradient(90deg,#000 calc(var(--e) - 30%),transparent var(--e))}
@@ -47,6 +49,8 @@
 .yacht img{width:100%;height:auto;transform-origin:50% 100%;transition:transform .5s var(--ease)}
 .yacht.south img{transform:scaleX(-1)}
 .rail input:focus-visible~.yacht{outline:3px solid var(--coral);outline-offset:8px;border-radius:10px}
+.hint{position:absolute;left:calc(var(--yw) + 16px);top:calc(var(--yw)*.38 - 32px);display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;white-space:nowrap;opacity:calc(1 - var(--p)*5)}
+.hint .icon{color:var(--coral)}
 .marks span{position:absolute;top:calc(var(--yw)*.38 + 2px);left:calc(var(--yw)/2 + var(--i)/4*(100% - var(--yw)));transform:translateX(-50%);padding-top:18px;font-size:15px;font-weight:500;color:var(--soft);white-space:nowrap;transition:color .25s}
 .marks span::before{content:"";position:absolute;top:0;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--foam)}
 .marks .on{color:var(--foam);font-weight:700}
@@ -104,9 +108,12 @@
 
 /* occasions */
 .occ{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
-.occ li button{display:block;width:100%;text-align:left;padding:clamp(8px,.9vw,13px) 0;font:400 clamp(27px,3.5vw,46px)/1.15 Marcellus,serif;color:#86aaa6;transition:color .25s,transform .5s var(--ease)}
-.occ li button[aria-pressed=true]{color:var(--foam);transform:translateX(clamp(10px,1.6vw,24px))}
-@media(hover:hover){.occ li button:hover{color:var(--foam)}}
+.occ li a{display:flex;align-items:center;text-decoration:none;padding:clamp(8px,.9vw,13px) 0;font:400 clamp(27px,3.5vw,46px)/1.15 Marcellus,serif;color:#86aaa6;transition:color .25s,transform .5s var(--ease)}
+.occ li a .icon{margin-left:.4em;color:var(--coral);opacity:0;transition:opacity .25s}
+.occ li a.on .icon{opacity:1}
+@media(hover:none){.occ li a .icon{opacity:1}}
+.occ li a.on{color:var(--foam);transform:translateX(clamp(10px,1.6vw,24px))}
+@media(hover:hover){.occ li a:hover{color:var(--foam)}}
 .occ figure img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
 .occ figcaption{display:grid;justify-items:start;gap:18px;padding-top:20px}
 .occ figcaption p{color:var(--soft);min-height:4.8em}
@@ -136,7 +143,10 @@
 .quotes::-webkit-scrollbar{display:none}
 .quotes figure{flex:0 0 100%;scroll-snap-align:start;padding-inline:3px 5vw}
 .quotes blockquote{font:400 clamp(27px,3.9vw,52px)/1.22 Marcellus,serif;max-width:25ch;text-wrap:balance}
-.quotes figcaption{margin-top:22px;color:#35565a}
+.quotes .stars{display:block;margin-bottom:14px;color:#c4451d;font-size:24px;line-height:1;letter-spacing:.12em}
+.quotes figcaption{display:flex;align-items:center;gap:14px;margin-top:26px;color:#35565a}
+/* initials until there are guest photos: an <img class="avatar" alt=""> drops straight in */
+.avatar{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;object-fit:cover;background:var(--water);color:var(--foam);font:400 20px/1 Marcellus,serif}
 .quotes b{color:var(--deep)}
 .trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(20px,3vw,44px);margin-top:clamp(48px,7vw,88px);padding-top:clamp(28px,3vw,40px);border-top:1px solid #a9c3bd}
 .trust li{display:grid;gap:8px;align-content:start;font-size:16px;line-height:1.5;color:#35565a}
@@ -231,9 +241,10 @@
  <p class="proof">Private superyacht charters from Seattle. Rated 4.9 out of 5 by guests, and named Best Yacht Charter in America by LUXlife, 2024 to 2026.</p>
 </section>
 
-<section class="passage" id="destinations">
+<section class="voyage" id="destinations">
+<div class="passage" id="passage">
  <div class="sky" id="sky"></div>
- <div class="head"><h2>Sail her north</h2><p class="lede">Drag the yacht to travel from Seattle to Southeast Alaska.</p><a class="more" href="destinations.html">See every stop <svg class="icon"><use href="#i-go"/></svg></a></div>
+ <div class="head"><h2>Sail her north</h2><p class="lede">Keep scrolling to travel from Seattle to Southeast Alaska, or drag the yacht yourself.</p><a class="more" href="destinations.html">See every stop <svg class="icon"><use href="#i-go"/></svg></a></div>
  <div class="stop">
   <div class="copy" id="stop"><h3></h3><p></p><a class="btn" href="#contact"></a></div>
   <div class="lat" aria-hidden="true"><span id="lat"></span><small>° N</small></div>
@@ -243,7 +254,9 @@
   <div class="line"></div>
   <div class="marks" id="marks" aria-hidden="true"></div>
   <div class="yacht" id="yacht"><img src="assets/vessel-small.webp" alt="" width="440" height="167"></div>
+  <span class="hint" aria-hidden="true">Scroll or drag to sail <svg class="icon"><use href="#i-go"/></svg></span>
  </div>
+</div>
 </section>
 
 <section class="deck" id="onboard">
@@ -276,11 +289,11 @@
 <section class="guests" id="reviews">
  <div class="top"><h2>Words from our guests</h2><div class="arrows"><button id="prev" aria-label="Previous review"><svg class="icon"><use href="#i-back"/></svg></button><button id="next" aria-label="Next review"><svg class="icon"><use href="#i-go"/></svg></button></div></div>
  <div class="quotes" id="quotes" tabindex="0" role="group" aria-label="Guest reviews">
-  <figure><blockquote>“Arrived back in the real world and am busy informing everyone within hearing distance of my best 10 days ever in 8 decades!”</blockquote><figcaption><b>Linda Tulo</b>, charter guest</figcaption></figure>
-  <figure><blockquote>“The Voyager crew went above and beyond to make my birthday special.”</blockquote><figcaption><b>Dana</b>, Seattle, WA</figcaption></figure>
-  <figure><blockquote>“The Voyager is the ultimate in luxury, with sumptuous comfort, modern design, spacious interior and decks, and expansive views.”</blockquote><figcaption><b>Jonathan Kil</b>, charter guest</figcaption></figure>
-  <figure><blockquote>“We can’t say enough about the magical experience we had on board the Voyager.”</blockquote><figcaption><b>Valerie and Kael Kelly</b>, charter guests</figcaption></figure>
-  <figure><blockquote>“Voyager is an incredible boat and was perfect for our cruise around Seattle’s waterways.”</blockquote><figcaption><b>John P</b>, Newport Beach, CA</figcaption></figure>
+  <figure><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Arrived back in the real world and am busy informing everyone within hearing distance of my best 10 days ever in 8 decades!”</blockquote><figcaption><span class="avatar" aria-hidden="true">LT</span><span><b>Linda Tulo</b>, charter guest</span></figcaption></figure>
+  <figure><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“The Voyager crew went above and beyond to make my birthday special.”</blockquote><figcaption><span class="avatar" aria-hidden="true">D</span><span><b>Dana</b>, Seattle, WA</span></figcaption></figure>
+  <figure><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“The Voyager is the ultimate in luxury, with sumptuous comfort, modern design, spacious interior and decks, and expansive views.”</blockquote><figcaption><span class="avatar" aria-hidden="true">JK</span><span><b>Jonathan Kil</b>, charter guest</span></figcaption></figure>
+  <figure><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“We can’t say enough about the magical experience we had on board the Voyager.”</blockquote><figcaption><span class="avatar" aria-hidden="true">VK</span><span><b>Valerie and Kael Kelly</b>, charter guests</span></figcaption></figure>
+  <figure><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Voyager is an incredible boat and was perfect for our cruise around Seattle’s waterways.”</blockquote><figcaption><span class="avatar" aria-hidden="true">JP</span><span><b>John P</b>, Newport Beach, CA</span></figcaption></figure>
  </div>
  <ul class="trust">
   <li><strong><img src="assets/award-luxlife.png" alt="LUXlife Global Excellence Awards" width="68" height="64" loading="lazy"></strong>Best Yacht Charter in America, three years running, 2024 to 2026.</li>
@@ -334,12 +347,12 @@ const dests=[
  {k:'desolation',n:'Desolation Sound',say:'Desolation Sound',lat:50.1,img:'west-vancouver-island',p:'Untouched wilderness and hidden coves, with a crew who know the anchorages that only open with the tide.'},
  {k:'alaska',n:'Southeast Alaska',say:'Southeast Alaska',lat:55.6,img:'misty-fjord-ak',p:'Glacial fjords, dramatic scenery and remote luxury lodges at the far end of the passage.'}];
 const occs=[
- {k:'scenic',n:'A scenic cruise',say:'a scenic cruise',img:'hero-poster',alt:'Voyager at anchor beneath a forested mountain',p:'Daytime tours or golden sunsets, with views of Seattle’s lakes, skyline and the nature around them.'},
- {k:'food',n:'A culinary voyage',say:'a culinary voyage',img:'salon',alt:'The galley counter, set with fruit and drinks',p:'Gourmet brunches or a dinner extravaganza, with fine wine, curated menus and vegetarian options.'},
- {k:'well',n:'Wellness on the water',say:'wellness on the water',img:'sunpad',alt:'Shaded sun pad on the foredeck',p:'Facials, massages and other spa treatments while you cruise through calm, scenic waters.'},
- {k:'party',n:'A celebration',say:'a celebration',img:'guests-on-deck',alt:'Guests gathered on the upper deck',p:'Birthdays, company offsites and private events, with cocktails, music and the view from the deck.'},
- {k:'ring',n:'A wedding',say:'a wedding or engagement',img:'deck-bar',alt:'Wine and glasses on the upper deck, with mountains behind',p:'Proposals, elopements or honeymoons on a romantic private cruise, champagne in hand.'},
- {k:'map',n:'Something of our own',say:'a trip of our own design',img:'chart',alt:'The salon, with a chart of the coast on the wall',p:'From island-hopping to whale watching, we tailor the route to your vision, pace and destination.'}];
+ {k:'scenic',href:'sunset-cruise',n:'A scenic cruise',say:'a scenic cruise',img:'hero-poster',alt:'Voyager at anchor beneath a forested mountain',p:'Daytime tours or golden sunsets, with views of Seattle’s lakes, skyline and the nature around them.'},
+ {k:'food',href:'dinner-extravaganza',n:'A culinary voyage',say:'a culinary voyage',img:'salon',alt:'The galley counter, set with fruit and drinks',p:'Gourmet brunches or a dinner extravaganza, with fine wine, curated menus and vegetarian options.'},
+ {k:'well',href:'spa-on-the-seas',n:'Wellness on the water',say:'wellness on the water',img:'sunpad',alt:'Shaded sun pad on the foredeck',p:'Facials, massages and other spa treatments while you cruise through calm, scenic waters.'},
+ {k:'party',href:'party-at-the-dock',n:'A celebration',say:'a celebration',img:'guests-on-deck',alt:'Guests gathered on the upper deck',p:'Birthdays, company offsites and private events, with cocktails, music and the view from the deck.'},
+ {k:'ring',href:'weddings-engagements',n:'A wedding',say:'a wedding or engagement',img:'deck-bar',alt:'Wine and glasses on the upper deck, with mountains behind',p:'Proposals, elopements or honeymoons on a romantic private cruise, champagne in hand.'},
+ {k:'map',href:'san-juans-to-alaska',n:'Something of our own',say:'a trip of our own design',img:'chart',alt:'The salon, with a chart of the coast on the wall',p:'From island-hopping to whale watching, we tailor the route to your vision, pace and destination.'}];
 const dates=[['holiday','the holiday boat parades'],['july4','July 4 fireworks'],['seafair','Seafair'],['opening','Opening Day'],['game','a game day cruise'],['newyear','New Year’s Eve']];
 const rooms=[
  {n:'Beach club',x:3.5,y:78,img:'stern',alt:'Voyager’s stern, seen from above',p:'Step off the swim platform and into the water. A full set of water toys is on board.'},
@@ -355,20 +368,20 @@ const fill={dest:`<option value="" disabled selected>Choose a destination</optio
 const binds=[...document.querySelectorAll('[data-bind]')];
 const plan=(field,value)=>binds.filter(s=>s.dataset.bind===field&&s.value!==value).forEach(s=>{
  s.value=value;s.classList.remove('told');void s.offsetWidth;s.classList.add('told')});
-binds.forEach(s=>{s.innerHTML=fill[s.dataset.bind];s.addEventListener('change',()=>{plan(s.dataset.bind,s.value);if(s.dataset.bind==='dest'&&s.value)sailTo(dests.findIndex(d=>d.k===s.value))})});
+binds.forEach(s=>{s.innerHTML=fill[s.dataset.bind];s.addEventListener('change',()=>{plan(s.dataset.bind,s.value)})});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-dest],a[data-occ]');if(!a)return;
  if(a.dataset.dest)plan('dest',a.dataset.dest);if(a.dataset.occ)plan('occ',a.dataset.occ)});
 
 /* sail her north */
-const passage=$('destinations'),sail=$('sail'),yacht=$('yacht'),stop=$('stop');
+const voyage=$('destinations'),passage=$('passage'),sail=$('sail'),yacht=$('yacht'),stop=$('stop');
 $('sky').innerHTML=dests.map(d=>`<img src="assets/${d.img}.jpg" alt="" loading="lazy">`).join('');
 $('marks').innerHTML=dests.map((d,i)=>`<span style="--i:${i}"><i>${d.n}</i><b>${Math.floor(d.lat)}°</b></span>`).join('');
 const layers=[...$('sky').children],marks=[...$('marks').children];
-let at=-1,pos=0,goal=0,run=0,swap=0;
+let at=-1,pos=0,goal=0,run=0,last=0,swap=0;
 const showStop=()=>{const d=dests[at];stop.querySelector('h3').textContent=d.n;stop.querySelector('p').textContent=d.p;
  const a=stop.querySelector('a');a.dataset.dest=d.k;a.innerHTML=`Take us to ${d.k==='sanjuan'?d.say:d.n} ${go}`;stop.style.opacity=1};
 const draw=p=>{
- if(Math.abs(p-pos)>.004)yacht.classList.toggle('south',p<pos);
+ if(Math.abs(p-pos)>.001)yacht.classList.toggle('south',p<pos);
  pos=p;sail.value=p;passage.style.setProperty('--p',p);
  layers.forEach((l,i)=>i&&l.style.setProperty('--t',Math.min(1,Math.max(0,p-i+1))));
  const i=Math.min(3,Math.floor(p));$('lat').textContent=(dests[i].lat+(dests[i+1].lat-dests[i].lat)*(p-i)).toFixed(1);
@@ -376,15 +389,27 @@ const draw=p=>{
  const first=at<0;at=near;marks.forEach((m,j)=>m.classList.toggle('on',j===at));sail.setAttribute('aria-valuetext',`${dests[at].n}. ${dests[at].p}`);
  clearTimeout(swap);if(first||calm.matches)return showStop();
  stop.style.opacity=0;swap=setTimeout(showStop,220)};
-const sailTo=to=>{goal=to;cancelAnimationFrame(run);if(calm.matches)return draw(to);
- const from=pos,ms=500+350*Math.abs(to-from),t0=performance.now();
- const tick=t=>{const k=Math.min(1,Math.max(0,(t-t0)/ms));draw(k<1?from+(to-from)*(1-(1-k)**3):to);if(k<1)run=requestAnimationFrame(tick)};run=requestAnimationFrame(tick)};
+/* she eases toward her goal, wherever it moves to on the way */
+const tick=t=>{const p=pos+(goal-pos)*(1-Math.exp(Math.min(0,last-t)/200)),there=Math.abs(goal-p)<.002;last=t;
+ draw(there?goal:p);run=there?0:requestAnimationFrame(tick)};
+const halt=()=>{cancelAnimationFrame(run);run=0};
+const sailTo=to=>{goal=to;if(calm.matches)return draw(Math.round(to));if(!run){last=performance.now();run=requestAnimationFrame(tick)}};
+/* the page's scroll position decides where she is, and she lingers at each stop. On a screen shorter than the scene, its foot stays in view */
+const spare=()=>voyage.offsetHeight-passage.offsetHeight;
+const follow=()=>{const top=Math.min(0,innerHeight-passage.offsetHeight);passage.style.top=top+'px';
+ const q=4*Math.min(1,Math.max(0,(top-voyage.getBoundingClientRect().top)/spare())),i=Math.min(3,Math.floor(q)),f=q-i,p=i+f*f*(3-2*f);
+ if(p!==goal)sailTo(p)};
+addEventListener('scroll',follow,{passive:true});addEventListener('resize',follow);
+/* the rail and the keys sail to a stop, then move the page to match so the next scroll carries on from there */
+const dock=i=>{sailTo(i);scrollTo({top:scrollY+voyage.getBoundingClientRect().top-Math.min(0,innerHeight-passage.offsetHeight)+i/4*spare(),behavior:'instant'})};
 /* a tap on the rail sails there, a drag follows the finger, letting go settles on the nearest stop */
-sail.addEventListener('input',()=>{goal=+sail.value;if(Math.abs(goal-pos)>.45)return sailTo(Math.round(goal));cancelAnimationFrame(run);draw(goal)});
-['change','pointerup','pointercancel'].forEach(t=>sail.addEventListener(t,()=>sailTo(Math.round(goal))));
+sail.addEventListener('input',()=>{const to=+sail.value;if(Math.abs(to-pos)>.45)return sailTo(Math.round(to));halt();goal=to;draw(to)});
+['change','pointerup'].forEach(t=>sail.addEventListener(t,()=>dock(Math.round(goal))));
+/* a swipe up or down that starts on the rail is the page scrolling, not a drag */
+sail.addEventListener('pointercancel',follow);
 sail.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,PageUp:1,ArrowLeft:-1,ArrowDown:-1,PageDown:-1}[e.key];
- if(d)sailTo(Math.min(4,Math.max(0,goal+d)));else if(e.key==='Home')sailTo(0);else if(e.key==='End')sailTo(4);else return;e.preventDefault()});
-draw(0);
+ if(d)dock(Math.min(4,Math.max(0,Math.round(goal)+d)));else if(e.key==='Home')dock(0);else if(e.key==='End')dock(4);else return;e.preventDefault()});
+draw(0);follow();
 /* other pages link here with a plan, such as ?dest=alaska&occ=food */
 const asked=new URLSearchParams(location.search);
 ['dest','occ'].forEach(f=>{const v=asked.get(f);if(v&&binds.some(s=>s.dataset.bind===f&&[...s.options].some(o=>o.value===v)))plan(f,v)});
@@ -422,11 +447,16 @@ walk.addEventListener('scroll',step,{passive:true});
 new ResizeObserver(()=>{enter(room<0?1:room,'instant');step()}).observe(walk);
 
 /* occasions */
-$('occs').innerHTML=occs.map(o=>`<li><button>${o.n}</button></li>`).join('');
-const picks=[...$('occs').querySelectorAll('button')];
-const pick=i=>{press(picks,i);$('occ').querySelector('a').dataset.occ=occs[i].k;show($('occ'),occs[i])};
-picks.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
-press(picks,0);$('occ').querySelector('a').dataset.occ=occs[0].k;tell($('occ'),occs[0]);
+$('occs').innerHTML=occs.map(o=>`<li><a href="${o.href}.html">${o.n}${go}</a></li>`).join('');
+const picks=[...$('occs').querySelectorAll('a')];
+let picked=0,hover=0;
+const mark=i=>{picked=i;picks.forEach((a,j)=>a.classList.toggle('on',j===i));$('occ').querySelector('a').dataset.occ=occs[i].k};
+const pick=i=>{clearTimeout(hover);if(i===picked)return;mark(i);show($('occ'),occs[i])};
+/* each name opens its page; hover or focus previews it. The short wait lets a mouse cross the list to "Plan this" */
+picks.forEach((a,i)=>{a.addEventListener('focus',()=>pick(i));
+ a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=setTimeout(()=>pick(i),120)});
+ a.addEventListener('pointerleave',()=>clearTimeout(hover))});
+mark(0);tell($('occ'),occs[0]);
 
 /* reviews */
 const q=$('quotes'),page=()=>Math.round(q.scrollLeft/q.clientWidth);

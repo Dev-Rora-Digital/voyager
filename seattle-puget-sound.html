@@ -13,6 +13,58 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="page.css">
+<style>
+/* opening: the name runs the width of the lake, with the facts under it */
+.opening{min-height:min(100svh,1000px);gap:clamp(14px,1.6vw,22px)}
+.opening::after{background:linear-gradient(rgba(12,36,39,.6),rgba(12,36,39,.05) 26%,rgba(12,36,39,.5) 50%,rgba(12,36,39,.82) 74%,var(--deep))}
+.opening h1{max-width:none;font-size:clamp(50px,11.4vw,172px);line-height:.94;letter-spacing:-.025em}
+.opening dl{display:flex;flex-wrap:wrap;gap:14px clamp(32px,5vw,80px);width:100%;margin-top:clamp(10px,2vw,28px);padding-top:20px;border-top:1px solid rgba(238,246,243,.3)}
+.opening dt{color:var(--soft);font-size:16px}.opening dd{font-weight:600}
+.intro{padding-bottom:clamp(64px,8vw,120px)}
+.intro .big{font-size:clamp(34px,5vw,68px);line-height:1.1;max-width:16ch;margin:0}
+
+header.solid{background:var(--deep)}
+
+/* the route: a plotting sheet that stays put while the stops go by */
+.route{--ring:#0c2427;--mark:#c4451d;background:var(--mist);color:var(--deep)}
+.route .head{margin-bottom:clamp(36px,5vw,72px)}
+.route .head h2{max-width:15ch}.route .lede,.route .time{color:#2c4d51}
+.plot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);align-items:start}
+.chart{position:sticky;top:92px}
+.chart svg{width:100%;height:calc(100svh - 120px);max-height:860px;overflow:visible}
+.chart text{font:600 17px Manrope,sans-serif;fill:#0c2427;paint-order:stroke;stroke:var(--mist);stroke-width:5px;stroke-linejoin:round}
+.chart .grid{stroke:#b3cbc5;stroke-width:1}
+.chart .fine{font-size:14px;font-weight:500;fill:#3f5f62}
+.chart .way{fill:none;stroke:#8fb0aa;stroke-width:2.5}
+.chart .way.lit{stroke:var(--mark);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:1;transition:stroke-dashoffset 1.3s var(--ease)}
+.chart circle{fill:var(--mark);stroke:var(--mist);stroke-width:3;transform-box:fill-box;transform-origin:center;transition:transform .5s var(--ease),fill .3s}
+.chart a{outline-offset:2px}
+@media(hover:hover){.chart a:hover text{text-decoration:underline}}
+.legs{display:grid;gap:clamp(88px,11vw,160px)}
+.leg{display:grid;gap:clamp(32px,4vw,52px)}
+.leg h3{font-size:clamp(32px,4vw,54px)}
+.time{margin-top:12px}.time b{color:var(--deep);margin-right:6px}
+.port{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 28px;align-items:start;scroll-margin-top:20px}
+.port h4{margin:0;font:400 clamp(24px,2vw,28px)/1.2 Marcellus,serif}
+.port p{color:#2c4d51}
+.port img{width:100%;height:auto;object-fit:cover;border-radius:6px}
+.port.wide img{grid-column:1/-1;aspect-ratio:16/9;margin-bottom:14px}
+.port.side{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}
+.port.side img{grid-row:span 2;aspect-ratio:4/3}
+@media(min-width:861px){
+ /* a jump from the chart lands where the observer below is looking */
+ .port{scroll-margin-top:calc(30vh - 72px)}
+ .live .way.lit:not(.on){stroke-dashoffset:1;stroke-linecap:butt}
+ .live .spot:not(.on) circle{fill:#4f7a78;transform:scale(.72)}
+}
+@media(max-width:860px){
+ .opening dl{gap:12px 32px}
+ .plot{grid-template-columns:1fr;gap:72px}
+ .chart{position:static}.chart svg{height:auto;max-height:none;max-width:520px;margin-inline:auto}
+ .chart text{font-size:21px}.chart .fine{font-size:18px}
+}
+@media(max-width:480px){.port,.port.side{grid-template-columns:1fr}.port.side img{grid-row:auto;margin-bottom:8px}}
+</style>
 </head>
 <body>
 
@@ -58,28 +110,52 @@
 </dialog>
 
 <main>
-<section class="opening"><img src="assets/lake-union.webp" alt="Lake Union with Mount Rainier behind the city" width="1800" height="1032" style="object-position:50% 45%" fetchpriority="high"><h1>Seattle and Puget Sound</h1><p>From the skyline to small harbors, through one set of locks.</p></section>
+<section class="opening"><img src="assets/lake-union.webp" alt="Lake Union with Mount Rainier behind the city" width="1800" height="1032" style="object-position:50% 45%" fetchpriority="high"><h1>Seattle and<br>Puget Sound</h1><p>From the skyline to small harbors, through one set of locks.</p><dl><div><dt>Time</dt><dd>Half a day to two weeks</dd></div><div><dt>Guests</dt><dd>12 by day, 6 overnight</dd></div><div><dt>Leaves from</dt><dd>Lake Union, Seattle</dd></div></dl></section>
 <section class="intro">
- <div><p class="big">Twenty feet down through the locks, and the city lets go.</p>
- <p>Voyager lives on Lake Union. From here you can spend an evening in front of the skyline, or pass through the Ballard Locks and spend a week among the towns of Puget Sound.</p>
+ <p class="big">Twenty feet down through the locks, and the city lets go.</p>
+ <div><p>Voyager lives on Lake Union. From here you can spend an evening in front of the skyline, or pass through the Ballard Locks and spend a week among the towns of Puget Sound.</p>
  <p>The Olympic Mountains stand on one side and Mount Rainier on the other. Orcas pass through in between.</p>
  <a class="btn" href="index.html?dest=seattle#contact">Take us to Seattle <svg class="icon"><use href="#i-go"/></svg></a></div>
- <dl><div><dt>Time</dt><dd>Half a day to two weeks</dd></div><div><dt>Guests</dt><dd>12 by day, 6 overnight</dd></div><div><dt>Leaves from</dt><dd>Lake Union, Seattle</dd></div></dl>
 </section>
-<section class="places"><h2>Where we’d take you</h2><ul>
-<li><img src="assets/bell-harbor.jpg" alt="Seattle’s skyline and Bell Harbor Marina at dusk" width="1600" height="900" loading="lazy"><h3>Elliott Bay</h3><p>Ferries, the Great Wheel and the Space Needle. Dock at Bell Harbor and walk up to Pike Place Market.</p></li>
-<li><img src="assets/ballard-locks.webp" alt="The Ballard Locks from above, with a yacht passing through" width="1100" height="618" loading="lazy"><h3>Ballard Locks</h3><p>A working landmark for more than a century, with salmon climbing the ladder beside you.</p></li>
-<li><img src="assets/gig-harbor.webp" alt="Gig Harbor’s marina with Mount Rainier at sunset" width="1100" height="733" loading="lazy"><h3>Gig Harbor</h3><p>A small maritime town with galleries, gondola rides and Mount Rainier over the masts.</p></li>
-<li><img src="assets/poulsbo.webp" alt="Shops and cafes on Poulsbo’s main street" width="1100" height="618" loading="lazy"><h3>Poulsbo</h3><p>“Little Norway” on Liberty Bay, known for its bakery, its galleries and Viking Fest.</p></li>
-<li><img src="assets/port-townsend.webp" alt="A Victorian building in downtown Port Townsend" width="1100" height="618" loading="lazy"><h3>Port Townsend</h3><p>Victorian streets, a marine science center and the old batteries at Fort Worden.</p></li>
-<li><img src="assets/tacoma.webp" alt="Tacoma’s waterfront and the Museum of Glass" width="1100" height="732" loading="lazy"><h3>Tacoma</h3><p>Live glassblowing at the Museum of Glass, and 700 acres of park at Point Defiance.</p></li>
-</ul></section>
-<section class="rows"><h2>More stops on the Sound</h2><dl>
-<div><dt>Fremont and Ballard</dt><dd>Drawbridges, the fishing fleet and the Fremont Troll, all along the ship canal.</dd></div>
-<div><dt>Bainbridge Island</dt><dd>Wineries, the shops of Winslow and the gardens of the Bloedel Reserve.</dd></div>
-<div><dt>Langley</dt><dd>Whidbey Island’s arts town, with a whale center and a distillery nearby.</dd></div>
-<div><dt>Hood Canal</dt><dd>A natural fjord at the foot of the Olympics, with waterfalls to hike to.</dd></div>
-</dl></section>
+<section class="route" id="route"><div class="head"><h2>Through the locks, then pick a direction</h2><p class="lede">Every trip starts on Lake Union. How far you go from there depends on how long you have, and a week or two is enough to join them all up.</p></div>
+<div class="plot">
+<div class="chart" id="chart"><svg viewBox="0 0 520 830" role="group" aria-label="Chart of the route. Choose a stop to read about it.">
+<defs><path id="w0" pathLength="1" d="M376.5 453.6C375.0 452.3 372.3 449.4 367.5 446C362.7 442.6 352.1 435.7 347.7 433.4C343.3 431.1 344.7 434.1 340.9 432.2C337.1 430.2 328.7 418.8 325.1 421.7C321.5 424.6 315.6 441.0 319.4 449.4C323.2 457.8 339.6 467.3 347.7 472.1C355.8 476.9 364.6 477.0 368 478"/><path id="w1" pathLength="1" d="M325.1 421.7C322.3 425.6 312.8 436.8 308.1 445.2C303.4 453.6 302.5 468.0 296.8 472.1C291.1 476.2 278.0 470.0 274.2 469.6"/><path id="w2" pathLength="1" d="M325.1 421.7C319.0 417.9 300.1 405.2 288.3 399C276.5 392.8 262.9 384.4 254.4 384.7C245.9 385.0 243.1 397.6 237.4 400.7C231.8 403.8 226.9 407.4 220.5 403.2C214.1 399.0 202.6 380.1 199 375.5"/><path id="w3" pathLength="1" d="M325.1 421.7C323.2 432.6 320.4 465.1 313.8 487.2C307.2 509.3 294.0 529.2 285.5 554.4C277.0 579.6 268.4 612.4 262.9 638.4C257.4 664.4 256.9 698.6 252.7 710.6C248.4 722.6 239.9 710.6 237.4 710.6"/><path id="w4" pathLength="1" d="M252.7 710.6C254.9 713.3 257.4 719.7 265.7 726.6C274.0 733.5 293.7 742.6 302.5 751.8C311.3 761.0 315.7 777.0 318.3 782"/><path id="w5" pathLength="1" d="M325.1 421.7C324.6 404.6 316.1 348.2 322.2 319.2C328.3 290.2 350.9 271.6 361.8 247.8C372.7 224.0 387.8 198.1 387.3 176.4C386.8 154.7 367.7 127.5 359 117.6C350.3 107.7 339.2 116.9 335.2 116.8"/><path id="w6" pathLength="1" d="M322.2 319.2C313.2 301.0 287.3 245.0 268.5 210C249.7 175.0 228.0 137.9 209.2 109.2C190.4 80.5 167.5 46.6 155.5 37.8C143.5 29.0 140.4 53.2 137.4 56.3"/><path id="w7" pathLength="1" d="M268.5 210C261.4 207.2 235.5 182.0 226.1 193.2C216.7 204.4 224.7 247.8 212 277.2C199.3 306.6 174.3 343.0 149.8 369.6C125.3 396.2 79.1 425.6 65 436.8"/></defs>
+<g aria-hidden="true"><path class="grid" d="M0 151.2H520"/><text class="fine" x="0" y="144.2">48° N</text><path class="grid" d="M0 361.2H520"/><text class="fine" x="0" y="354.2">47°45′</text><path class="grid" d="M0 571.2H520"/><text class="fine" x="0" y="564.2">47°30′</text><path class="grid" d="M0 781.2H520"/><text class="fine" x="0" y="774.2">47°15′</text><path class="grid" d="M141.3 0V830"/><path class="grid" d="M282.7 0V830"/><path class="grid" d="M424 0V830"/><path d="M20 806v8h140v-8" fill="none" stroke="#3f5f62" stroke-width="1.5"/><text class="fine" x="170" y="816">10 nautical miles</text></g>
+<use class="way" href="#w0"/><use class="way" href="#w1"/><use class="way" href="#w2"/><use class="way" href="#w3"/><use class="way" href="#w4"/><use class="way" href="#w5"/><use class="way" href="#w6"/><use class="way" href="#w7"/>
+<use class="way lit" data-on="city" href="#w0"/><use class="way lit" data-on="west" href="#w1"/><use class="way lit" data-on="west" href="#w2"/><use class="way lit" data-on="south" href="#w3"/><use class="way lit" data-on="south" href="#w4"/><use class="way lit" data-on="north" href="#w5"/><use class="way lit" data-on="north" href="#w6"/><use class="way lit" data-on="north" href="#w7"/>
+<circle cx="376.5" cy="453.6" r="8" style="fill:#0c2427"/><text x="391" y="460">Lake Union</text>
+<a class="spot" href="#locks" data-on="locks"><circle cx="340.9" cy="432.2" r="9"/><text x="348" y="414" text-anchor="start">Ballard Locks</text></a>
+<a class="spot" href="#elliott-bay" data-on="elliott-bay"><circle cx="368" cy="478" r="9"/><text x="382" y="490" text-anchor="start">Elliott Bay</text></a>
+<a class="spot" href="#bainbridge" data-on="bainbridge"><circle cx="274.2" cy="469.6" r="9"/><text x="260" y="476" text-anchor="end">Bainbridge</text></a>
+<a class="spot" href="#poulsbo" data-on="poulsbo"><circle cx="199" cy="375.5" r="9"/><text x="178" y="356">Poulsbo</text></a>
+<a class="spot" href="#gig-harbor" data-on="gig-harbor"><circle cx="237.4" cy="710.6" r="9"/><text x="223" y="717" text-anchor="end">Gig Harbor</text></a>
+<a class="spot" href="#tacoma" data-on="tacoma"><circle cx="318.3" cy="782" r="9"/><text x="333" y="788" text-anchor="start">Tacoma</text></a>
+<a class="spot" href="#langley" data-on="langley"><circle cx="335.2" cy="116.8" r="9"/><text x="321" y="123" text-anchor="end">Langley</text></a>
+<a class="spot" href="#port-townsend" data-on="port-townsend"><circle cx="137.4" cy="56.3" r="9"/><text x="150" y="85" text-anchor="end">Port Townsend</text></a>
+<a class="spot" href="#hood-canal" data-on="hood-canal"><circle cx="65" cy="436.8" r="9"/><text x="66" y="464" text-anchor="middle">Hood Canal</text></a>
+</svg></div>
+<div class="legs">
+<div class="leg" data-leg="city"><div><h3>First, through the city</h3><p class="time"><b>Time to allow</b> An evening or a day</p></div>
+<article class="port" id="ship-canal"><h4>Fremont and Ballard</h4><p>Drawbridges, the fishing fleet and the Fremont Troll, all along the ship canal.</p></article>
+<article class="port wide" id="locks"><img src="assets/ballard-locks.webp" alt="The Ballard Locks from above, with a yacht passing through" width="1100" height="618" loading="lazy"><h4>Ballard Locks</h4><p>A working landmark for more than a century, with salmon climbing the ladder beside you.</p></article>
+<article class="port side" id="elliott-bay"><img src="assets/bell-harbor.jpg" alt="Seattle’s skyline and Bell Harbor Marina at dusk" width="1600" height="900" loading="lazy"><h4>Elliott Bay</h4><p>Ferries, the Great Wheel and the Space Needle. Dock at Bell Harbor and walk up to Pike Place Market.</p></article>
+</div>
+<div class="leg" data-leg="west"><div><h3>West, across the Sound</h3><p class="time"><b>Time to allow</b> A day, or a night away</p></div>
+<article class="port" id="bainbridge"><h4>Bainbridge Island</h4><p>Wineries, the shops of Winslow and the gardens of the Bloedel Reserve.</p></article>
+<article class="port wide" id="poulsbo"><img src="assets/poulsbo.webp" alt="Shops and cafes on Poulsbo’s main street" width="1100" height="618" loading="lazy"><h4>Poulsbo</h4><p>“Little Norway” on Liberty Bay, known for its bakery, its galleries and Viking Fest.</p></article>
+</div>
+<div class="leg" data-leg="north"><div><h3>North, to the edge of the Sound</h3><p class="time"><b>Time to allow</b> Several days to a week</p></div>
+<article class="port" id="langley"><h4>Langley</h4><p>Whidbey Island’s arts town, with a whale center and a distillery nearby.</p></article>
+<article class="port wide" id="port-townsend"><img src="assets/port-townsend.webp" alt="A Victorian building in downtown Port Townsend" width="1100" height="618" loading="lazy"><h4>Port Townsend</h4><p>Victorian streets, a marine science center and the old batteries at Fort Worden.</p></article>
+<article class="port" id="hood-canal"><h4>Hood Canal</h4><p>A natural fjord at the foot of the Olympics, with waterfalls to hike to.</p></article>
+</div>
+<div class="leg" data-leg="south"><div><h3>South, toward the mountain</h3><p class="time"><b>Time to allow</b> A long weekend</p></div>
+<article class="port wide" id="gig-harbor"><img src="assets/gig-harbor.webp" alt="Gig Harbor’s marina with Mount Rainier at sunset" width="1100" height="733" loading="lazy"><h4>Gig Harbor</h4><p>A small maritime town with galleries, gondola rides and Mount Rainier over the masts.</p></article>
+<article class="port side" id="tacoma"><img src="assets/tacoma.webp" alt="Tacoma’s waterfront and the Museum of Glass" width="1100" height="732" loading="lazy"><h4>Tacoma</h4><p>Live glassblowing at the Museum of Glass, and 700 acres of park at Point Defiance.</p></article>
+</div>
+</div>
+</div></section>
 <section class="near"><h2>You might also like</h2><ul>
 <li><a href="lake-washington-tour.html"><img src="assets/hunts-point.webp" alt="" width="1100" height="669" loading="lazy"><h3>Lake Washington tour</h3><p>Landmark homes, floating bridges and a swim at Andrews Bay.</p></a></li>
 <li><a href="san-juan-islands.html"><img src="assets/orcas.webp" alt="" width="1100" height="618" loading="lazy"><h3>San Juan Islands</h3><p>Green islands, quiet coves and orcas in between.</p></a></li>
@@ -96,5 +172,16 @@
 </footer>
 
 <script src="site.js"></script>
+<script>
+/* the leg and the stop a third of the way down the screen light up on the chart */
+{
+const chart=document.getElementById('chart'),on={};
+const light=()=>chart.querySelectorAll('[data-on]').forEach(m=>m.classList.toggle('on',m.dataset.on===on.leg||m.dataset.on===on.port));
+const seen=new IntersectionObserver(es=>{es.forEach(({target:t,isIntersecting})=>{const k=t.dataset.leg?'leg':'port',v=t.dataset.leg||t.id;
+ if(isIntersecting)on[k]=v;else if(on[k]===v)on[k]=''});light()},{rootMargin:'-33% 0px -66%'});
+document.querySelectorAll('.leg,.port').forEach(t=>seen.observe(t));
+chart.classList.add('live');
+}
+</script>
 </body>
 </html>
