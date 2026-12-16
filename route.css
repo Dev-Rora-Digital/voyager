@@ -31,7 +31,7 @@ header.solid{background:var(--deep)}
 .leg{display:grid;gap:clamp(32px,4vw,52px)}
 .leg h3{font-size:clamp(32px,4vw,54px)}
 .time{margin-top:12px}.time b{color:var(--deep);margin-right:6px}
-.port{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 28px;align-items:start;scroll-margin-top:20px}
+.port{min-height:56px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 28px;align-items:start;scroll-margin-top:20px}
 .port h4{margin:0;font:400 clamp(24px,2vw,28px)/1.2 Marcellus,serif}
 .port p{color:#2c4d51}
 .port img{width:100%;height:auto;object-fit:cover;border-radius:6px}
