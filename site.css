@@ -50,6 +50,26 @@ header.solid{background:rgba(12,36,39,.96)}
 .burger .icon{width:28px;height:28px}
 @media(max-width:1020px){.bar ul{display:none}.burger{display:grid}}
 
+/* mega menu: panels under Destinations and Experiences, filled in by site.js */
+.bar>ul{align-items:center}
+.has-mega{display:flex;align-items:center;height:72px}
+.drop{display:grid;place-items:center;width:28px;height:44px;margin-right:-8px}
+.drop .icon{width:16px;height:16px;stroke-width:2.2;transition:transform .3s var(--ease)}
+.has-mega.open .drop .icon{transform:rotate(180deg)}
+header.mega-open{background:var(--deep)}
+.mega{position:absolute;inset:72px 0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);gap:24px clamp(32px,5vw,80px);align-items:start;max-height:calc(100dvh - 72px);overflow-y:auto;padding:28px var(--gut) 32px;background:var(--deep);border-top:1px solid #2a4d50;box-shadow:0 28px 40px -20px rgba(0,0,0,.5);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .3s var(--ease),visibility 0s .3s}
+.open>.mega{z-index:1;visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .3s var(--ease)}
+.mega .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,3vw,44px)}
+.cols p{color:var(--soft);font-size:15px;margin-bottom:6px}
+.mega .cols ul{display:block}
+.mega .cols a{display:inline-block;padding:9px 0;font:400 21px/1.25 Marcellus,serif;background-position:left calc(100% - 5px)}
+.cols small{display:block;font:500 15px/1.4 Manrope,sans-serif;color:var(--soft);margin-top:2px}
+.mega img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:var(--water)}
+.mega .all{grid-column:1/-1;display:inline-flex;align-items:center;gap:8px;justify-self:start;min-height:44px;font-weight:700;text-decoration:none}
+.mega .all .icon{color:var(--coral)}
+@media(hover:hover){.mega .all:hover{text-decoration:underline}}
+@media(max-width:1020px){.mega{display:none}}
+
 /* full-screen menu */
 .menu{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;color:var(--foam);background:var(--deep);overflow-y:auto;overscroll-behavior:contain}
 .menu[open]{display:flex;flex-direction:column;animation:rise .45s var(--ease)}
@@ -63,6 +83,16 @@ header.solid{background:rgba(12,36,39,.96)}
 @media(max-width:560px){.menu li span{flex-basis:100%}}
 .menu li a:active{color:var(--coral)}
 @media(hover:hover){.menu li a{transition:transform .4s var(--ease),color .2s}.menu li a:hover{color:var(--coral);transform:translateX(10px)}}
+.menu summary{display:flex;align-items:center;gap:6px;width:max-content;min-height:44px;font-weight:600;cursor:pointer;list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary .icon{width:18px;height:18px;color:var(--coral);transition:transform .3s var(--ease)}
+.menu details[open] summary .icon{transform:rotate(180deg)}
+.menu .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 32px;padding:8px 0 20px}
+.menu .cols p{margin:0}
+.menu .cols ul{padding:0}
+.menu .cols li a{display:block;padding:9px 0;font-size:22px;line-height:1.25}
+.menu .cols a[aria-current]{color:var(--coral)}
+.menu .cols small{display:none}
 .menu .foot{margin-top:auto;padding:16px var(--gut) max(24px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
 .menu .foot a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .menu .foot .btn{flex:1 1 260px;max-width:420px}

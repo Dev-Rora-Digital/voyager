@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spa on the seas | Voyager</title>
+<meta name="description" content="Massages, facials and body treatments on board Voyager, for a half or full day on the water near Seattle.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c2427">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+</svg>
+
+<header id="top">
+ <nav class="bar" aria-label="Main">
+  <a class="logo" href="index.html" aria-label="Voyager home"><img src="assets/logo.png" alt="" width="34" height="34">VOYAGER</a>
+  <ul>
+   <li><a href="destinations.html">Destinations</a></li>
+   <li><a href="yacht.html">The yacht</a></li>
+   <li><a href="experiences.html" aria-current="true">Experiences</a></li>
+   <li><a href="pricing.html">Pricing</a></li>
+   <li><a href="about.html">About</a></li>
+   <li><a href="portal.html">Guest portal</a></li>
+  </ul>
+  <a class="btn" href="index.html#contact">Reserve</a>
+  <button class="burger" id="menu-open" aria-label="Open menu" aria-haspopup="dialog"><svg class="icon"><use href="#i-menu"/></svg></button>
+ </nav>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+ <div class="bar">
+  <a class="logo" href="index.html" aria-label="Voyager home"><img src="assets/logo.png" alt="" width="34" height="34">VOYAGER</a>
+  <button class="burger" id="menu-close" aria-label="Close menu" autofocus><svg class="icon"><use href="#i-x"/></svg></button>
+ </div>
+ <ul>
+  <li><a href="destinations.html">Destinations <span>Seattle to Southeast Alaska</span></a></li>
+  <li><a href="yacht.html">The yacht <span>Every deck, from sky lounge to beach club</span></a></li>
+  <li><a href="experiences.html" aria-current="true">Experiences <span>An evening, a day or a few weeks</span></a></li>
+  <li><a href="pricing.html">Pricing <span>What a charter costs, and common questions</span></a></li>
+  <li><a href="about.html">About <span>Our crew and how we look after the coast</span></a></li>
+ </ul>
+ <div class="foot">
+  <a class="btn" href="index.html#contact">Reserve your voyage <svg class="icon"><use href="#i-go"/></svg></a>
+  <a href="portal.html">Guest portal</a>
+  <a href="tel:+12068090980">Call (206) 809-0980</a>
+ </div>
+</dialog>
+
+<main>
+<section class="opening"><img src="assets/bow-morning.webp" alt="A guest resting on the bow sun pad, looking at the mountains" width="1800" height="1200" style="object-position:50% 60%" fetchpriority="high"><h1>Spa on the seas</h1><p>Massages, facials and nowhere you need to be.</p></section>
+<section class="intro">
+ <div><p class="big">The quiet is part of the treatment.</p>
+ <p>The therapists come to you. While one of you has a massage, the others can nap on the sun pad, swim, or sit in the beach club with a coffee.</p>
+ <p>Stay out for a few hours or make a whole day of it. Lunch can be as light or as long as you like.</p>
+ <a class="btn" href="index.html?dest=seattle&amp;occ=well#contact">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div>
+ <dl><div><dt>Time</dt><dd>Half a day or a full day</dd></div><div><dt>Guests</dt><dd>Up to 12</dd></div><div><dt>Leaves from</dt><dd>Lake Union, Seattle</dd></div><div><dt>Good for</dt><dd>Couples, close friends, birthdays, bridal showers</dd></div></dl>
+</section>
+<section class="shots n2" aria-label="Photos">
+<figure><img src="assets/spa-massage.webp" alt="A guest having a back massage outdoors" width="1100" height="471" loading="lazy"><figcaption>Massage in the open air</figcaption></figure>
+<figure><img src="assets/stateroom-vip.webp" alt="Voyager’s full-width VIP stateroom" width="1100" height="733" loading="lazy"><figcaption>A quiet cabin for afterwards</figcaption></figure>
+</section>
+<section class="rows"><h2>Choose your treatments</h2><dl>
+<div><dt>Couples massage</dt><dd>Side by side, with the sound of the water.</dd></div>
+<div><dt>Facials</dt><dd>Adjusted to your skin by the therapist.</dd></div>
+<div><dt>Body treatments</dt><dd>Scrubs and wraps, from head to toe.</dd></div>
+</dl></section>
+<section class="near"><h2>You might also like</h2><ul>
+<li><a href="champagne-brunch.html"><img src="assets/galley.webp" alt="" width="1100" height="733" loading="lazy"><h3>Champagne brunch</h3><p>Pastries, omelets to order and the whole lake to yourselves.</p></a></li>
+<li><a href="sunset-cruise.html"><img src="assets/bridge-sunset.webp" alt="" width="1100" height="618" loading="lazy"><h3>Sunset cruise</h3><p>Out through the Montlake Cut, home as the skyline turns gold.</p></a></li>
+<li><a href="san-juans-to-alaska.html"><img src="assets/chatterbox-falls.webp" alt="" width="1100" height="618" loading="lazy"><h3>The San Juans to Alaska</h3><p>A long weekend, or a few weeks north to the ice.</p></a></li>
+</ul></section>
+<section class="invite"><h2>Ready for a slow day?</h2><a class="btn" href="index.html?dest=seattle&amp;occ=well#contact">Plan your voyage <svg class="icon"><use href="#i-go"/></svg></a></section>
+</main>
+
+<footer>
+ <a class="logo" href="index.html">VOYAGER</a>
+ <nav aria-label="Footer"><a href="destinations.html">Destinations</a><a href="yacht.html">The yacht</a><a href="experiences.html">Experiences</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="brokerage.html">Brokerage</a><a href="portal.html">Guest portal</a></nav>
+ <nav aria-label="Social"><a href="https://www.instagram.com/">Instagram</a><a href="https://www.facebook.com/">Facebook</a></nav>
+ <span>© 2026 Voyager Expeditions LLC. Design mockup.</span>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
