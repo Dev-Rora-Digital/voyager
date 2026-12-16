@@ -46,6 +46,7 @@ header.solid{background:var(--deep)}
 }
 @media(max-width:860px){
  .opening dl{gap:12px 32px}
+ .opening::after{background:linear-gradient(rgba(12,36,39,.6),rgba(12,36,39,.1) 22%,rgba(12,36,39,.62) 46%,rgba(12,36,39,.86) 66%,var(--deep))}
  .plot{grid-template-columns:1fr;gap:72px}
  .chart{position:static}.chart svg{max-height:none;max-width:520px;margin-inline:auto}
  .chart text{font-size:21px}.chart .fine{font-size:18px}

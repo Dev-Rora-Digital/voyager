@@ -227,6 +227,24 @@
         ],
         "createdAt": "2026-12-16T06:49:36.511Z",
         "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "southeast-alaska.html"
+        ],
+        "createdAt": "2026-12-16T06:55:55.864Z",
+        "reason": "Claude decided: false positive, .intro .big is a one-sentence display statement at 34-68px, not body text; body copy on the page uses 1.6"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "san-juan-islands.html"
+        ],
+        "createdAt": "2026-12-16T06:55:56.115Z",
+        "reason": "Claude decided: false positive, .intro .big is a one-sentence display statement at 34-68px, not body text; body copy on the page uses 1.6"
       }
     ]
   }
