@@ -1,0 +1,233 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "pricing.html"
+        ],
+        "createdAt": "2026-12-15T07:16:56.307Z",
+        "reason": "False positive: .bill .total has border:0 and sits inside .bill, which has 24-44px padding"
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "yacht.html"
+        ],
+        "createdAt": "2026-12-15T08:35:11.750Z",
+        "reason": "False positive: straight cuts along the drawing's deck lines; the silhouette comes from the image's own alpha"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "seattle-puget-sound.html"
+        ],
+        "createdAt": "2026-12-16T06:39:03.489Z",
+        "reason": "Claude decided: false positive, .intro .big is a one-sentence display statement at 34-68px, not body text; body copy on the page uses 1.6"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "seattle-puget-sound.html"
+        ],
+        "createdAt": "2026-12-16T06:47:07.876Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-16T06:47:08.038Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "yacht.html"
+        ],
+        "createdAt": "2026-12-16T06:47:08.206Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "sunset-cruise.html"
+        ],
+        "createdAt": "2026-12-16T06:47:08.444Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "weddings-engagements.html"
+        ],
+        "createdAt": "2026-12-16T06:47:08.618Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "spa-on-the-seas.html"
+        ],
+        "createdAt": "2026-12-16T06:47:08.884Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "southeast-alaska.html"
+        ],
+        "createdAt": "2026-12-16T06:47:09.085Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "san-juans-to-alaska.html"
+        ],
+        "createdAt": "2026-12-16T06:47:09.316Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "seafair.html"
+        ],
+        "createdAt": "2026-12-16T06:47:09.499Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "san-juan-islands.html"
+        ],
+        "createdAt": "2026-12-16T06:47:09.683Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "pricing.html"
+        ],
+        "createdAt": "2026-12-16T06:47:09.869Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "party-at-the-dock.html"
+        ],
+        "createdAt": "2026-12-16T06:47:10.050Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "lake-washington-tour.html"
+        ],
+        "createdAt": "2026-12-16T06:47:10.282Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "holiday-cruises.html"
+        ],
+        "createdAt": "2026-12-16T06:47:10.439Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "experiences.html"
+        ],
+        "createdAt": "2026-12-16T06:47:10.613Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "destinations.html"
+        ],
+        "createdAt": "2026-12-16T06:47:10.781Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "dinner-extravaganza.html"
+        ],
+        "createdAt": "2026-12-16T06:47:11.071Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "desolation-sound.html"
+        ],
+        "createdAt": "2026-12-16T06:47:11.242Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "brokerage.html"
+        ],
+        "createdAt": "2026-12-16T06:47:11.391Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "champagne-brunch.html"
+        ],
+        "createdAt": "2026-12-16T06:47:11.556Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-16T06:49:36.348Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "british-columbia.html"
+        ],
+        "createdAt": "2026-12-16T06:49:36.511Z",
+        "reason": "Claude decided: false positive, the only coloured glow is .sun in site.css, a literal sun in the footer sky"
+      }
+    ]
+  }
+}
