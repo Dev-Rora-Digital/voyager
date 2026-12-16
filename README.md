@@ -9,4 +9,5 @@ Website mockup for Voyager, a luxury superyacht charter in the Pacific Northwest
 - `portal.html`: a sample guest portal. It has no login and its data is made up; the lists are at the top of its script.
 - `site.css`, `site.js`: styles, header and menu shared by every page. The header, menu and footer HTML is repeated in each file except the portal, so change it in every page.
 - Destinations, decks and occasions are lists at the top of the script in `index.html`; edit them there.
+- The footer: the sky over Lake Union is drawn by the end of `site.js` from Seattle's real time, sunrise and sunset. `plans` there lists which cruise it suggests at each hour.
 - `assets/`: web-optimised photos and video from the live sites; `assets/sources.txt` lists where each came from.
