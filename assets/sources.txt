@@ -87,3 +87,5 @@ port-townsend.webp           <- https://static.wixstatic.com/media/416ad0_66c921
 wedding-bride.webp           <- https://static.wixstatic.com/media/416ad0_eb6b5c519e8245b4bf76e2df0663cb8f~mv2.jpeg
 wedding-aerial.webp          <- https://static.wixstatic.com/media/416ad0_fc7c012880d748d6ae010c8d43f49c43~mv2.jpeg
 stuart-island.webp           <- https://static.wixstatic.com/media/416ad0_1835fd19a15144e68384f7c0ca37613f~mv2.jpeg
+# Charter rates in pricing.html, read 2026-12-16 from the rate card at https://www.voyagersuperyacht.com/faq
+rate card                    <- https://static.wixstatic.com/media/416ad0_c66aca832ce94c1e99901ae9d6e3cd4f~mv2.jpeg

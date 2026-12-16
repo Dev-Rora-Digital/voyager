@@ -17,9 +17,9 @@
 .ask{display:grid;gap:28px}
 .ask label{display:grid;gap:8px;font-weight:600}
 .ask small{font-size:15px;font-weight:400;color:var(--soft)}
-.money{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--coral);font:400 clamp(36px,4.4vw,56px)/1.2 Marcellus,serif}
-.money:focus-within{outline:3px solid var(--ring);outline-offset:6px;border-radius:4px}
-.money input{width:100%;min-height:60px;padding:0;border:0;outline:0;background:none;color:inherit;font:inherit;font-variant-numeric:lining-nums}
+.ask select{width:100%;min-height:60px;padding:0;border:0;border-bottom:2px solid var(--coral);background:none;color:inherit;font:400 clamp(21px,2vw,28px)/1.3 Marcellus,serif;cursor:pointer}
+.ask select:disabled{opacity:.6;cursor:default}
+.ask option{background:var(--water);color:inherit}
 .ask input[type=range]{width:100%;height:44px;margin:0;cursor:pointer}
 .bill{margin:0;padding:clamp(24px,3vw,44px);border-radius:6px;background:var(--water)}
 .bill div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:18px 0;border-bottom:1px solid #33595d}
@@ -85,10 +85,19 @@
 </dialog>
 
 <main>
-<section class="lead"><h1>What a charter costs</h1><p class="lede">Three parts make up the price: the charter fee, an allowance for what you use, and a tip for the crew. Put in your quote to see the whole picture.</p></section>
+<section class="lead"><h1>What a charter costs</h1><p class="lede">Three parts make up the price: the charter fee, an allowance for what you use, and a tip for the crew. Pick a trip to see the whole picture.</p></section>
 <section class="sum">
  <div class="ask">
-  <label for="fee">Charter fee from your quote<span class="money">$<input id="fee" inputmode="numeric" autocomplete="off" value="50,000" aria-describedby="eg"></span><small id="eg">$50,000 is only an example, not our rate.</small></label>
+  <label for="trip">Your trip<select id="trip">
+   <option data-low="7500" data-high="7500">Overnight at the dock</option>
+   <option data-low="9000" data-high="10000" selected>Half day, 4 hours</option>
+   <option data-low="14000" data-high="16000">Full day, 8 hours</option>
+   <option data-high="19750">Seafair, 9 hours</option>
+   <option data-low="17000" data-high="20000">One day and night, 24 hours</option>
+   <option data-low="89000" data-high="99000">A week in Washington or BC</option>
+   <option data-high="109000">A week in Alaska</option>
+  </select></label>
+  <label for="season">Time of year<select id="season" aria-describedby="season-note"><option value="high">May to September</option><option value="low">October to April</option></select><small id="season-note">Seafair and Alaska trips run May to September only.</small></label>
   <label for="tip"><span>Crew gratuity, <span id="pct">15%</span></span><input id="tip" type="range" min="15" max="20" value="15"><small>15 to 20% is typical.</small></label>
   <a class="btn" href="index.html#contact">Ask for a quote <svg class="icon"><use href="#i-go"/></svg></a>
  </div>
@@ -98,12 +107,12 @@
   <div><dt>Crew gratuity<small>Worked out on the charter fee</small></dt><dd id="b-tip"></dd></div>
   <div class="total"><dt>About</dt><dd id="b-all"></dd></div>
  </dl>
- <p class="small">This is a guide, not a quote. The allowance covers actual costs, so the final amount depends on your trip. Taxes are not included.</p>
+ <p class="small">These are our standard rates for the whole yacht, not per person. The allowance covers actual costs, so the final amount depends on your trip. Taxes are not included.</p>
 </section>
 <section class="faq" id="questions"><h2>Good questions</h2><div>
-<details open><summary>What does the charter fee cover?</summary><p>The yacht, her captain and base crew, planning your itinerary, internet, water toys and the experience on board. The fee depends on how long you sail and the time of year.</p></details><details><summary>What is the provisioning allowance?</summary><p>About 30% of the fee, set aside to pay for your actual costs: fuel, harbor fees, food and drink, transfers, excursions, and extras such as an award-winning chef, more crew or special decor.</p></details><details><summary>Can we customize the trip?</summary><p>Yes. We talk through your ideas first. Once you reserve, we send a preference sheet about what you like to do and anything you are celebrating, then review a few itineraries with you before settling on one.</p></details><details><summary>Can you arrange travel to and from the yacht?</summary><p>Yes. From the moment you land we can handle ground transport, seaplanes, dinner reservations, tickets and excursions.</p></details><details><summary>Do you offer concierge services?</summary><p>Yes. Ask us about event tickets, behind-the-scenes tours or something out of the ordinary, and we will do our best to make it happen.</p></details><details><summary>What do we need for Canada?</summary><p>Every guest clears Canadian customs with a passport and any other documents they need. Trips in British Columbia must start or end in the United States, for example from Roche Harbor to Dent Island.</p></details><details><summary>How many guests can come?</summary><p>Up to six overnight, in three staterooms, and up to twelve for a day or an evening.</p></details>
+<details open><summary>What does the charter fee cover?</summary><p>The yacht, her captain and base crew, planning your itinerary, internet, water toys and the experience on board. The fee depends on how long you sail and the time of year: from $9,000 for a half day, $14,000 for a full day and $89,000 for a week.</p></details><details><summary>What is the provisioning allowance?</summary><p>About 30% of the fee, set aside to pay for your actual costs: fuel, harbor fees, food and drink, transfers, excursions, and extras such as an award-winning chef, more crew or special decor.</p></details><details><summary>Can we customize the trip?</summary><p>Yes. We talk through your ideas first. Once you reserve, we send a preference sheet about what you like to do and anything you are celebrating, then review a few itineraries with you before settling on one.</p></details><details><summary>Can you arrange travel to and from the yacht?</summary><p>Yes. From the moment you land we can handle ground transport, seaplanes, dinner reservations, tickets and excursions.</p></details><details><summary>Do you offer concierge services?</summary><p>Yes. Ask us about event tickets, behind-the-scenes tours or something out of the ordinary, and we will do our best to make it happen.</p></details><details><summary>What do we need for Canada?</summary><p>Every guest clears Canadian customs with a passport and any other documents they need. Trips in British Columbia must start or end in the United States, for example from Roche Harbor to Dent Island.</p></details><details><summary>How many guests can come?</summary><p>Up to six overnight, in three staterooms, and up to twelve for a day or an evening.</p></details>
 </div></section>
-<section class="invite"><h2>Ready for real numbers?</h2><a class="btn" href="index.html#contact">Ask for a quote <svg class="icon"><use href="#i-go"/></svg></a></section>
+<section class="invite"><h2>Ready to pick a date?</h2><a class="btn" href="index.html#contact">Ask for a quote <svg class="icon"><use href="#i-go"/></svg></a></section>
 </main>
 
 <footer>
@@ -127,11 +136,12 @@
 <script>
 {
 const $=id=>document.getElementById(id),usd=n=>'$'+Math.round(n).toLocaleString('en-US');
-const sum=()=>{const fee=Math.min(9999999,+$('fee').value.replace(/\D/g,'')),tip=+$('tip').value/100;
+const sum=()=>{const rate=$('trip').selectedOptions[0].dataset,season=$('season'),tip=+$('tip').value/100;
+ season.disabled=!rate.low;if(!rate.low)season.value='high';
+ const fee=+rate[season.value];
  $('pct').textContent=$('tip').value+'%';
  $('b-fee').textContent=usd(fee);$('b-apa').textContent=usd(fee*.3);$('b-tip').textContent=usd(fee*tip);$('b-all').textContent=usd(fee*(1.3+tip))};
-$('fee').addEventListener('input',sum);$('tip').addEventListener('input',sum);
-$('fee').addEventListener('blur',()=>{$('fee').value=Math.min(9999999,+$('fee').value.replace(/\D/g,'')).toLocaleString('en-US')});
+$('trip').addEventListener('input',sum);$('season').addEventListener('input',sum);$('tip').addEventListener('input',sum);
 addEventListener('pageshow',sum);sum();
 }
 </script>
