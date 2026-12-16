@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="route.css">
 </head>
 <body>
 
@@ -58,26 +59,46 @@
 </dialog>
 
 <main>
-<section class="opening"><img src="assets/iceberg.webp" alt="Voyager floating beside a large blue iceberg" width="1800" height="1012" style="object-position:50% 60%" fetchpriority="high"><h1>Southeast Alaska</h1><p>Glaciers meet the sea, and the light stays late.</p></section>
+<section class="opening"><img src="assets/iceberg.webp" alt="Voyager floating beside a large blue iceberg" width="1800" height="1012" style="object-position:50% 60%" fetchpriority="high"><h1>Southeast Alaska</h1><p>Glaciers meet the sea, and the light stays late.</p><dl><div><dt>Time</dt><dd>Two weeks or more</dd></div><div><dt>Guests</dt><dd>Up to 6 overnight</dd></div><div><dt>Bring</dt><dd>Passports, as the route passes through Canada</dd></div></dl></section>
 <section class="intro">
- <div><p class="big">You feel the cold of the glacier before you reach it.</p>
- <p>This is the far end of the Inside Passage. Humpbacks feed in the channels, brown bears walk the shoreline, and blue ice drifts past the bow.</p>
+ <p class="big">You feel the cold of the glacier before you reach it.</p>
+ <div><p>This is the far end of the Inside Passage. Humpbacks feed in the channels, brown bears walk the shoreline, and blue ice drifts past the bow.</p>
  <p>Your captain has sailed this route in person, as far as Glacier Bay, and knows where to anchor when it is still light at ten.</p>
  <a class="btn" href="index.html?dest=alaska#contact">Take us to Alaska <svg class="icon"><use href="#i-go"/></svg></a></div>
- <dl><div><dt>Time</dt><dd>Two weeks or more</dd></div><div><dt>Guests</dt><dd>Up to 6 overnight</dd></div><div><dt>Bring</dt><dd>Passports, as the route passes through Canada</dd></div></dl>
 </section>
-<section class="places"><h2>Where we’d take you</h2><ul>
-<li><img src="assets/dawes-glacier.webp" alt="Seals resting on ice in front of Dawes Glacier" width="1100" height="618" loading="lazy"><h3>Dawes Glacier</h3><p>At the head of Endicott Arm, where seals rest on the floating ice.</p></li>
-<li><img src="assets/pack-creek-bears.webp" alt="A brown bear and two cubs in a meadow" width="1100" height="618" loading="lazy"><h3>Pack Creek</h3><p>Brown bears in the wild on Admiralty Island.</p></li>
-<li><img src="assets/humpback.webp" alt="A humpback whale rising out of the water" width="1100" height="618" loading="lazy"><h3>Whale watching</h3><p>Humpbacks come here every summer to feed.</p></li>
-<li><img src="assets/misty-fjord-ak.jpg" alt="A green fjord below sheer cliffs in Misty Fjords" width="1600" height="900" loading="lazy"><h3>Misty Fjords</h3><p>Sheer granite rising out of still water.</p></li>
-<li><img src="assets/ketchikan.webp" alt="Colorful buildings along Ketchikan’s waterfront" width="1100" height="722" loading="lazy"><h3>Ketchikan</h3><p>A hillside town of painted houses, totem poles and salmon.</p></li>
-<li><img src="assets/sitka.webp" alt="Sitka’s harbor at sunset with mountains behind" width="852" height="480" loading="lazy"><h3>Sitka</h3><p>Tlingit and Russian history on a harbor facing the open Pacific.</p></li>
-</ul></section>
-<section class="rows"><h2>More of the ice</h2><dl>
-<div><dt>Glacier Bay</dt><dd>A national park where you can watch the ice from the bow, at a safe distance.</dd></div>
-<div><dt>Tracy Arm</dt><dd>A narrow fjord with steep walls, next door to Endicott Arm.</dd></div>
-</dl></section>
+<section class="route" id="route"><div class="head"><h2>North until you reach the ice</h2><p class="lede">You cross from British Columbia into the southern fjords, then follow the whales and the glaciers toward the top of the Inside Passage.</p></div>
+<div class="plot">
+<div class="chart" id="chart"><svg viewBox="0 0 560 715" role="group" aria-label="Chart of the route. Choose a stop to read about it.">
+<defs><path id="w0" pathLength="1" d="M527.2 678.8C522.9 669.8 510.3 641.4 501.5 624.8C492.7 608.2 482.0 592.2 474.3 579.4C466.6 566.6 458.3 553.1 455.1 547.8"/><path id="w1" pathLength="1" d="M474.3 579.4C478.2 581.8 491.8 596.7 497.6 593.6C503.4 590.5 507.7 571.1 509.3 560.9C510.9 550.7 505.7 540.8 507 532.5C508.3 524.2 515.4 514.8 517.1 511.2"/><path id="w2" pathLength="1" d="M455.1 547.8C451.2 544.5 440.0 540.2 431.5 528.2C423.0 516.2 413.4 491.6 404.3 475.7C395.2 459.8 385.5 447.3 377.1 433.1C368.7 418.9 357.7 405.9 353.8 390.5C349.9 375.1 358.3 356.2 353.8 340.8C349.3 325.4 335.7 313.6 326.6 298.2C317.5 282.8 303.5 263.2 299.4 248.5C295.2 233.8 297.2 215.2 301.7 210.2C306.2 205.2 316.4 212.8 326.6 218.7C336.8 224.6 357.0 241.2 363.1 245.7"/><path id="w3" pathLength="1" d="M301.7 210.2C303.2 208.3 306.9 201.9 311 198.8C315.1 195.7 322.1 193.8 326.6 191.7C331.1 189.6 336.3 186.9 338.2 186"/><path id="w4" pathLength="1" d="M326.6 298.2C320.8 293.5 300.7 280.4 291.6 269.8C282.5 259.2 277.3 245.0 272.1 234.3C266.9 223.7 264.0 214.2 260.5 205.9C257.0 197.6 252.7 188.2 251.1 184.6"/><path id="w5" pathLength="1" d="M299.4 248.5C297.4 240.2 294.2 214.7 287.7 198.8C281.2 183.0 272.2 166.4 260.5 153.4C248.8 140.4 228.7 127.3 217.7 120.7C206.7 114.1 199.6 110.0 194.4 113.6C189.2 117.1 193.1 138.4 186.6 142C180.1 145.6 167.2 139.6 155.5 134.9C143.8 130.2 124.4 121.9 116.6 113.6C108.8 105.3 114.1 94.2 108.9 85.2C103.7 76.2 89.4 63.9 85.5 59.6"/><path id="w6" pathLength="1" d="M186.6 142C189.2 150.3 200.2 176.3 202.2 191.7C204.1 207.1 204.8 224.8 198.3 234.3C191.8 243.8 171.7 241.4 163.3 248.5C154.9 255.6 146.9 267.4 147.7 276.9C148.5 286.4 164.5 300.6 167.9 305.3"/></defs>
+<g aria-hidden="true"><path class="grid" d="M0 28.4H560"/><text class="fine" x="0" y="21.4">59° N</text><path class="grid" d="M0 170.4H560"/><text class="fine" x="0" y="163.4">58° N</text><path class="grid" d="M0 312.4H560"/><text class="fine" x="0" y="305.4">57° N</text><path class="grid" d="M0 454.4H560"/><text class="fine" x="0" y="447.4">56° N</text><path class="grid" d="M0 596.4H560"/><text class="fine" x="0" y="589.4">55° N</text><path class="grid" d="M116.6 0V715"/><path class="grid" d="M272.1 0V715"/><path class="grid" d="M427.6 0V715"/><path d="M20 691v8h142.0v-8" fill="none" stroke="#3f5f62" stroke-width="1.5"/><text class="fine" x="172" y="701">60 nautical miles</text></g>
+<use class="way" href="#w0"/><use class="way" href="#w1"/><use class="way" href="#w2"/><use class="way" href="#w3"/><use class="way" href="#w4"/><use class="way" href="#w5"/><use class="way" href="#w6"/>
+<use class="way lit" data-on="fjords" href="#w0"/><use class="way lit" data-on="fjords" href="#w1"/><use class="way lit" data-on="ice" href="#w2"/><use class="way lit" data-on="ice" href="#w3"/><use class="way lit" data-on="ice" href="#w4"/><use class="way lit" data-on="far" href="#w5"/><use class="way lit" data-on="far" href="#w6"/>
+<circle cx="527.2" cy="678.8" r="8" style="fill:#0c2427"/><text x="513.2" y="684.8" text-anchor="end">From British Columbia</text>
+<a class="spot" href="#ketchikan" data-on="ketchikan"><circle cx="455.1" cy="547.8" r="9"/><text x="441.1" y="559.8" text-anchor="end">Ketchikan</text></a>
+<a class="spot" href="#misty-fjords" data-on="misty-fjords"><circle cx="517.1" cy="511.2" r="9"/><text x="513.1" y="495.2" text-anchor="middle">Misty Fjords</text></a>
+<a class="spot" href="#dawes" data-on="dawes"><circle cx="363.1" cy="245.7" r="9"/><text x="369.1" y="271.7" text-anchor="middle">Dawes Glacier</text></a>
+<a class="spot" href="#tracy-arm" data-on="tracy-arm"><circle cx="338.2" cy="186.0" r="9"/><text x="352.2" y="186" text-anchor="start">Tracy Arm</text></a>
+<a class="spot" href="#pack-creek" data-on="pack-creek"><circle cx="251.1" cy="184.6" r="9"/><text x="239.1" y="192.6" text-anchor="end">Pack Creek</text></a>
+<a class="spot" href="#glacier-bay" data-on="glacier-bay"><circle cx="85.5" cy="59.6" r="9"/><text x="99.5" y="63.6" text-anchor="start">Glacier Bay</text></a>
+<a class="spot" href="#sitka" data-on="sitka"><circle cx="167.9" cy="305.3" r="9"/><text x="167.9" y="333.3" text-anchor="middle">Sitka</text></a>
+</svg></div>
+<div class="legs">
+<div class="leg" data-leg="fjords"><div><h3>First, the southern fjords</h3><p class="time"><b>Time to allow</b> Two or three days</p></div>
+<article class="port wide" id="ketchikan"><img src="assets/ketchikan.webp" alt="Colorful buildings along Ketchikan’s waterfront" width="1100" height="722" loading="lazy"><h4>Ketchikan</h4><p>A hillside town of painted houses, totem poles and salmon.</p></article>
+<article class="port wide" id="misty-fjords"><img src="assets/misty-fjord-ak.jpg" alt="A green fjord below sheer cliffs in Misty Fjords" width="1600" height="900" loading="lazy"><h4>Misty Fjords</h4><p>Sheer granite rising out of still water.</p></article>
+</div>
+<div class="leg" data-leg="ice"><div><h3>Up to the glaciers and the bears</h3><p class="time"><b>Time to allow</b> Four or five days</p></div>
+<article class="port wide" id="whales"><img src="assets/humpback.webp" alt="A humpback whale rising out of the water" width="1100" height="618" loading="lazy"><h4>Whale watching</h4><p>Humpbacks come here every summer to feed.</p></article>
+<article class="port wide" id="dawes"><img src="assets/dawes-glacier.webp" alt="Seals resting on ice in front of Dawes Glacier" width="1100" height="618" loading="lazy"><h4>Dawes Glacier</h4><p>At the head of Endicott Arm, where seals rest on the floating ice.</p></article>
+<article class="port" id="tracy-arm"><h4>Tracy Arm</h4><p>A narrow fjord with steep walls, next door to Endicott Arm.</p></article>
+<article class="port side" id="pack-creek"><img src="assets/pack-creek-bears.webp" alt="A brown bear and two cubs in a meadow" width="1100" height="618" loading="lazy"><h4>Pack Creek</h4><p>Brown bears in the wild on Admiralty Island.</p></article>
+</div>
+<div class="leg" data-leg="far"><div><h3>On to the far end</h3><p class="time"><b>Time to allow</b> Five days to a week</p></div>
+<article class="port" id="glacier-bay"><h4>Glacier Bay</h4><p>A national park where you can watch the ice from the bow, at a safe distance.</p></article>
+<article class="port wide" id="sitka"><img src="assets/sitka.webp" alt="Sitka’s harbor at sunset with mountains behind" width="852" height="480" loading="lazy"><h4>Sitka</h4><p>Tlingit and Russian history on a harbor facing the open Pacific.</p></article>
+</div>
+</div>
+</div></section>
 <section class="near"><h2>You might also like</h2><ul>
 <li><a href="san-juans-to-alaska.html"><img src="assets/chatterbox-falls.webp" alt="" width="1100" height="618" loading="lazy"><h3>The San Juans to Alaska</h3><p>A long weekend, or a few weeks north to the ice.</p></a></li>
 <li><a href="desolation-sound.html"><img src="assets/toba-inlet.webp" alt="" width="1100" height="695" loading="lazy"><h3>Desolation Sound</h3><p>Glacier-cut fjords, and water warm enough to swim in.</p></a></li>
@@ -104,5 +125,6 @@
 </footer>
 
 <script src="site.js"></script>
+<script src="route.js"></script>
 </body>
 </html>

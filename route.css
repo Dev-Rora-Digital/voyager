@@ -1,0 +1,53 @@
+/* shared by the five destination pages, after page.css; route.js lights the chart */
+/* opening: the name runs the width of the photo, with the facts under it */
+.opening{min-height:min(100svh,1000px);gap:clamp(14px,1.6vw,22px)}
+.opening::after{background:linear-gradient(rgba(12,36,39,.6),rgba(12,36,39,.05) 26%,rgba(12,36,39,.5) 50%,rgba(12,36,39,.82) 74%,var(--deep))}
+.opening h1{max-width:none;font-size:clamp(50px,11.4vw,172px);line-height:.94;letter-spacing:-.025em}
+.opening.long h1{max-width:14ch;font-size:clamp(42px,7.6vw,116px);line-height:1}
+.opening dl div{max-width:25ch}
+.opening dl{display:flex;flex-wrap:wrap;gap:14px clamp(32px,5vw,80px);width:100%;margin-top:clamp(10px,2vw,28px);padding-top:20px;border-top:1px solid rgba(238,246,243,.3)}
+.opening dt{color:var(--soft);font-size:16px}.opening dd{font-weight:600}
+.intro{padding-bottom:clamp(64px,8vw,120px)}
+.intro .big{font-size:clamp(34px,5vw,68px);line-height:1.1;max-width:16ch;margin:0}
+
+header.solid{background:var(--deep)}
+
+/* the route: a plotting sheet that stays put while the stops go by */
+.route{--ring:#0c2427;--mark:#c4451d;background:var(--mist);color:var(--deep)}
+.route .head{margin-bottom:clamp(36px,5vw,72px)}
+.route .head h2{max-width:15ch}.route .lede,.route .time{color:#2c4d51}
+.plot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);align-items:start}
+.chart{position:sticky;top:92px}
+.chart svg{width:100%;height:auto;max-height:min(100svh - 120px,860px);overflow:visible}
+.chart text{font:600 17px Manrope,sans-serif;fill:#0c2427;paint-order:stroke;stroke:var(--mist);stroke-width:5px;stroke-linejoin:round}
+.chart .grid{stroke:#b3cbc5;stroke-width:1}
+.chart .fine{font-size:14px;font-weight:500;fill:#3f5f62}
+.chart .way{fill:none;stroke:#8fb0aa;stroke-width:2.5}
+.chart .way.lit{stroke:var(--mark);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:1;transition:stroke-dashoffset 1.3s var(--ease)}
+.chart circle{fill:var(--mark);stroke:var(--mist);stroke-width:3;transform-box:fill-box;transform-origin:center;transition:transform .5s var(--ease),fill .3s}
+.chart a{outline-offset:2px}
+@media(hover:hover){.chart a:hover text{text-decoration:underline}}
+.legs{display:grid;gap:clamp(88px,11vw,160px)}
+.leg{display:grid;gap:clamp(32px,4vw,52px)}
+.leg h3{font-size:clamp(32px,4vw,54px)}
+.time{margin-top:12px}.time b{color:var(--deep);margin-right:6px}
+.port{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 28px;align-items:start;scroll-margin-top:20px}
+.port h4{margin:0;font:400 clamp(24px,2vw,28px)/1.2 Marcellus,serif}
+.port p{color:#2c4d51}
+.port img{width:100%;height:auto;object-fit:cover;border-radius:6px}
+.port.wide img{grid-column:1/-1;aspect-ratio:16/9;margin-bottom:14px}
+.port.side{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}
+.port.side img{grid-row:span 2;aspect-ratio:4/3}
+@media(min-width:861px){
+ /* a jump from the chart lands where the observer below is looking */
+ .port{scroll-margin-top:calc(30vh - 72px)}
+ .live .way.lit:not(.on){stroke-dashoffset:1;stroke-linecap:butt}
+ .live .spot:not(.on) circle{fill:#4f7a78;transform:scale(.72)}
+}
+@media(max-width:860px){
+ .opening dl{gap:12px 32px}
+ .plot{grid-template-columns:1fr;gap:72px}
+ .chart{position:static}.chart svg{max-height:none;max-width:520px;margin-inline:auto}
+ .chart text{font-size:21px}.chart .fine{font-size:18px}
+}
+@media(max-width:480px){.port,.port.side{grid-template-columns:1fr}.port.side img{grid-row:auto;margin-bottom:8px}}

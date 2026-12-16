@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="route.css">
 </head>
 <body>
 
@@ -58,27 +59,45 @@
 </dialog>
 
 <main>
-<section class="opening"><img src="assets/bute-inlet.webp" alt="Voyager heading straight for the camera in Bute Inlet" width="1024" height="575" style="object-position:50% 55%" fetchpriority="high"><h1>Desolation Sound</h1><p>Glacier-cut fjords, and water warm enough to swim in.</p></section>
+<section class="opening"><img src="assets/bute-inlet.webp" alt="Voyager heading straight for the camera in Bute Inlet" width="1024" height="575" style="object-position:50% 55%" fetchpriority="high"><h1>Desolation Sound</h1><p>Glacier-cut fjords, and water warm enough to swim in.</p><dl><div><dt>Time</dt><dd>A week or more</dd></div><div><dt>Guests</dt><dd>Up to 6 overnight</dd></div><div><dt>Best for swimming</dt><dd>Summer</dd></div><div><dt>Best for bears</dt><dd>Early fall, during the salmon run</dd></div></dl></section>
 <section class="intro">
- <div><p class="big">Ignore the name. It is the loveliest place we go.</p>
- <p>In summer the sea warms up enough for long swims, under mountains that still hold snow. Few roads come this far, so you see most of it only by boat.</p>
+ <p class="big">Ignore the name. It is the loveliest place we go.</p>
+ <div><p>In summer the sea warms up enough for long swims, under mountains that still hold snow. Few roads come this far, so you see most of it only by boat.</p>
  <p>It rewards a week or more. Waterfalls one day, tidal rapids the next, and dinner at a lodge at the end.</p>
  <a class="btn" href="index.html?dest=desolation#contact">Take us to Desolation Sound <svg class="icon"><use href="#i-go"/></svg></a></div>
- <dl><div><dt>Time</dt><dd>A week or more</dd></div><div><dt>Guests</dt><dd>Up to 6 overnight</dd></div><div><dt>Best for swimming</dt><dd>Summer</dd></div><div><dt>Best for bears</dt><dd>Early fall, during the salmon run</dd></div></dl>
 </section>
-<section class="places"><h2>Where we’d take you</h2><ul>
-<li><img src="assets/chatterbox-falls.webp" alt="A guest standing in the mist of Chatterbox Falls" width="1100" height="618" loading="lazy"><h3>Chatterbox Falls</h3><p>A 120-foot fall at the head of Princess Louisa Inlet. You reach it by boat or seaplane.</p></li>
-<li><img src="assets/toba-inlet.webp" alt="A waterfall dropping into the sea in Toba Inlet" width="1100" height="695" loading="lazy"><h3>Toba Inlet</h3><p>Dozens of waterfalls fall straight into milky blue, glacier-fed water.</p></li>
-<li><img src="assets/dent-island.webp" alt="Dent Island Lodge at dusk from above" width="1100" height="647" loading="lazy"><h3>Dent Island Lodge</h3><p>A hot tub, wildlife tours and an open kitchen serving small plates and wine.</p></li>
-<li><img src="assets/tidal-rapids.webp" alt="Whirlpools and white water in the tidal rapids" width="1100" height="618" loading="lazy"><h3>Tidal rapids</h3><p>Ride a jet boat through the Arran, Dent and Yuculta rapids when the tide is running hard.</p></li>
-<li><img src="assets/grizzly-salmon.webp" alt="A grizzly bear standing in a river with a salmon" width="1100" height="653" loading="lazy"><h3>Grizzlies and First Nations tours</h3><p>Klahoose and Homalco guides take you to the rivers, and share the history of their territory.</p></li>
-<li><img src="assets/glacier-helicopter.webp" alt="A helicopter parked on a snow-covered glacier" width="1100" height="825" loading="lazy"><h3>Glacier flights</h3><p>See the Comox Glacier and the inlets by helicopter.</p></li>
-</ul></section>
-<section class="rows"><h2>Worth another day</h2><dl>
-<div><dt>Bute Inlet</dt><dd>Granite walls, old-growth forest and an icefield above.</dd></div>
-<div><dt>Teakerne Arm</dt><dd>Cassel Falls drops into the sea, and you can swim in the lake above it.</dd></div>
-<div><dt>Sonora Resort</dt><dd>An island spa for massages and facials.</dd></div>
-</dl></section>
+<section class="route" id="route"><div class="head"><h2>Deeper in with every day</h2><p class="lede">The way north from Vancouver turns up one long fjord first, then reaches the Sound itself, then runs on to the rapids.</p></div>
+<div class="plot">
+<div class="chart" id="chart"><svg viewBox="0 0 560 560" role="group" aria-label="Chart of the route. Choose a stop to read about it.">
+<defs><path id="w0" pathLength="1" d="M536.7 515.8C523.8 511.5 487.8 503.4 459 489.9C430.2 476.4 388.4 455.4 363.7 434.7C338.9 414.0 311.2 381.8 310.5 365.7C309.8 349.6 348.2 350.2 359.3 338.1C370.4 326.0 370.4 309.4 377 293.3C383.6 277.2 396.6 255.0 399.2 241.5C401.8 228.0 390.6 219.4 392.5 212.2C394.4 205.0 407.7 200.7 410.7 198.4"/><path id="w1" pathLength="1" d="M310.5 365.7C296.4 359.4 248.4 342.8 226.2 327.8C204.0 312.9 184.1 292.7 177.4 276C170.8 259.3 187.8 240.2 186.3 227.7C184.8 215.2 171.5 205.3 168.5 200.8"/><path id="w2" pathLength="1" d="M186.3 227.7C190.7 224.8 207.4 219.6 212.9 210.4C218.4 201.2 218.0 183.4 219.5 172.5C221.0 161.6 215.9 153.5 221.8 144.9C227.7 136.3 249.5 124.8 255 120.8"/><path id="w3" pathLength="1" d="M221.8 144.9C214.4 148.3 190.7 163.9 177.4 165.6C164.1 167.3 151.9 158.8 141.9 155.3C131.9 151.9 125.2 148.9 117.5 144.9C109.8 140.9 99.1 133.4 95.4 131.1"/><path id="w4" pathLength="1" d="M117.5 144.9C120.8 139.7 132.3 123.0 137.5 113.8C142.7 104.6 144.9 98.3 148.6 89.7C152.3 81.1 157.8 66.7 159.7 62.1"/></defs>
+<g aria-hidden="true"><path class="grid" d="M0 96.6H560"/><text class="fine" x="0" y="89.6">50°30′</text><path class="grid" d="M0 269.1H560"/><text class="fine" x="0" y="262.1">50° N</text><path class="grid" d="M0 441.6H560"/><text class="fine" x="0" y="434.6">49°30′</text><path class="grid" d="M137.5 0V560"/><path class="grid" d="M248.4 0V560"/><path class="grid" d="M359.3 0V560"/><path class="grid" d="M470.1 0V560"/><path d="M20 536v8h115.0v-8" fill="none" stroke="#3f5f62" stroke-width="1.5"/><text class="fine" x="145" y="546">20 nautical miles</text></g>
+<use class="way" href="#w0"/><use class="way" href="#w1"/><use class="way" href="#w2"/><use class="way" href="#w3"/><use class="way" href="#w4"/>
+<use class="way lit" data-on="louisa" href="#w0"/><use class="way lit" data-on="sound" href="#w1"/><use class="way lit" data-on="sound" href="#w2"/><use class="way lit" data-on="rapids" href="#w3"/><use class="way lit" data-on="rapids" href="#w4"/>
+<circle cx="536.7" cy="515.8" r="8" style="fill:#0c2427"/><text x="522.7" y="523.8" text-anchor="end">Vancouver</text>
+<a class="spot" href="#chatterbox" data-on="chatterbox"><circle cx="410.7" cy="198.4" r="9"/><text x="416.7" y="182.4" text-anchor="middle">Chatterbox Falls</text></a>
+<a class="spot" href="#teakerne" data-on="teakerne"><circle cx="168.5" cy="200.8" r="9"/><text x="154.5" y="206.8" text-anchor="end">Teakerne Arm</text></a>
+<a class="spot" href="#toba-inlet" data-on="toba-inlet grizzlies"><circle cx="255.0" cy="120.8" r="9"/><text x="269" y="124.8" text-anchor="start">Toba Inlet</text></a>
+<a class="spot" href="#dent-island" data-on="dent-island tidal-rapids sonora"><circle cx="95.4" cy="131.1" r="9"/><text x="91.4" y="159.1" text-anchor="middle">Dent Island</text></a>
+<a class="spot" href="#bute-inlet" data-on="bute-inlet grizzlies"><circle cx="159.7" cy="62.1" r="9"/><text x="159.7" y="46.1" text-anchor="middle">Bute Inlet</text></a>
+</svg></div>
+<div class="legs">
+<div class="leg" data-leg="louisa"><div><h3>First, Princess Louisa Inlet</h3><p class="time"><b>Time to allow</b> Two days</p></div>
+<article class="port wide" id="chatterbox"><img src="assets/chatterbox-falls.webp" alt="A guest standing in the mist of Chatterbox Falls" width="1100" height="618" loading="lazy"><h4>Chatterbox Falls</h4><p>A 120-foot fall at the head of Princess Louisa Inlet. You reach it by boat or seaplane.</p></article>
+</div>
+<div class="leg" data-leg="sound"><div><h3>Into the Sound</h3><p class="time"><b>Time to allow</b> Three or four days</p></div>
+<article class="port" id="teakerne"><h4>Teakerne Arm</h4><p>Cassel Falls drops into the sea, and you can swim in the lake above it.</p></article>
+<article class="port wide" id="toba-inlet"><img src="assets/toba-inlet.webp" alt="A waterfall dropping into the sea in Toba Inlet" width="1100" height="695" loading="lazy"><h4>Toba Inlet</h4><p>Dozens of waterfalls fall straight into milky blue, glacier-fed water.</p></article>
+<article class="port side" id="grizzlies"><img src="assets/grizzly-salmon.webp" alt="A grizzly bear standing in a river with a salmon" width="1100" height="653" loading="lazy"><h4>Grizzlies and First Nations tours</h4><p>Klahoose and Homalco guides take you to the rivers, and share the history of their territory.</p></article>
+</div>
+<div class="leg" data-leg="rapids"><div><h3>On to the rapids</h3><p class="time"><b>Time to allow</b> Two or three days</p></div>
+<article class="port wide" id="dent-island"><img src="assets/dent-island.webp" alt="Dent Island Lodge at dusk from above" width="1100" height="647" loading="lazy"><h4>Dent Island Lodge</h4><p>A hot tub, wildlife tours and an open kitchen serving small plates and wine.</p></article>
+<article class="port side" id="tidal-rapids"><img src="assets/tidal-rapids.webp" alt="Whirlpools and white water in the tidal rapids" width="1100" height="618" loading="lazy"><h4>Tidal rapids</h4><p>Ride a jet boat through the Arran, Dent and Yuculta rapids when the tide is running hard.</p></article>
+<article class="port" id="sonora"><h4>Sonora Resort</h4><p>An island spa for massages and facials.</p></article>
+<article class="port" id="bute-inlet"><h4>Bute Inlet</h4><p>Granite walls, old-growth forest and an icefield above.</p></article>
+<article class="port wide" id="glacier-flights"><img src="assets/glacier-helicopter.webp" alt="A helicopter parked on a snow-covered glacier" width="1100" height="825" loading="lazy"><h4>Glacier flights</h4><p>See the Comox Glacier and the inlets by helicopter.</p></article>
+</div>
+</div>
+</div></section>
 <section class="near"><h2>You might also like</h2><ul>
 <li><a href="british-columbia.html"><img src="assets/tofino.webp" alt="" width="1100" height="733" loading="lazy"><h3>Victoria, Vancouver and the islands</h3><p>Two harbor cities, with a chain of islands in between.</p></a></li>
 <li><a href="southeast-alaska.html"><img src="assets/humpback.webp" alt="" width="1100" height="618" loading="lazy"><h3>Southeast Alaska</h3><p>Glaciers meet the sea, and the light stays late.</p></a></li>
@@ -105,5 +124,6 @@
 </footer>
 
 <script src="site.js"></script>
+<script src="route.js"></script>
 </body>
 </html>
