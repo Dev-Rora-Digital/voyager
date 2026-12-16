@@ -423,6 +423,8 @@ draw(0);follow();
 /* other pages link here with a plan, such as ?dest=alaska&occ=food */
 const asked=new URLSearchParams(location.search);
 ['dest','occ'].forEach(f=>{const v=asked.get(f);if(v&&binds.some(s=>s.dataset.bind===f&&[...s.options].some(o=>o.value===v)))plan(f,v)});
+/* the pricing page also sends the trip and season, as words for the message */
+const note=$('f').elements.message;if(asked.get('trip')&&!note.value)note.value=`Trip: ${asked.get('trip').slice(0,200)}`;
 
 /* swap a photo and its words, with the new photo decoded first so nothing flashes */
 const tell=(box,d)=>{box.querySelector('img').alt=d.alt;box.querySelector('p').textContent=d.p};

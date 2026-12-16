@@ -31,7 +31,7 @@ header.solid{background:var(--deep)}
 .leg{display:grid;gap:clamp(32px,4vw,52px)}
 .leg h3{font-size:clamp(32px,4vw,54px)}
 .time{margin-top:12px}.time b{color:var(--deep);margin-right:6px}
-.port{min-height:56px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 28px;align-items:start;scroll-margin-top:20px}
+.port{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 28px;align-items:start;scroll-margin-top:20px}
 .port h4{margin:0;font:400 clamp(24px,2vw,28px)/1.2 Marcellus,serif}
 .port p{color:#2c4d51}
 .port img{width:100%;height:auto;object-fit:cover;border-radius:6px}
@@ -39,7 +39,7 @@ header.solid{background:var(--deep)}
 .port.side{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}
 .port.side img{grid-row:span 2;aspect-ratio:4/3}
 @media(min-width:861px){
- /* a jump from the chart lands where the observer below is looking */
+ /* a jump from the chart lands just above the line route.js reads from */
  .port{scroll-margin-top:calc(30vh - 72px)}
  .live .way.lit:not(.on){stroke-dashoffset:1;stroke-linecap:butt}
  .live .spot:not(.on) circle{fill:#4f7a78;transform:scale(.72)}

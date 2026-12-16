@@ -1,9 +1,9 @@
-/* the destination pages: the leg and the stop a third of the way down the screen light up on the chart */
+/* the destination pages: the last leg and stop to pass a third of the way down the screen stay lit on the chart until the next */
 {
-const chart=document.getElementById('chart'),on={};
-const light=()=>chart.querySelectorAll('[data-on]').forEach(m=>m.classList.toggle('on',m.dataset.on.split(' ').some(k=>k===on.leg||k===on.port)));
-const seen=new IntersectionObserver(es=>{es.forEach(({target:t,isIntersecting})=>{const k=t.dataset.leg?'leg':'port',v=t.dataset.leg||t.id;
- if(isIntersecting)on[k]=v;else if(on[k]===v)on[k]=''});light()},{rootMargin:'-31% 0px -68%'});
-document.querySelectorAll('.leg,.port').forEach(t=>seen.observe(t));
+const chart=document.getElementById('chart'),lit=[...chart.querySelectorAll('[data-on]')],legs=[...document.querySelectorAll('.leg')];
+const look=()=>{const past=t=>t.getBoundingClientRect().top<=innerHeight*.32;
+ const leg=legs.findLast(past),on=leg?[leg.dataset.leg,[...leg.querySelectorAll('.port')].findLast(past)?.id]:[];
+ lit.forEach(m=>m.classList.toggle('on',m.dataset.on.split(' ').some(k=>on.includes(k))))};
+addEventListener('scroll',look,{passive:true});addEventListener('resize',look);addEventListener('load',look);look();
 chart.classList.add('live');
 }
