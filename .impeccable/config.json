@@ -245,6 +245,33 @@
         ],
         "createdAt": "2026-12-16T06:55:56.115Z",
         "reason": "Claude decided: false positive, .intro .big is a one-sentence display statement at 34-68px, not body text; body copy on the page uses 1.6"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "party-at-the-dock.html"
+        ],
+        "createdAt": "2026-12-17T02:23:03.155Z",
+        "reason": "agent: false positive, .say sets line-height 1.5 in site.css; the 1.06 is overridden"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "dinner-extravaganza.html"
+        ],
+        "createdAt": "2026-12-17T02:23:03.273Z",
+        "reason": "agent: false positive, .say sets line-height 1.5 in site.css; the 1.06 is overridden"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "party-at-the-dock.html"
+        ],
+        "createdAt": "2026-12-17T02:23:03.394Z",
+        "reason": "agent: false positive, foam text sits on the dark top of the gradient; the light stop is behind the yacht"
       }
     ]
   }

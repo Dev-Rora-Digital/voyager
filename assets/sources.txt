@@ -89,3 +89,5 @@ wedding-aerial.webp          <- https://static.wixstatic.com/media/416ad0_fc7c01
 stuart-island.webp           <- https://static.wixstatic.com/media/416ad0_1835fd19a15144e68384f7c0ca37613f~mv2.jpeg
 # Charter rates in pricing.html, read 2026-12-16 from the rate card at https://www.voyagersuperyacht.com/faq
 rate card                    <- https://static.wixstatic.com/media/416ad0_c66aca832ce94c1e99901ae9d6e3cd4f~mv2.jpeg
+# Shoreline in lake-washington-tour.html, simplified from OpenStreetMap, (c) OpenStreetMap contributors, ODbL. Keep the credit on the page
+lake map                     <- https://www.openstreetmap.org/copyright

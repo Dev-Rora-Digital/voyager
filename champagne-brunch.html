@@ -13,6 +13,34 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="route.css">
+<link rel="stylesheet" href="experience.css">
+<style>
+/* a table seen from above. Each dish is put down or cleared as the menu beside it is ticked */
+.laid{--ring:var(--ink);background:var(--mist);color:var(--ink)}
+.laid .lede{color:#2c4d51}
+.laid h2{max-width:18ch}
+.lay{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:start}
+.linen{position:sticky;top:96px;aspect-ratio:1.12;max-height:calc(100svh - 130px);width:100%;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(12,36,39,.5);
+ background:linear-gradient(90deg,transparent 3%,#ff8a65 3% 3.4%,transparent 3.4% 4%,#ff8a65 4% 5.4%,transparent 5.4% 6%,#ff8a65 6% 6.4%,transparent 6.4% 93.6%,#ff8a65 93.6% 94%,transparent 94% 94.6%,#ff8a65 94.6% 96%,transparent 96% 96.6%,#ff8a65 96.6% 97%,transparent 97%),#f6faf8}
+/* morning light through the salon windows */
+.linen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(112deg,rgba(255,220,165,.2) 0 17%,transparent 17% 21%);mix-blend-mode:multiply;-webkit-mask:linear-gradient(112deg,transparent 12%,#000 30% 62%,transparent 80%);mask:linear-gradient(112deg,transparent 12%,#000 30% 62%,transparent 80%)}
+.setting{position:absolute;left:var(--l);top:var(--t);width:var(--w);aspect-ratio:1;translate:-50% -50%;cursor:pointer;border-radius:50%;border:2px dashed #b5cec8}
+.setting svg{position:absolute;inset:-2px;width:calc(100% + 4px);max-width:none;height:calc(100% + 4px);overflow:visible;opacity:0;transform:scale(1.3) rotate(14deg);filter:drop-shadow(0 26px 22px rgba(12,36,39,.1));transition:opacity .22s,transform .5s var(--ease),filter .5s var(--ease)}
+.setting.on{border-color:transparent}
+.setting.on svg{opacity:1;transform:rotate(var(--r));filter:drop-shadow(0 7px 8px rgba(12,36,39,.24))}
+.carte p{font:400 26px/1.2 Marcellus,serif;margin:0 0 10px}
+.carte div+p{margin-top:32px}
+.diet{display:grid;gap:4px;margin-top:32px;font-weight:700}
+.diet input{font:500 17px/1.4 Manrope,sans-serif;color:inherit;background:none;border:0;border-bottom:2px solid currentColor;border-radius:0;min-height:48px;padding:0}
+.diet input::placeholder{color:#4a6a6d;opacity:1}
+.shots{padding-top:var(--pad)}
+/* on a phone the table stays in view above the menu */
+@media(max-width:860px){
+.lay{grid-template-columns:1fr}
+.linen{top:80px;z-index:2;max-height:none;width:min(100%,46svh)}
+}
+</style>
 </head>
 <body>
 
@@ -58,30 +86,50 @@
 </dialog>
 
 <main>
-<section class="opening"><img src="assets/salon-windows.webp" alt="Voyager’s salon and dining area, with windows on every side" width="1799" height="636" style="object-position:50% 50%" fetchpriority="high"><h1>Champagne brunch</h1><p>Pastries, omelets to order and the whole lake to yourselves.</p></section>
-<section class="intro">
- <div><p class="big">Start with a spritz. The chef is already making omelets.</p>
- <p>Brunch is served while we cruise, past houseboats, waterfront homes and the Seattle skyline. Eat in the salon behind the big windows, or out on deck if the morning is warm.</p>
- <p>The menu is yours to change. Tell us what people love and what they can’t eat, and the chef will work from there.</p>
- <a class="btn" href="index.html?dest=seattle&amp;occ=food#contact">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div>
- <dl><div><dt>Time</dt><dd>Half a day</dd></div><div><dt>Guests</dt><dd>Up to 12</dd></div><div><dt>Leaves from</dt><dd>Lake Union, Seattle</dd></div><div><dt>Good for</dt><dd>Bridal showers, birthdays, family reunions</dd></div></dl>
+<section class="opening long"><img src="assets/salon-windows.webp" alt="Voyager’s salon and dining area, with windows on every side" width="1799" height="636" style="object-position:50% 50%" fetchpriority="high"><h1>Champagne brunch</h1><p>Pastries, omelets to order and the whole lake to yourselves.</p><a class="btn" href="#table">Lay your table <svg class="icon"><use href="#i-go"/></svg></a>
+<dl><div><dt>Time</dt><dd>4 hours</dd></div><div><dt>Guests</dt><dd>Up to 12</dd></div><div><dt>The whole yacht</dt><dd>From $9,000</dd></div><div><dt>Good for</dt><dd>Showers, birthdays, reunions</dd></div></dl></section>
+<section class="laid" id="table">
+ <div class="head"><h2>Start with a spritz. The chef is already making omelets.</h2><p class="lede">Choose what you would like and we will lay the table.</p></div>
+ <div class="lay">
+  <div class="linen" id="linen" aria-hidden="true"></div>
+  <div class="carte" id="carte">
+   <p id="eat">To eat</p><div role="group" aria-labelledby="eat">
+<label class="add line"><input type="checkbox" value="omelets" checked><span>Omelets<small>Made to order, the way each of you likes them</small></span></label>
+<label class="add line"><input type="checkbox" value="pastries"><span>Pastries<small>Warm from the galley</small></span></label>
+<label class="add line"><input type="checkbox" value="fruit"><span>Seasonal fruit<small>Whatever is best that week</small></span></label>
+<label class="add line"><input type="checkbox" value="fruit tarts"><span>Fruit tarts<small>Strawberries, blueberries and cream</small></span></label>
+</div>
+   <p id="drink">To drink</p><div role="group" aria-labelledby="drink">
+<label class="add line"><input type="checkbox" value="Aperol spritz" checked><span>Aperol spritz<small>To start, or all morning</small></span></label>
+<label class="add line"><input type="checkbox" value="champagne"><span>Champagne<small>Cold, and by the bottle</small></span></label>
+<label class="add line"><input type="checkbox" value="mimosas"><span>Mimosas<small>With fresh orange juice</small></span></label>
+<label class="add line"><input type="checkbox" value="espresso"><span>Espresso<small>A proper one</small></span></label>
+</div>
+   <label class="diet">Is there anything someone can’t eat?<input id="diet" maxlength="80" placeholder="Nut allergy, no shellfish" autocomplete="off"></label>
+  </div>
+ </div>
 </section>
 <section class="shots n3" aria-label="Photos">
-<figure><img src="assets/galley.webp" alt="Voyager’s galley with marble floor and a breakfast table" width="1100" height="733" loading="lazy"><figcaption>The galley</figcaption></figure>
+<figure><img src="assets/galley.webp" alt="Voyager’s galley with marble floor and a breakfast table" width="1100" height="733" loading="lazy"><figcaption>The galley, where the chef cooks while you cruise. Eat in the salon behind the big windows, or out on deck if the morning is warm.</figcaption></figure>
 <figure><img src="assets/champagne-pastries.webp" alt="Two bottles of champagne behind a plate of pastries" width="450" height="800" loading="lazy"><figcaption>Fresh pastries</figcaption></figure>
 <figure><img src="assets/fruit-tarts.webp" alt="Fruit tarts with strawberries and blueberries" width="449" height="799" loading="lazy"><figcaption>Fruit tarts</figcaption></figure>
 </section>
-<section class="rows"><h2>On the table</h2><dl>
-<div><dt>To eat</dt><dd>Pastries, seasonal fruit, omelets made to order and the chef’s own specials.</dd></div>
-<div><dt>To drink</dt><dd>Champagne, mimosas, an Aperol spritz, and proper espresso.</dd></div>
-<div><dt>To look at</dt><dd>Waterfront homes, the skyline and the floatplanes coming in to land.</dd></div>
-</dl></section>
+<section class="invite yours" id="yours">
+ <div><h2>Your brunch</h2><div class="act"><a class="btn" id="book" href="index.html?dest=seattle&amp;occ=food#contact">Request this brunch <svg class="icon"><use href="#i-go"/></svg></a><a href="#table">Change the table</a></div></div>
+ <div><dl>
+  <div><dt>On the table</dt><dd id="eats">Omelets</dd></div>
+  <div><dt>To drink</dt><dd id="drinks">Aperol spritz</dd></div>
+  <div><dt>To avoid</dt><dd id="avoid">Nothing yet</dd></div>
+  <div><dt>Where</dt><dd>Cruising Seattle’s lakes</dd></div>
+  <div><dt>Charter fee, 4 hours</dt><dd>From $9,000</dd></div>
+ </dl><p>Food, drink, fuel and a tip for the crew are on top. <a href="pricing.html">See what a charter costs</a></p></div>
+</section>
+
 <section class="near"><h2>You might also like</h2><ul>
 <li><a href="sunset-cruise.html"><img src="assets/bridge-sunset.webp" alt="" width="1100" height="618" loading="lazy"><h3>Sunset cruise</h3><p>Out through the Montlake Cut, home as the skyline turns gold.</p></a></li>
 <li><a href="spa-on-the-seas.html"><img src="assets/spa-massage.webp" alt="" width="1100" height="471" loading="lazy"><h3>Spa on the seas</h3><p>Massages, facials and nowhere you need to be.</p></a></li>
 <li><a href="party-at-the-dock.html"><img src="assets/dock-night.webp" alt="" width="1100" height="618" loading="lazy"><h3>Party at the dock</h3><p>Lake Union as your venue. Guests come and go as they like.</p></a></li>
 </ul></section>
-<section class="invite"><h2>Who’s coming to brunch?</h2><a class="btn" href="index.html?dest=seattle&amp;occ=food#contact">Plan your voyage <svg class="icon"><use href="#i-go"/></svg></a></section>
 </main>
 
 <footer>
@@ -102,5 +150,46 @@
 </footer>
 
 <script src="site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const list=a=>new Intl.ListFormat('en-US').format(a),cap=t=>t[0].toUpperCase()+t.slice(1);
+/* the closing button opens the reservation form with these choices written in */
+const request=(occ,trip)=>$('book').href='index.html?'+new URLSearchParams({dest:'seattle',occ,trip})+'#contact';
+/* the dishes, drawn from above on a 200 by 200 plate */
+const dot=(x,y,r,f,more='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${more}/>`;
+const plate=dot(100,100,97,'#fff')+dot(100,100,70,'#eef4f2','stroke="#d5e2de" stroke-width="2"');
+/* an orange slice: the dashes of one fat ring are its segments */
+const slice=(x,y,r)=>dot(x,y,r,'#ff9838')+dot(x,y,r*.86,'#ffe2b0')+`<circle cx="${x}" cy="${y}" r="${r*.4}" fill="none" stroke="#ffab45" stroke-width="${r*.72}" stroke-dasharray="${r*.27} ${r*.044}"/>`;
+const glass=fill=>dot(100,100,96,'#fff','fill-opacity=".75" stroke="#c3d8d3" stroke-width="5"')+dot(100,100,80,fill);
+const croissant=(x,y,a)=>{const arc='d="M-32 16A35 35 0 0 1 32 16"';return `<g transform="translate(${x} ${y}) rotate(${a})" fill="none" stroke-linecap="round"><path ${arc} stroke="#b96f2e" stroke-width="32"/><path ${arc} stroke="#e3a155" stroke-width="27"/><path ${arc} stroke="#c98239" stroke-width="27" stroke-linecap="butt" stroke-dasharray="3 12"/></g>`};
+const berry=(x,y,r=10)=>dot(x,y,r,'#3b4c87')+dot(x,y,r*.36,'#27345f');
+const straw=(x,y,a,k=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><path d="M0-18C14-18 18-6 12 6 8 14 4 18 0 20-4 18-8 14-12 6-18-6-14-18 0-18z" fill="#e04a3a"/><path d="M0-10C7-10 9-3 6 4 4 8 2 10 0 11-2 10-4 8-6 4-9-3-7-10 0-10z" fill="#f48a74"/></g>`;
+const tart=(x,y)=>dot(x,y,33,'#d7964f')+dot(x,y,32,'none','stroke="#bd7a36" stroke-width="5" stroke-dasharray="5 5"')+dot(x,y,26,'#fff0cf')+[0,72,144,216,288].map(a=>straw(x+15*Math.sin(a*Math.PI/180),y-15*Math.cos(a*Math.PI/180),a+180,.62)).join('')+berry(x,y,7);
+const kiwi=(x,y)=>dot(x,y,21,'#7d5a35')+dot(x,y,19,'#9ccb52')+dot(x,y,7,'#f3f6d2')+dot(x,y,11,'none','stroke="#2e3a1c" stroke-width="3" stroke-dasharray="1.6 4.2"');
+/* each dish: centre and width on the table in percent, its turn in degrees, the drawing */
+const dishes={
+ omelets:[29,29,36,-8,plate+'<path d="M38 108C36 66 92 42 138 60C166 71 172 98 154 110C120 134 66 136 38 108z" fill="#ffcb52"/><path d="M38 108C60 92 112 84 160 102C150 128 68 138 38 108z" fill="#ffdd85"/><path d="M62 78c14-9 28-13 44-13M118 74c12 2 20 6 26 12M76 120c22 5 40 3 56-3" fill="none" stroke="#e39d33" stroke-width="6" stroke-linecap="round" opacity=".7"/><path d="M82 92l10-5M104 99l9 5M126 92l9-6M70 106l10 3M112 82l3-9M140 104l8-3M94 112l9-3" stroke="#3d8150" stroke-width="4" stroke-linecap="round"/>'+dot(120,146,13,'#e04a3a')+dot(120,146,8,'#f48a74')+dot(94,150,12,'#e04a3a')+dot(94,150,7,'#f48a74')],
+ pastries:[71,28,35,6,plate+croissant(72,78,-24)+croissant(132,88,38)+croissant(96,138,176)],
+ fruit:[29,74,33,0,dot(100,100,97,'#2b6a6a')+dot(100,100,84,'#1c5051')+slice(70,66,28)+kiwi(124,62)+straw(98,100,20,1.2)+straw(62,118,-30,1.15)+kiwi(88,146)+straw(140,104,64,1.2)+slice(132,140,24)+[[100,64],[92,78],[46,92],[112,122],[156,80],[110,164],[60,146],[158,122]].map(b=>berry(...b)).join('')],
+ 'fruit tarts':[71,74,35,-4,plate+tart(100,62)+tart(62,124)+tart(138,124)],
+ 'Aperol spritz':[50,51,14,0,glass('#ff6a35')+'<g fill="#fff" fill-opacity=".42" stroke="#fff" stroke-opacity=".6" stroke-width="3"><rect x="50" y="52" width="46" height="46" rx="8" transform="rotate(-16 73 75)"/><rect x="66" y="108" width="44" height="44" rx="8" transform="rotate(22 88 130)"/></g>'+slice(134,94,38)],
+ champagne:[50,11,12,0,glass('#f4d67c')+dot(100,100,58,'#fbe7a6')+[[74,82,6],[112,70,5],[128,104,7],[92,118,5],[108,138,6],[70,112,4],[100,94,4]].map(([x,y,r])=>dot(x,y,r,'#fff')).join('')],
+ mimosas:[86,51,12.5,0,glass('#ffae33')+dot(100,100,60,'#ffc461')+slice(100,100,40)],
+ espresso:[50.5,89,13,24,dot(100,100,97,'#fff')+dot(100,100,74,'#e4eeeb')+'<rect x="150" y="90" width="42" height="20" rx="10" fill="#fff" stroke="#cfdeda" stroke-width="3"/>'+dot(100,100,60,'#fff','stroke="#cfdeda" stroke-width="3"')+dot(100,100,49,'#5a3420')+dot(100,100,41,'#a56c3b')+'<path d="M76 96c12-14 34-16 46-4" fill="none" stroke="#d6a36b" stroke-width="7" stroke-linecap="round"/>']};
+const boxes=[...$('carte').querySelectorAll('[type=checkbox]')];
+$('linen').innerHTML=boxes.map(b=>{const [l,t,w,r,art]=dishes[b.value];return `<div class="setting" style="--l:${l}%;--t:${t}%;--w:${w}%;--r:${r}deg"><svg viewBox="0 0 200 200">${art}</svg></div>`}).join('');
+const settings=[...$('linen').children];
+const lay=()=>{const on=part=>boxes.filter(b=>b.checked&&b.closest('[role=group]').getAttribute('aria-labelledby')===part).map(b=>b.value);
+ boxes.forEach((b,i)=>settings[i].classList.toggle('on',b.checked));
+ const eat=on('eat'),drink=on('drink'),diet=$('diet').value.trim(),all=[...eat,...drink];
+ $('eats').textContent=eat.length?cap(list(eat)):'Let the chef choose';$('drinks').textContent=drink.length?cap(list(drink)):'Nothing yet';$('avoid').textContent=diet||'Nothing yet';
+ request('food',`Champagne brunch, 4 hours${all.length?`, with ${list(all)}`:''}.${diet?` Please avoid: ${diet}.`:''}`)};
+$('carte').addEventListener('input',lay);
+/* the table itself can be tapped too */
+settings.forEach((s,i)=>s.addEventListener('click',()=>boxes[i].click()));
+addEventListener('pageshow',lay);lay();
+}
+</script>
 </body>
 </html>

@@ -14,13 +14,11 @@
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="page.css">
 <link rel="stylesheet" href="route.css">
+<link rel="stylesheet" href="experience.css">
 <style>
 /* the page is one evening: night at the top of the year chart, daylight at its foot, then the sun goes down as you scroll */
-:root{--day:#ffe3bd;--gold:#ffc08f;--ink:#0c2427}
+:root{--day:#ffe3bd;--gold:#ffc08f}
 time,.say b{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
-/* the title crosses a white hull, so the shade is deepest there */
-.opening::after{background:radial-gradient(75% 45% at 28% 62%,rgba(12,36,39,.62),transparent),linear-gradient(rgba(12,36,39,.6),rgba(12,36,39,.05) 26%,rgba(12,36,39,.5) 50%,rgba(12,36,39,.82) 74%,var(--deep))}
-.opening .btn{margin-top:6px}
 
 /* a year of sunsets. --x is the chosen day, --set, --on and --off are sunset, boarding and return, all 0 to 1, set by the script */
 .year{--tw:64px;padding:clamp(64px,7vw,96px) 0 0}
@@ -63,14 +61,6 @@ time,.say b{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .moment img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
 .moment h3 time{display:block;white-space:normal;font-size:clamp(50px,6.4vw,96px);letter-spacing:-.02em;margin-bottom:8px}
 .moment p{max-width:38ch;margin-top:14px}
-.add{display:inline-grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;margin-top:24px;padding:12px 24px 12px 14px;border:1.5px solid currentColor;border-radius:34px;cursor:pointer;font-weight:700;line-height:1.35;transition:background .25s,color .25s,border-color .25s}
-.add small{display:block;font-size:15px;font-weight:500}
-.add input{appearance:none;-webkit-appearance:none;width:30px;height:30px;margin:0;border-radius:50%;cursor:pointer;color:inherit;background:currentColor;-webkit-mask:var(--mark) center/22px no-repeat;mask:var(--mark) center/24px no-repeat;outline:0;
- --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M4 12h16'/%3E%3C/svg%3E")}
-.add input:checked{--mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l5 5L20 6'/%3E%3C/svg%3E")}
-.add:has(:checked){background:var(--ink);border-color:var(--ink);color:var(--foam)}
-.add:has(:focus-visible){outline:3px solid var(--ring);outline-offset:4px}
-
 .dusk{text-align:center;height:clamp(560px,104svh,1000px)}
 .dusk h3 time{display:block;font-size:clamp(84px,19vw,290px);line-height:1;letter-spacing:-.035em;margin-bottom:.1em}
 .dusk h3{font-size:clamp(28px,3.4vw,48px)}
@@ -88,18 +78,8 @@ time,.say b{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 @supports(animation-timeline:view()){.city-lights>img{animation:lights linear both;animation-timeline:view();animation-range:entry 30% cover 50%}}
 @keyframes lights{from{filter:brightness(.12)}to{filter:none}}
 
-/* what they have chosen, ready to send */
-.yours{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:36px clamp(36px,6vw,96px);align-items:start}
-.yours h2{max-width:12ch}
-.yours .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:clamp(24px,3vw,40px)}
-.yours .act a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-.yours dl div{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-top:1px solid rgba(12,36,39,.4)}
-.yours dd{font-weight:700;text-align:right}
-.yours dl+p{font-size:16px;padding-top:14px;border-top:1px solid rgba(12,36,39,.4)}
-
-@media(max-width:860px){.yours,.year .head{grid-template-columns:1fr}}
+@media(max-width:860px){.year .head{grid-template-columns:1fr}}
 @media(max-width:700px){
-.opening dl{display:grid;grid-template-columns:1fr 1fr}
 .year{--tw:56px;padding-top:32px}.year h2{font-size:30px}
 .field{height:clamp(340px,50svh,460px)}
 .city-lights>img{object-position:97% 50%}

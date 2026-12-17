@@ -13,6 +13,50 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="route.css">
+<link rel="stylesheet" href="experience.css">
+<style>
+header.solid{background:var(--deep)}
+/* a true chart of the lake. The route redraws, and is timed, as stops are chosen */
+.sail{--ring:var(--ink);background:var(--mist);color:var(--ink);padding-inline:var(--gut)}
+.lakes{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:start}
+.plotter{position:sticky;top:88px}
+.plotter svg{width:100%;height:min(100svh - 230px,860px);-webkit-mask:linear-gradient(transparent,#000 5% 93%,transparent);mask:linear-gradient(transparent,#000 5% 93%,transparent)}
+.plotter .lake-shape{fill:#a3cdc8;fill-rule:evenodd}
+.plotter .bridge{fill:none;stroke:#6f8f8d;stroke-width:3}
+.plotter text{font:600 17px Manrope,sans-serif;fill:var(--ink);paint-order:stroke;stroke:rgba(219,233,229,.9);stroke-width:5px;stroke-linejoin:round}
+.plotter .way{fill:none;stroke:#c4451d;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1}
+.port{cursor:pointer}
+.port .hit{fill:transparent}
+.port .hit+circle,.home{fill:#f6faf8;stroke:var(--ink);stroke-width:2.5;transition:fill .25s}
+.port.on .hit+circle{fill:#c4451d}
+.home{fill:var(--ink)}
+.hull{fill:#fff;stroke:var(--ink);stroke-width:2}
+.log{margin-top:16px}
+.log p{font:400 clamp(21px,2vw,27px)/1.3 Marcellus,serif;font-variant-numeric:lining-nums}
+.gauge{position:relative;height:8px;margin-top:12px;border-radius:4px;background:#b3cbc5}
+.gauge i{position:absolute;inset:0 auto 0 0;width:calc(var(--h)*12.5%);border-radius:4px;background:#c4451d;transition:width .6s var(--ease)}
+.gauge::after{content:"";position:absolute;left:50%;top:-5px;height:18px;width:2px;background:var(--ink)}
+.scale{position:relative;text-align:right;font-size:15px;margin-top:8px;color:#2c4d51}
+.scale span:first-child{position:absolute;left:50%;translate:-50%}
+.sail h2{font-size:clamp(32px,3.4vw,48px)}
+.sail h2+p{margin:18px 0 28px;color:#2c4d51}
+.add.line:has(img){grid-template-columns:auto minmax(0,1fr) 112px}
+.add.line img{width:112px;height:75px;object-fit:cover;border-radius:6px}
+.credit{font-size:14px;margin-top:20px;color:#3f5f62}
+/* on a phone the chart stays in view above the stops */
+@media(max-width:860px){
+.sail{padding-top:48px}
+.lakes{display:block}
+.plotter{top:72px;z-index:2;margin:0 calc(var(--gut)*-1);padding:8px var(--gut) 14px;background:var(--mist);box-shadow:0 18px 18px -18px rgba(12,36,39,.45)}
+.plotter svg{height:34svh}
+.plotter text{font-size:29px;stroke-width:7px}.plotter .sight{display:none}
+.plotter .way{stroke-width:6}
+.plotter .scale{display:none}
+.log{margin-top:8px}
+.intro-words{margin-bottom:8px}
+}
+</style>
 </head>
 <body>
 
@@ -58,32 +102,41 @@
 </dialog>
 
 <main>
-<section class="opening"><img src="assets/lake-washington.webp" alt="Voyager cruising on Lake Washington" width="1800" height="1012" style="object-position:50% 55%" fetchpriority="high"><h1>Lake Washington tour</h1><p>Landmark homes, floating bridges and a swim at Andrews Bay.</p></section>
-<section class="intro">
- <div><p class="big">The grandest homes in Seattle face the water, so that is the side we show you.</p>
- <p>From Lake Union we pass the houseboats and the Montlake Cut, where the 1936 Olympic rowers trained, and come out on Lake Washington. The crew points out the estates, the architecture and the stories that go with them.</p>
- <p>Stop for lunch in Kirkland or at Carillon Point, drop anchor for a swim, and be back on Lake Union for sunset.</p>
- <a class="btn" href="index.html?dest=seattle&amp;occ=scenic#contact">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div>
- <dl><div><dt>Time</dt><dd>Half a day or a full day</dd></div><div><dt>Guests</dt><dd>Up to 12</dd></div><div><dt>Leaves from</dt><dd>Lake Union, Seattle</dd></div><div><dt>Good for</dt><dd>Visitors, clients, architecture lovers</dd></div></dl>
+<section class="opening long"><img src="assets/lake-washington.webp" alt="Voyager cruising on Lake Washington" width="1800" height="1012" style="object-position:50% 55%" fetchpriority="high"><h1>Lake Washington tour</h1><p>Landmark homes, floating bridges and a swim at Andrews Bay.</p><a class="btn" href="#route">Draw your route <svg class="icon"><use href="#i-go"/></svg></a>
+<dl><div><dt>Time</dt><dd>4 or 8 hours</dd></div><div><dt>Guests</dt><dd>Up to 12</dd></div><div><dt>The whole yacht</dt><dd>From $9,000</dd></div><div><dt>Good for</dt><dd>Visitors, clients, house lovers</dd></div></dl></section>
+<section class="sail" id="route">
+ <div class="lakes">
+  <div class="plotter"><svg viewBox="-12 76 640 722" id="chart" aria-hidden="true"><path class="lake-shape" d="M98.4 238.4L97.1 239.6L94.2 247.6L94.8 248.4L92.5 252.9L90.6 252L90.1 253.2L91.2 254.4L89.1 261.4L85.6 266.2L83.5 266.2L80.9 271.3L83.1 271.6L81.5 274.9L82.9 279.6L81.9 282.3L77.1 284.4L74.9 289.1L76 318.1L79.4 320.9L81.2 326.1L84.2 327.7L82.3 342.3L83.2 342.9L79.8 346.8L77.1 344.5L74.5 346.1L70.1 352.3L67.6 353.3L67.1 358.6L66 360.3L64.3 360.8L64.3 359.5L62.7 359.5L61.9 357.3L60.1 358.3L60.1 363.6L58.7 365.5L53.6 367.4L53.4 360.2L47 360.5L47 368.5L45.9 369L41.5 357.6L42.4 356.1L41.7 351.2L42.9 351.2L42.9 349.3L39.7 349.2L39.9 345.6L38.7 345.4L39.9 334L42.3 333.9L42.3 327L40.6 327L40.2 312.1L30.4 288.4L31.8 285.9L31.1 284.7L29.3 285.7L24.1 277.9L11.6 270L8.4 264.7L8.4 260.5L12.2 262.6L14.4 262.5L16.5 261.1L17.6 256.8L33.8 260.4L35.5 261.7L35.5 263L36.9 263.1L36.9 264.7L38.2 263.9L38.6 264.9L40.2 263L41.4 263.5L51.6 276.1L54.5 277.7L60.3 277.7L64 274.3L65 269.6L64.2 265.7L70.2 259.2L68.9 254.2L72.3 252.3L71.6 248.9L75.7 244.9L76 243.4L78.1 242.3L79 243.4L85.3 233.9L98.6 231.8zM145.4 261.2L152.2 262.5L175.2 262.2L172.9 265.9L172.4 265L164.4 264.6L144.6 264.8zM131.2 248.1L129.6 250.5L132.6 253L134.4 252.2L141.4 257.5L141.1 259.2L145.4 261.2L144.6 264.8L142.4 267.3L142.4 272.3L144.6 273.6L145.9 277L147.9 277L150.8 282L149.5 284L141 285.4L134.6 291.2L131.5 288.6L126.7 288.5L123.4 284.1L122 283.8L119.5 276.9L120.8 270.6L120.5 264.1L119.1 261L105.7 239.9L103.4 238.2L98.4 238.4L98.6 231.8L100.8 231.4L101.2 230.4L101.8 231.5L104.3 231.5L104.4 228.4L105.6 228.3L105.6 231.4L107 231.7L107.3 228.8L108 231.6L108.9 230.1L112.4 231L120.7 241.2L127.7 243.1zM476.5 521.9L475.4 527.2L477.8 529.3L479.3 537.2L481.5 537.5L482.4 541.2L485 543.6L485.8 547L488.5 549.4L490.7 562.1L495.3 572.9L497.2 580.8L500.2 583.1L501.2 590.8L508 591.1L511.3 592.4L514.1 598.2L520.9 605.7L534.5 609.9L545.4 607.5L549.3 607.6L552.3 609.1L554.4 611.7L552.4 617.9L560.3 618.2L560.2 623.8L557 623.8L556.9 621.9L551.4 621.8L547.2 632.5L540.3 631.6L542.5 632.8L542.4 634.7L548.3 640.6L551.4 645.5L552.4 650.1L550.7 649.3L546.9 652.7L554 661L554.1 662.7L552.8 662.8L552.4 661.2L545.4 653.4L544.9 651.8L546.1 650.3L550 647.8L548.5 644.7L541.7 648L540.3 651.9L542.8 657.2L548.2 662.8L546.2 662.8L541.9 658L538.5 650.8L540.4 647.2L547.3 643.5L543.4 638.9L539.6 641.9L535.7 642.9L531.8 642.1L529.7 644L530 648.1L536.5 661.4L540.7 666.3L541.2 673.2L546.4 677.5L549.3 683.9L547.4 693.3L543.5 697.1L540.2 707.9L537.7 712.9L535.5 714.5L534.3 726.6L531.1 731.6L527.4 734.8L523.5 733.8L522.1 735.2L521.4 739.4L522.8 749.9L522.1 763L523.9 770.8L522.4 785.8L525.8 804.5L524.7 809.9L522.7 810.3L524.5 812.4L522 811.4L519 813.6L516 818.4L510.4 823.6L510.6 824.7L508.3 825.6L507.7 826.9L508.7 827.1L506.4 830L504.1 830.6L500.8 838.7L494.9 844.4L495 851.6L496.2 856.1L493.5 858.4L494.8 859.6L494.7 861.9L496.8 861.4L497.2 862.3L487.9 876.1L484.1 890.2L481.5 894.3L477.8 897.4L475.6 903.4L473 905.4L476.6 911.7L485.5 920.7L492.6 931.2L495.5 932.8L497.2 936.4L500.8 945.3L499.7 951.1L502.5 954.2L503.3 958.4L502.2 959.8L504.4 964.6L503 965.1L505.4 969.3L504.1 973.7L505.8 975.4L503.8 974.3L504.1 975.8L499.7 978.8L496.1 978.1L495.4 978.8L496.9 980.2L490.7 985.9L489 984.1L481.1 987L481.7 987.8L480.8 989.7L476.6 992.6L474.1 996L467 998.2L464.6 996.6L447.9 997.6L446.2 994L444.5 993L444.6 991.5L440.8 988.7L433.6 986.3L421.9 975.9L419.8 975.8L408.7 967.9L398.6 958L383.5 946.4L377.8 943.9L369.5 942L360.3 941.3L357.4 939.9L356.6 938L353.3 938.3L351 936L348.6 936.9L345.8 936.1L335.8 923.6L330.9 919.3L328.4 911.3L317.6 900.5L309 895.8L307.9 896.7L306.7 896.2L304.9 893.7L301.8 895.6L299.6 891.3L299.3 884.5L302.7 880L304.5 880L305.7 881.5L308.5 881.3L310.2 874.5L308.7 859.2L304.2 853.6L301.6 853.5L299.6 851.4L299.6 840.7L296.1 831L296.9 825.6L303 813.2L304.2 808.6L303.4 799.4L312.8 788.3L319.5 773.9L316.8 766.2L318.9 757.7L323.9 755.8L336.3 756.1L343.2 753.4L346.5 750.9L354.9 738.7L356.1 731.7L351.2 716.6L350.8 706.8L342.4 690.3L340.6 688.7L338.9 688.2L326.9 691.3L325.1 699.8L327.9 714.7L326.4 725.8L329.4 727.4L329.6 732.2L326.3 735.6L319.9 739.3L317.8 743.2L311.2 742.3L310.7 736.9L304.7 719L305 713.3L298.9 705.4L294.3 690.8L291.4 692.1L286.7 690.2L282.2 682.2L283.4 678L285.1 678.3L286.9 676.5L286.3 672.7L283.7 671L282.5 667.6L276.5 660.3L269.2 660.2L259.7 649.5L254.4 647.1L252.2 641.6L251.3 641.6L249.3 648.1L246.2 648.5L243.4 645.9L240.9 639.3L241.1 632.6L235.8 620.8L229.1 598.7L226 591.9L218.4 584.4L217.1 581.5L217.8 575.8L223.3 569L223.1 565.4L225.4 556.6L221.4 544.9L221.8 543L220.4 542L218.2 535.6L219.6 521.9L220.7 520.9L220.3 518.2L221.5 515.6L221.6 507.7L225.3 500.2L226 493.1L227.5 493L227.3 490.7L232 477.4L233.2 458.7L235.9 450.3L236.1 442.8L238.2 440L239.1 435.2L238.3 427.5L239.5 424.2L241 423.6L243 413L241.7 407.3L242.8 397.6L243.8 397.2L241.1 394.8L240.4 392.1L234.3 386.4L233.7 378.7L236.9 370.3L245.9 360.4L246.2 356.8L248.2 356.8L248.2 355.2L246.7 354.9L248 351.6L252.7 346.4L256.1 330.9L254.4 322.9L255.7 307.9L254.2 307.9L254.3 301.2L258.5 301.1L258.5 300.1L254.9 299.2L255.1 293.9L252.7 292.7L252.4 290.2L249.4 286.2L238.1 286.5L237.1 288.3L235.5 288.4L231.5 286.4L224.6 286.1L223.4 287.2L223 285.6L225.1 282.7L224.5 280.5L222.5 278.8L217.6 279.3L218.9 279.9L217.4 281.4L217.4 284.2L215.1 284.8L214.9 286L215.9 286.3L214.7 286.8L213.8 284.8L212.6 287.4L211.7 286L211.8 287.8L210.2 287.1L207.3 289.8L201.8 289.6L195.2 293.4L194.9 289.6L191.5 287L189.3 291.4L187.7 291.6L187.8 289.4L189.5 286.9L193.1 285.6L193.6 284.5L192.9 275.9L189.4 275.5L188.4 276.7L188.3 279.4L189.4 279.6L187.9 280.7L188.1 282.5L183.5 283.4L180.3 279.8L181.2 278.9L184 279.5L183.9 277.8L179.3 275.2L177 270.1L172.9 267.1L175.2 262.2L176.5 261.8L176.2 258.9L178.1 255.9L179.8 247.1L182.1 246.2L181.5 245.4L182.7 243L182.4 240.5L176.7 237.2L177.4 234.2L182.3 233.3L179.9 231.7L182.8 230.6L184.2 227.1L186.6 216.5L185.8 214.4L186.6 208.2L189.3 205.9L186.9 208.3L186.3 214.5L187.1 216.3L185.3 226.4L186.2 227.6L190 228.1L187.4 230.1L188.2 231.3L190.4 230L192 231.2L196.3 231.1L200.2 229.3L204 229.3L204 227.8L206.1 229.8L207.4 224.9L215.6 221.6L215.8 219.7L213.1 218.5L214.3 215.5L216.7 216.2L217.5 215.5L217.2 218.3L219.3 219.9L220.5 225.8L224.3 225.5L226.4 226.7L230.5 225.8L234.9 231L239.5 233.4L238.1 235.8L238.9 240L245.6 246.4L246 249.5L248.2 253.1L248 256.6L251.1 259.6L255 259.5L258.1 256.5L258.9 252.9L258.3 247.5L255.3 243.9L255.1 237.5L257.7 234.1L263.9 229.4L269 221.7L277.4 215.4L281 209.5L284.5 196L285.4 178.1L289.1 175.2L304.3 170.2L312.1 165L319.3 157.3L322.3 155.7L321.6 155.2L324.7 151L334.1 141.7L334.4 140.1L336.3 138.8L337.5 132.3L342 127.9L344.2 121.3L344.2 115.3L346 114.4L349.4 107.1L351.4 105.3L352.6 100.6L356.8 96.3L358.4 89.6L358.3 85.3L356.9 82.2L350.5 73L340.8 67.4L326.1 61.2L324.3 59.3L312.1 62.1L300 61.4L294.8 54.3L288.3 50.5L285.3 46.1L282.9 39.6L270.9 29.5L270.5 25.2L271.8 24.3L267.3 15.5L267.9 3.1L266 -8.6L259.9 -26.2L260 -34.7L254.8 -54.2L254.5 -61.8L252 -74L246.5 -95.8L241 -100.4L240 -104.3L239.8 -114.6L239 -114.9L239.9 -115.2L242.6 -126.2L241.4 -133.1L235.7 -147.7L238.2 -156L229.3 -165.8L225.5 -180.5L222.2 -184.2L221.8 -186.7L222.9 -190.6L228.8 -201.2L229.4 -205.9L228.4 -212L232 -233.7L238.1 -242.8L247.5 -246.5L252.9 -253.8L257.8 -256.6L256.5 -257.9L257.1 -260L259.3 -263.1L262 -264L263 -266L262.2 -267.4L264.5 -270.5L272 -277.4L275.3 -282.3L282.1 -286.8L286.9 -286.4L293.2 -287.6L299.1 -285.3L299.4 -282.5L308.5 -281.6L308.6 -284.2L315.2 -284.9L317.8 -282.7L328.4 -288.9L328.2 -285.9L322.6 -282.9L323.3 -281.7L318.8 -280L317.8 -278.3L318.7 -276.8L318.7 -252.4L314.6 -245.8L310.9 -244.6L309.9 -241.6L305.6 -238L300.4 -228.6L299.7 -220.8L295.3 -213.3L295.2 -208.2L291.9 -198.8L292.1 -193.9L290.1 -192.9L285.3 -193.6L285 -191.8L293 -177.5L293.7 -167.3L298.4 -156.8L299.3 -147.1L304.6 -135.3L303.9 -129.9L308.2 -123.7L304.5 -114.1L308.1 -101.7L313.2 -96.6L312.6 -94.2L314.7 -86.6L314 -81.4L315.7 -78.3L316 -74.8L327.6 -59.2L336.4 -49.8L340.5 -40.8L346.2 -38.7L349.2 -31.8L356.8 -24.5L361.8 -12.7L361.4 -7.5L362.4 -5.9L366.8 -2.2L375 1.9L388.8 5.6L401.6 11.4L412.1 13.6L416 13L420.2 10.5L421.5 7.3L424.9 4.7L425.1 0.8L426.2 -0.5L424.6 -3.5L426.3 -6.3L435.6 -13.3L438.9 -17.2L448 -21.6L451.6 -20.9L454.9 -18.8L458.5 -20.6L467.6 -17.1L473.8 -12.4L477.2 -8.3L477 -0.3L473.6 8.1L467.6 12.8L466.1 11.3L467.6 9.3L467 8.5L464.8 9L462.3 11.7L460.8 11.6L456.5 25L454.9 27L455.5 29.2L453.1 41.4L452.1 42.4L453.3 59.4L453.9 66.1L462.5 95.6L466.7 105.4L470.5 111.5L480.1 122.2L480.2 123.6L483.4 123.2L485.2 126.8L487.2 126.2L489.4 130.8L490.2 130.6L492.5 133.9L492.3 143.2L488 151.9L487.8 155.5L486 157.9L486.1 163.7L487.9 164.6L485.5 175.4L486.3 178.7L484.5 179.5L484.5 184.4L487.9 193.1L488.7 201.8L487.7 203.3L488.9 205.6L485.3 216.6L491.4 226.3L491.2 230.7L492.6 232.4L493.8 239.8L496.9 248.9L495.7 250.5L492.9 251L492.5 254L488 257.1L475.8 258.6L471.2 256.9L468.7 253L466.3 241.9L466.8 238.5L465.6 236.4L462.6 235.2L454.8 236.3L448.6 243.3L440.9 257.7L437.2 273.9L435.9 293L432.9 297.5L425.8 299.4L423.8 301.3L422.7 305.1L422 302.8L423.4 299.1L421 295.9L419.7 296.1L420.6 295.2L420.6 290.6L416.8 247.8L413.8 243.3L414.9 241.5L412.7 240L409.6 240.1L409.2 244L405 251.2L402.7 273.1L402.7 285.2L405.3 295.5L407.8 297.7L411.2 303.6L410.3 306.8L409.3 306.8L408.5 301.3L405.3 301.2L405.9 315L404.7 315.6L403.4 314.5L403.5 305.2L399.1 301L394.5 292.3L389.6 287.2L381.8 273L379.3 271L376.3 271.2L376.5 279.2L372.3 285L369.9 299.5L372.2 311.8L371.2 318.6L372.8 329.6L370.4 353.3L366.8 363.8L366.6 372.1L367.2 375.2L369.8 379L367.8 390.7L368.3 393.8L369.7 394.6L368.1 395L369 397.5L370.5 398.4L372 411.4L380.6 425.3L392.2 431.3L402.3 428.5L410.5 431.2L413.5 434.5L421.6 450.1L430.8 460.2L432.2 460L434.1 457.5L434 452.8L436.2 446.1L436.2 431.3L440.4 423.3L443.6 422.8L448.2 425L453.2 430.7L481.1 450.2L484.4 455.1L485.1 454.8L489.2 462.8L489.3 465.3L488 467.4L485.7 465.9L482.7 465.7L476.3 461.4L474 458.4L462.7 455.9L461.3 457.1L458.6 467.2L461.1 485.7L465.6 492.6L470.8 498.2L474.6 499.7L475.8 501.4L475.1 504.9L478.2 515.6zM409 867.6L419 877.7L427.3 876.7L428.9 875.5L431.8 869L436 866.2L441.5 859.9L447 856.3L448.8 850.7L454.6 844.7L457 839.8L466 830.6L472.8 815.4L479.4 804.7L481 798.1L479.6 788.9L483.5 780.6L480.5 775.9L480.6 758.3L478.4 748.9L478.9 732.7L480 726.1L482.5 722.1L480.1 714.7L481.6 700.1L480.5 697L481 690.6L479.6 686.4L479.9 680.8L484.2 676.3L487 670.2L487.1 667.7L485.5 664.2L486.7 652.2L497.3 645.4L500.8 634.2L500 629.1L507.1 616.5L506.8 611.3L498.1 606.4L492.2 597.7L487 595.4L475.5 593.7L473.1 591.7L471.6 588.2L464.5 588.3L459.9 586.7L450.8 574.8L441.3 574.3L438.4 571.1L429.4 567.3L428.7 564.1L430.9 561.3L430.2 544.8L425.7 530.2L422.8 525.3L420.8 524.1L419 523.4L416.6 524.3L416.1 527.7L408.2 531.8L403.8 530.1L399 532.3L393.9 536.5L385.8 538.1L381 537.4L378.7 535.5L373.7 528.7L372.1 523.2L367.6 520.9L359.3 519.9L355.4 521.7L354.5 528L351.5 532.8L346.5 537.9L342.2 538.6L340.4 538.1L338.5 535.8L334.2 534.7L330.6 536.4L328.6 560.1L333.5 583.3L337.9 594.3L343.9 598.7L347.2 603.6L352.1 606.6L356 611.4L360.7 621.2L372.7 628.6L379.4 638.7L397.8 655.9L399.5 659.2L403.3 676.8L407.2 686.4L407.9 705.6L406.8 710.1L408.1 718.1L401.2 729.5L400.7 739L392.1 748.9L385 786.1L380.9 789.7L373.9 791.6L366.2 802.5L362.8 812.4L365.6 819.3L366.6 825.7L374.1 834L380.6 845.2L386.5 851.2zM184.6 232.8L187.1 236.1L189.4 235.1L191.5 236L193.8 233zM179.8 269.8L180.3 271.2L186.9 271.2L192.7 270.2L195.1 267.8L188.7 267.7L184 269.7zM207.1 265.6L204.8 268L200.4 269.7L199.5 269.1L197.4 270.8L204.1 273.3L204.9 274.6L204.6 276L199.6 278.5L195.6 284.3L199.4 286.2L201 288.5L205 289.7L206.9 289.4L209.8 286.4L214.3 278L214.2 276.9L210.9 276.2L210.3 273.1L215.4 274.2L216.1 272.3L216.1 270.1L214.2 271L211 269L210 266.5zM186.6 241.5L187.3 240.3L185.4 238.8L183.6 240.2L184.1 244.6z"/><path class="bridge" d="M178 276L237 277L265 285L376 311M214 548.500L334.500 552.500M497 609L524 600"/>
+<path class="way" id="way" pathLength="1"/><circle class="home" cx="44.5" cy="287.5" r="8"/><text x="-4" y="246">Lake Union</text><text class="sight" x="196" y="206" text-anchor="middle">Husky Stadium</text><g class="port" data-stop="kirkland"><circle class="hit" cx="475" cy="134" r="34"/><circle cx="475" cy="134" r="9"/><text x="489" y="139" text-anchor="start">Kirkland</text></g><g class="port" data-stop="carillon"><circle class="hit" cx="481" cy="226" r="34"/><circle cx="481" cy="226" r="9"/><text x="495" y="232" text-anchor="start">Carillon Point</text></g><g class="port" data-stop="hunts"><circle class="hit" cx="403" cy="223" r="34"/><circle cx="403" cy="223" r="9"/><text x="392" y="206" text-anchor="middle">Hunts Point</text></g><g class="port" data-stop="bellevue"><circle class="hit" cx="468" cy="451" r="34"/><circle cx="468" cy="451" r="9"/><text x="498" y="457" text-anchor="start">Bellevue</text></g><g class="port" data-stop="mercer"><circle class="hit" cx="376" cy="506" r="34"/><circle cx="376" cy="506" r="9"/><text x="420" y="572" text-anchor="middle">Mercer Island</text></g><g class="port" data-stop="andrews"><circle class="hit" cx="317" cy="718" r="34"/><circle cx="317" cy="718" r="9"/><text x="292" y="742" text-anchor="end">Andrews Bay</text></g><path class="hull" id="hull" d="M0-13C7-6 7 5 5 12H-5C-7 5-7-6 0-13z"/></svg>
+   <div class="log"><p id="log" role="status">Choose your stops</p><div class="gauge" id="gauge" aria-hidden="true"><i></i></div><div class="scale" aria-hidden="true"><span>Half day</span><span>Full day</span></div></div></div>
+  <div><div class="words"><h2>The grandest homes in Seattle face the water, so that is the side we show you</h2><p>Every tour leaves Lake Union and passes the houseboats, the Montlake Cut and Husky Stadium. Choose where it goes from there.</p></div>
+  <div id="stops" role="group" aria-label="Stops">
+<label class="add line"><input type="checkbox" value="kirkland"><span>Kirkland<small>Lunch on the waterfront, about 1¼ hours</small></span><img src="assets/kirkland.webp" alt="" width="1100" height="618" loading="lazy"></label>
+<label class="add line"><input type="checkbox" value="carillon"><span>Carillon Point<small>Lunch, a hotel spa and a floating sauna, about an hour</small></span></label>
+<label class="add line"><input type="checkbox" value="hunts" checked><span>Hunts Point and Cozy Cove<small>Big homes at close range, taken slowly</small></span><img src="assets/hunts-point.webp" alt="" width="1100" height="618" loading="lazy"></label>
+<label class="add line"><input type="checkbox" value="bellevue" checked><span>Bellevue<small>Meydenbauer Bay, with the downtown towers behind it</small></span></label>
+<label class="add line"><input type="checkbox" value="mercer" checked><span>Mercer Island<small>Wooded shoreline, big gardens and private docks</small></span></label>
+<label class="add line"><input type="checkbox" value="andrews"><span>Andrews Bay<small>A swim in warm water beside an old forest, about an hour</small></span><img src="assets/water-toys.webp" alt="" width="1100" height="618" loading="lazy"></label>
+  </div>
+  <p class="credit">A guide, not a chart for navigation. Your captain sets the route on the day. Shoreline © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p></div>
+ </div>
 </section>
-<section class="shots n3" aria-label="Photos">
-<figure><img src="assets/hunts-point.webp" alt="Waterfront homes and docks at Hunts Point" width="1100" height="669" loading="lazy"><figcaption>Hunts Point and Cozy Cove</figcaption></figure>
-<figure><img src="assets/water-toys.webp" alt="Guests on paddleboards and a float beside the yacht" width="1100" height="618" loading="lazy"><figcaption>Andrews Bay</figcaption></figure>
-<figure><img src="assets/kirkland.webp" alt="Kirkland’s waterfront and marina from above" width="1100" height="618" loading="lazy"><figcaption>Kirkland</figcaption></figure>
+<section class="invite yours" id="yours">
+ <div><h2>Your day on the lake</h2><div class="act"><a class="btn" id="book" href="index.html?dest=seattle&amp;occ=scenic#contact">Request this route <svg class="icon"><use href="#i-go"/></svg></a><a href="#route">Change the stops</a></div></div>
+ <div><dl>
+  <div><dt>Stops</dt><dd id="calls"></dd></div>
+  <div><dt>On the water</dt><dd id="water"></dd></div>
+  <div><dt>Along the way</dt><dd>The crew tells the stories</dd></div>
+  <div><dt>Charter</dt><dd id="charter"></dd></div>
+  <div><dt>Charter fee</dt><dd id="fee">From $9,000</dd></div>
+ </dl><p>Food, drink, fuel and a tip for the crew are on top. <a href="pricing.html">See what a charter costs</a></p></div>
 </section>
-<section class="rows"><h2>Along the way</h2><dl>
-<div><dt>University of Washington</dt><dd>The old shell house, the Montlake Cut and Husky Stadium.</dd></div>
-<div><dt>Bellevue</dt><dd>Meydenbauer Bay, with the towers of downtown behind it.</dd></div>
-<div><dt>Mercer Island</dt><dd>Wooded shoreline, big gardens and private docks.</dd></div>
-<div><dt>Carillon Point</dt><dd>Restaurants, a hotel spa and a floating sauna.</dd></div>
-<div><dt>Andrews Bay</dt><dd>Warm summer water beside the old forest of Seward Park.</dd></div>
-</dl></section>
+
 <section class="near"><h2>You might also like</h2><ul>
 <li><a href="sunset-cruise.html"><img src="assets/bridge-sunset.webp" alt="" width="1100" height="618" loading="lazy"><h3>Sunset cruise</h3><p>Out through the Montlake Cut, home as the skyline turns gold.</p></a></li>
 <li><a href="seafair.html"><img src="assets/hydroplanes.webp" alt="" width="1100" height="618" loading="lazy"><h3>Seafair</h3><p>Jets overhead, hydroplanes in front, and you on the log boom.</p></a></li>
 <li><a href="champagne-brunch.html"><img src="assets/galley.webp" alt="" width="1100" height="733" loading="lazy"><h3>Champagne brunch</h3><p>Pastries, omelets to order and the whole lake to yourselves.</p></a></li>
 </ul></section>
-<section class="invite"><h2>Shall we show you around?</h2><a class="btn" href="index.html?dest=seattle&amp;occ=scenic#contact">Plan your voyage <svg class="icon"><use href="#i-go"/></svg></a></section>
 </main>
 
 <footer>
@@ -104,5 +157,45 @@
 </footer>
 
 <script src="site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const list=a=>new Intl.ListFormat('en-US').format(a),cap=t=>t[0].toUpperCase()+t.slice(1);
+/* the closing button opens the reservation form with these choices written in */
+const request=(occ,trip)=>$('book').href='index.html?'+new URLSearchParams({dest:'seattle',occ,trip})+'#contact';
+/* the way between each pair of stops, kept to the water and to the high ends of the floating bridges */
+const ways={'dock uw':'44.5 287.5 59 282 64.5 278.5 71.5 269.5 94 238.5 95.5 236.5 99 235 102 234.5 104.5 235.5 108 237.5 131 254.5 139.5 260 146 262 155.5 263.5 168.5 263.5 178 263.5 184 262.5 189.5 261 202 256','uw kirkland':'202 256 245 262.5 255.5 263 262 261.5 271 257.5 475 134','uw carillon':'202 256 245 262.5 255.5 263.5 262.5 263.5 272.5 262 411.5 235.5 481 226','uw hunts':'202 256 245 262.5 255.5 263 262.5 263 272.5 260.5 403 223','uw bellevue':'202 256 242.5 279 245.5 281.5 249.5 283 252.5 285 266 300 371 419 378 426.5 383 431 391.5 437.5 418.5 457 427.5 461.5 433.5 462 441.5 460 463 451.5 465.5 451 468 451','uw mercer':'202 256 245.5 281.5 250 283 253 285.5 256.5 290 264 302.5 376 506','uw andrews':'202 256 245.5 281.5 248.5 282 251.5 284 254.5 287 259.5 294.5 262.5 301.5 264 306.5 314 550.5 317 718','kirkland carillon':'475 134 481 226','kirkland hunts':'475 134 403 223','kirkland bellevue':'475 134 379 260.5 373.5 269 370.5 275.5 368.5 282.5 366.5 290.5 364.5 305 364 315.5 362 391.5 362.5 401.5 364.5 408 367.5 414 372 419 376.5 424.5 381 429 389.5 435.5 418.5 457 427.5 461.5 433.5 462 441.5 460 463 451.5 465.5 451 468 451','kirkland mercer':'475 134 379 261 373.5 269.5 370.5 276 368.5 283 365.5 298.5 364 316 362 392 362 402.5 363.5 420 376 506','kirkland andrews':'475 134 379 261 373.5 269.5 370.5 276 368.5 283 362 316 325.5 540.5 324 558 317 718','carillon hunts':'481 226 403 223','carillon bellevue':'481 226 420.5 233.5 410.5 236 404.5 239 396.5 245.5 380.5 261.5 374 269.5 370.5 275.5 368.5 282.5 365.5 298 364.5 305 364 315.5 362 391.5 362.5 401.5 364.5 408 367.5 414 372 419 376.5 424.5 381 429 389.5 435.5 418.5 457 427.5 461.5 433.5 462 441.5 460 463 451.5 465.5 451 468 451','carillon mercer':'481 226 420 234 410 236.5 404 239.5 396 246 380.5 262 374 270 370.5 276 368.5 283 365.5 298.5 364.5 305.5 364 316 362 392 362 402.5 363.5 420 376 506','carillon andrews':'481 226 420 234 410 236.5 404 239.5 396 246 380.5 262 374 270 370.5 276 368.5 283 362 316 325.5 540.5 324 558 317 718','hunts bellevue':'403 223 378.5 260 373 269 370.5 275 368.5 282.5 365.5 298 364 315.5 362 391.5 362.5 401.5 364.5 408 367.5 414 372 419 376.5 424.5 381 429 389.5 435.5 418.5 457 427.5 461.5 433.5 462 441.5 460 463 451.5 465.5 451 468 451','hunts mercer':'403 223 378 260.5 373 269.5 370.5 275.5 368.5 283 365.5 298.5 364.5 305.5 364 316 362 392 362 402.5 363.5 420 376 506','hunts andrews':'403 223 378 260.5 373 269.5 370.5 275.5 368.5 283 364 305.5 325.5 540.5 324 558 317 718','bellevue mercer':'468 451 453 452 448 453.5 443 455 439.5 457.5 433 463.5 421 473 376 506','bellevue andrews':'468 451 453.5 452 448 453 443.5 454.5 440 457 433.5 463 429 466.5 340 524.5 329 532 327 534 326 536 324.5 543 324 552 317 718','mercer andrews':'376 506 336.5 526 329.5 531 328 533 326.5 536 325 540.5 324.5 550 317 718'};
+/* minutes to allow at each. 83.3 units on the chart are one nautical mile */
+const pause={kirkland:75,carillon:60,hunts:15,bellevue:15,mercer:10,andrews:60};
+const points=k=>{const v=ways[k].split(' ').map(Number);return v.flatMap((x,i)=>i%2?[]:[[x,v[i+1]]])};
+const miles=p=>p.slice(1).reduce((s,[x,y],i)=>s+Math.hypot(x-p[i][0],y-p[i][1]),0)/83.3;
+const boxes=[...$('stops').querySelectorAll('input')],ports=[...document.querySelectorAll('.port')],names={hunts:'Hunts Point'};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const way=$('way'),hull=$('hull');
+let run=0,length=0;
+const place=k=>{way.style.strokeDashoffset=1-k;const a=way.getPointAtLength(k*length),b=way.getPointAtLength(Math.min(length,k*length+3)),c=k>.995?way.getPointAtLength(length-3):null;
+ hull.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${(c?Math.atan2(a.y-c.y,a.x-c.x):Math.atan2(b.y-a.y,b.x-a.x))*180/Math.PI+90})`)};
+const sail=()=>{cancelAnimationFrame(run);if(calm.matches)return place(1);const t0=performance.now();
+ const tick=t=>{const k=Math.min(1,Math.max(0,(t-t0)/3200));place(k*k*(3-2*k));if(k<1)run=requestAnimationFrame(tick)};run=requestAnimationFrame(tick)};
+const half=h=>{const n=Math.ceil(h*2)/2;return `${Math.floor(n)}${n%1?'½':''}`};
+const chart=()=>{const on=boxes.filter(b=>b.checked).map(b=>b.value),canal=points('dock uw');
+ const legs=on.map((k,i)=>points(`${i?on[i-1]:'uw'} ${k}`));if(on.length)legs.push(points(`uw ${on.at(-1)}`).reverse());
+ const open=legs.reduce((s,l)=>s+miles(l),0),nm=open+2*miles(canal);
+ /* 7 knots is the limit in the ship canal, 10 an easy pace on the lake */
+ const hours=2*miles(canal)/7+open/10+on.reduce((s,k)=>s+pause[k],0)/60,full=hours>4;
+ way.setAttribute('d','M'+[canal,...legs,[...canal].reverse()].flat().map(p=>p.join(' ')).join('L'));length=way.getTotalLength();
+ ports.forEach(p=>p.classList.toggle('on',on.includes(p.dataset.stop)));
+ $('log').textContent=`About ${half(hours)} hours and ${Math.round(nm)} nautical miles. ${full?'Make it a full day.':'Fits a half day.'}`;$('gauge').style.setProperty('--h',hours);
+ const calls=on.length?list(on.map(k=>names[k]||boxes.find(b=>b.value===k).nextElementSibling.firstChild.textContent)):'Husky Stadium and back';
+ $('calls').textContent=calls;$('water').textContent=`About ${half(hours)} hours`;$('charter').textContent=full?'Full day, 8 hours':'Half day, 4 hours';$('fee').textContent=full?'From $14,000':'From $9,000';
+ request('scenic',`Lake Washington tour, ${full?'full day, 8 hours':'half day, 4 hours'}: ${calls}.`)};
+$('stops').addEventListener('change',()=>{chart();sail()});
+/* the chart can be tapped too */
+ports.forEach(p=>p.addEventListener('click',()=>boxes.find(b=>b.value===p.dataset.stop).click()));
+addEventListener('pageshow',()=>{chart();place(1)});chart();place(calm.matches?1:0);
+/* the first time it is seen, she sails the route */
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();sail()}},{threshold:.5}).observe($('chart'));
+}
+</script>
 </body>
 </html>

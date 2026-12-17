@@ -13,6 +13,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="route.css">
+<link rel="stylesheet" href="experience.css">
+<style>
+/* the yacht at her berth at dusk. Guests, a band, a caterer and lights come aboard as they are chosen */
+.berthed{padding-inline:0;padding-bottom:0;overflow:hidden;background:linear-gradient(var(--deep) 12%,#1d3947 46%,#6b4a5b 72%,#d47a60 92%)}
+.berthed .head{padding-inline:var(--gut);margin-bottom:clamp(28px,4vw,56px)}
+.berthed h2{max-width:16ch}
+.berthed .head>p:last-child{min-height:3.2em;color:var(--foam)}
+.ship{position:relative;z-index:1;width:clamp(400px,90vw,1300px);margin:0 auto -22px;left:50%;translate:-50%;margin-inline:0;animation:moored 7s ease-in-out infinite alternate}
+.ship img{width:100%;height:auto;filter:brightness(.76) saturate(.9)}
+.ship svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ship g[data-n],.ship g[data-x]{opacity:0;translate:0 14px;transition:opacity .35s,translate .6s var(--ease)}
+.ship g.on{opacity:1;translate:0 0}
+.bulb{fill:#ffdf9e;opacity:.16;transition:opacity .4s calc(var(--i)*45ms)}
+.lit .bulb{opacity:1}
+.halo{fill:url(#glow);opacity:0;transition:opacity .6s calc(var(--i)*45ms)}
+.lit .halo{opacity:.8}
+.wire{fill:none;stroke:#0a1a1d;stroke-width:3;opacity:0;transition:opacity .4s}.lit .wire{opacity:1}
+.basin{position:relative;z-index:2;height:clamp(64px,8vw,110px);background:linear-gradient(#70505a,#24404a 70%,#1a343b)}
+.basin::before{content:"";position:absolute;inset:auto 0 calc(100% - 1px);height:10px;background:#70505a;-webkit-mask:var(--wave);mask:var(--wave);--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14' preserveAspectRatio='none'%3E%3Cpath d='M0 8c20-8 40-8 80 0s60 8 80 0v6H0z'/%3E%3C/svg%3E") 0 0/160px 10px repeat-x;animation:lap 9s linear infinite}
+.basin::after{content:"";position:absolute;inset:0 8%;background:repeating-linear-gradient(transparent 0 7px,#ffd08f 7px 9px);-webkit-mask:radial-gradient(50% 100% at 50% 0,#000,transparent);mask:radial-gradient(50% 100% at 50% 0,#000,transparent);opacity:.18;transition:opacity .8s}
+.lit~.basin::after{opacity:.6}
+/* the dock, where the choices are made */
+.quay{position:relative;z-index:2;--tick:var(--coral);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(32px,5vw,80px);align-items:center;padding:clamp(28px,3.4vw,48px) var(--gut) clamp(48px,6vw,80px);background:linear-gradient(#4b382d,#33271f 12px,#241d19)}
+.quay .add{margin:0}
+.quay .add:has(:checked){background:var(--foam);border-color:var(--foam);color:var(--ink)}
+.extras{display:flex;flex-wrap:wrap;gap:14px}
+.count{display:grid;gap:6px;font-weight:700}
+.count span{display:flex;justify-content:space-between;align-items:baseline}
+.count output{font:400 40px/1 Marcellus,serif;font-variant-numeric:lining-nums}
+.count input{width:100%;height:44px;margin:0;cursor:pointer}
+.shots{padding-top:var(--pad)}
+@media(max-width:860px){.quay{grid-template-columns:1fr}}
+@media(max-width:560px){.extras .add{width:100%}}
+</style>
 </head>
 <body>
 
@@ -58,29 +93,41 @@
 </dialog>
 
 <main>
-<section class="opening"><img src="assets/party-deck.webp" alt="Guests gathered on Voyager’s upper deck" width="1800" height="1200" style="object-position:50% 35%" fetchpriority="high"><h1>Party at the dock</h1><p>Lake Union as your venue. Guests come and go as they like.</p></section>
-<section class="intro">
- <div><p class="big">All of the yacht, none of the sailing times.</p>
- <p>Voyager stays at the dock, so nobody has to be on time and anyone can leave early. Seaplanes land on the lake behind you and the decks are yours from bow to stern.</p>
- <p>We can bring in catering, live music and decor, or keep it simple with good drinks and a playlist.</p>
- <a class="btn" href="index.html?dest=seattle&amp;occ=party#contact">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div>
- <dl><div><dt>Time</dt><dd>Half a day or a full day</dd></div><div><dt>Guests</dt><dd>Up to 12</dd></div><div><dt>Where</dt><dd>Lake Union, Seattle</dd></div><div><dt>Good for</dt><dd>Receptions, holiday parties, company offsites</dd></div></dl>
+<section class="opening long"><img src="assets/party-deck.webp" alt="Guests gathered on Voyager’s upper deck" width="1800" height="1200" style="object-position:50% 35%" fetchpriority="high"><h1>Party at the dock</h1><p>Lake Union as your venue. Guests come and go as they like.</p><a class="btn" href="#decks">Fill the decks <svg class="icon"><use href="#i-go"/></svg></a>
+<dl><div><dt>Time</dt><dd>4 or 8 hours</dd></div><div><dt>Guests</dt><dd>Up to 12</dd></div><div><dt>The whole yacht</dt><dd>From $9,000</dd></div><div><dt>Good for</dt><dd>Receptions, holidays, offsites</dd></div></dl></section>
+<section class="berthed" id="decks">
+ <div class="head"><h2>All of the yacht, none of the sailing times</h2><p class="say">We are hosting <select id="kind" aria-label="What you are hosting"><option>a reception</option><option>a holiday party</option><option>a company day</option><option>a birthday</option></select> for <select id="long" aria-label="How long"><option value="half">half a day</option><option value="full">a full day</option></select>.</p><p class="lede" id="line">A small, private setting after the ceremony.</p></div>
+ <div class="ship" id="ship" aria-hidden="true"><img src="assets/vessel.webp" alt="" width="1629" height="617" loading="lazy"></div>
+ <div class="basin" aria-hidden="true"></div>
+ <div class="quay" id="quay">
+  <label class="count"><span>Guests aboard <output id="heads">6</output></span><input id="guests" type="range" min="2" max="12" value="6"></label>
+  <div class="extras" role="group" aria-label="Extras">
+<label class="add"><input type="checkbox" value="string lights" checked><span>Lights<small>Strung from bow to stern</small></span></label>
+<label class="add"><input type="checkbox" value="catering"><span>Catering<small>Passed around, or a full table</small></span></label>
+<label class="add"><input type="checkbox" value="live music"><span>Live music<small>Or a playlist, on Sonos</small></span></label>
+  </div>
+ </div>
 </section>
 <section class="shots n2" aria-label="Photos">
-<figure><img src="assets/lake-union.webp" alt="Lake Union with Mount Rainier behind the city" width="1800" height="1032" loading="lazy"><figcaption>Lake Union, with Mount Rainier behind</figcaption></figure>
-<figure><img src="assets/dock-night.webp" alt="A wedding party on the bow at night, beside a lit waterfront hotel" width="1100" height="618" loading="lazy"><figcaption>Late on the bow</figcaption></figure>
+<figure><img src="assets/dock-night.webp" alt="A wedding party on the bow at night, beside a lit waterfront hotel" width="1100" height="618" loading="lazy"><figcaption>Late on the bow. Nobody has to be on time, and anyone can leave early.</figcaption></figure>
+<figure><img src="assets/lake-union.webp" alt="Lake Union with Mount Rainier behind the city" width="1800" height="1032" loading="lazy"><figcaption>Lake Union, where the seaplanes land behind you</figcaption></figure>
 </section>
-<section class="rows"><h2>What people host here</h2><dl>
-<div><dt>Receptions</dt><dd>A small, private setting after the ceremony.</dd></div>
-<div><dt>Holiday parties</dt><dd>Warm inside, with the lights of the lake outside.</dd></div>
-<div><dt>Company days</dt><dd>Meet in the salon, then finish with drinks on deck.</dd></div>
-</dl></section>
+<section class="invite yours" id="yours">
+ <div><h2>Your party</h2><div class="act"><a class="btn" id="book" href="index.html?dest=seattle&amp;occ=party#contact">Request this party <svg class="icon"><use href="#i-go"/></svg></a><a href="#decks">Change the plan</a></div></div>
+ <div><dl>
+  <div><dt>Hosting</dt><dd id="plan">A reception, for 6</dd></div>
+  <div><dt>Time at the dock</dt><dd id="hours">4 hours</dd></div>
+  <div><dt>Extras</dt><dd id="extras">String lights</dd></div>
+  <div><dt>Where</dt><dd>Lake Union, Seattle</dd></div>
+  <div><dt>Charter fee</dt><dd id="fee">From $9,000</dd></div>
+ </dl><p>Food, drink, extras and a tip for the crew are on top. <a href="pricing.html">See what a charter costs</a></p></div>
+</section>
+
 <section class="near"><h2>You might also like</h2><ul>
 <li><a href="champagne-brunch.html"><img src="assets/galley.webp" alt="" width="1100" height="733" loading="lazy"><h3>Champagne brunch</h3><p>Pastries, omelets to order and the whole lake to yourselves.</p></a></li>
 <li><a href="holiday-cruises.html"><img src="assets/parade-boat.webp" alt="" width="1100" height="618" loading="lazy"><h3>Holiday parades and cruises</h3><p>Boats strung with lights, carols and something warm to drink.</p></a></li>
 <li><a href="weddings-engagements.html"><img src="assets/couple-sunset.webp" alt="" width="1100" height="618" loading="lazy"><h3>Weddings and engagements</h3><p>Ask the question, say the vows, or sail away afterwards.</p></a></li>
 </ul></section>
-<section class="invite"><h2>Got a date in mind?</h2><a class="btn" href="index.html?dest=seattle&amp;occ=party#contact">Plan your voyage <svg class="icon"><use href="#i-go"/></svg></a></section>
 </main>
 
 <footer>
@@ -101,5 +148,37 @@
 </footer>
 
 <script src="site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const list=a=>new Intl.ListFormat('en-US').format(a),cap=t=>t[0].toUpperCase()+t.slice(1);
+/* the closing button opens the reservation form with these choices written in */
+const request=(occ,trip)=>$('book').href='index.html?'+new URLSearchParams({dest:'seattle',occ,trip})+'#contact';
+/* drawn over the photo of the yacht, in its own 1629 by 617 pixels. A guest is cut off at the rail in front of them:
+   where they stand, the height of that rail, how much shows above it, which arm is up */
+const rails=[[1290,267,64,1],[345,233,56,0],[560,412,56,-1],[1130,262,62,-1],[295,234,56,1],[620,414,56,0],[1345,272,64,0],[395,229,56,-1],[500,411,56,1],[1195,262,62,0],[240,236,56,1],[262,386,44,0]];
+const cloth=['#ff8a65','#eef6f3','#f0b45c','#7fb5b0','#d96a5c','#c9d9ee'],skin=['#8d5b3f','#e6b894','#5f3b28','#c98f68'],hair=['#1b1412','#3a241a','#6b4527','#15181c'];
+const guest=([x,y,h,arm],i)=>{const c=cloth[i%6],s=skin[i%4],t=-h+19;
+ return `<g data-n="${i+1}"><g transform="translate(${x} ${y})"><path d="M-13 0L-12 ${t+7}Q-11 ${t} -4 ${t}H4Q11 ${t} 12 ${t+7}L13 0z" fill="${c}"/>${arm?`<path d="M${arm*10} ${t+6}L${arm*21} ${t+12}L${arm*23} ${t-6}" fill="none" stroke="${s}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M${arm*23-4} ${t-18}h8l-2 9h-4z" fill="#ffe2a0"/>`:''}<rect x="-3" y="${t-5}" width="6" height="8" fill="${s}"/><circle cy="${t-12}" r="8.5" fill="${s}"/><path d="M-9 ${t-11}a9 9.500 0 0 1 18 0q-5-5-9-5t-9 5z" fill="${hair[i%4]}"/></g></g>`};
+/* the strings of lights: each hangs between two points, with its bulbs spaced along it */
+const swag=([x0,y0,x1,y1,sag,n])=>{const cx=(x0+x1)/2,cy=(y0+y1)/2+sag*2,at=t=>[(1-t)**2*x0+2*t*(1-t)*cx+t*t*x1,(1-t)**2*y0+2*t*(1-t)*cy+t*t*y1];
+ return{wire:`M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}`,bulbs:Array.from({length:n},(_,i)=>at((i+.5)/n))}};
+const swags=[[158,290,650,6,46,15],[650,6,1012,166,34,10],[1012,166,1606,346,44,16]].map(swag),bulbs=swags.flatMap(s=>s.bulbs);
+const band='<g data-x="live music"><g transform="translate(1478 322)"><path d="M-10 0L-6-44H8L12 0H4L1-30L-3 0z" fill="#1d2a30"/><path d="M-9-42Q-10-78 0-80Q12-78 11-42z" fill="#eef6f3"/><circle cy="-91" r="9" fill="#8d5b3f"/><path d="M-9-90a9 9.500 0 0 1 18 0q-5-5-9-5t-9 5z" fill="#1b1412"/><path d="M24-112V-60" stroke="#3a2116" stroke-width="5"/><path d="M24-66c9 0 11 8 9 16-1 5 7 9 8 20 1 13-7 22-17 22S6-17 7-30c1-11 9-15 8-20-2-8 0-16 9-16z" fill="#b5652f"/><path d="M24-112V-14" stroke="#f3d9b0" stroke-width="1.5"/><path d="M8-70L24-92M6-60L28-40" fill="none" stroke="#8d5b3f" stroke-width="5" stroke-linecap="round"/></g></g>';
+const server='<g data-x="catering"><g transform="translate(668 417)"><path d="M-12 0L-11-32Q-10-40-4-40H4Q11-40 12-32L13 0z" fill="#fff"/><path d="M-3-40L0-24L3-40z" fill="#1d2a30"/><circle cy="-50" r="8.500" fill="#c98f68"/><path d="M-9-49a9 9.500 0 0 1 18 0q-5-5-9-5t-9 5z" fill="#3a241a"/><path d="M-10-33L-21-26L-24-44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-42-47h36" stroke="#e8c27a" stroke-width="4" stroke-linecap="round"/><path d="M-36-49a12 11 0 0 1 24 0z" fill="#f4f6f5"/><circle cx="-24" cy="-61" r="2.500" fill="#f4f6f5"/></g></g>';
+$('ship').insertAdjacentHTML('beforeend',`<svg viewBox="0 0 1629 617"><defs><radialGradient id="glow"><stop stop-color="#ffd48a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb868" stop-opacity="0"/></radialGradient></defs>
+<path fill="#ffd08f" opacity=".85" d="M463 346h89v64h-89zM564 348h96v69h-96zM672 352h85l-21 50-64 22zM867 360l425 32 25 15-60 55h-170l-55-30-195-25z"/>
+${rails.map(guest).join('')}${server}${band}<path class="wire" d="${swags.map(s=>s.wire).join('')}"/>${bulbs.map(([x,y],i)=>`<circle class="halo" style="--i:${i}" cx="${x.toFixed()}" cy="${(y+7).toFixed()}" r="34"/><circle class="bulb" style="--i:${i}" cx="${x.toFixed()}" cy="${(y+7).toFixed()}" r="6.500"/>`).join('')}</svg>`);
+const lines=['A small, private setting after the ceremony.','Warm inside, with the lights of the lake outside.','Meet in the salon, then finish with drinks on deck.','Good drinks, a playlist and everyone you like in one place.'];
+const set=()=>{const n=+$('guests').value,kind=$('kind'),name=kind.selectedOptions[0].text,full=$('long').value==='full',hours=full?'8 hours':'4 hours',picks=[...$('quay').querySelectorAll(':checked')].map(b=>b.value);
+ $('heads').textContent=n;$('line').textContent=lines[kind.selectedIndex];
+ $('ship').querySelectorAll('[data-n]').forEach(g=>g.classList.toggle('on',g.dataset.n<=n));
+ $('ship').querySelectorAll('[data-x]').forEach(g=>g.classList.toggle('on',picks.includes(g.dataset.x)));
+ $('ship').classList.toggle('lit',picks.includes('string lights'));
+ $('plan').textContent=`${cap(name)}, for ${n}`;$('hours').textContent=hours;$('extras').textContent=picks.length?cap(list(picks)):'None yet';$('fee').textContent=full?'From $14,000':'From $9,000';
+ request('party',`Party at the dock, ${name} for ${n}, ${hours}${picks.length?`, with ${list(picks)}`:''}.`)};
+$('decks').addEventListener('input',set);addEventListener('pageshow',set);set();
+}
+</script>
 </body>
 </html>

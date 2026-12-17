@@ -13,6 +13,43 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="route.css">
+<link rel="stylesheet" href="experience.css">
+<style>
+/* the table by the window: the courses slide past, and the skyline with them. --p runs from 0 to 1 across the menu */
+.dining{padding-inline:0;padding-block:clamp(56px,6vw,84px) 0;--plate:clamp(260px,min(29vw,46svh),430px)}
+.dining .head{padding-inline:var(--gut);margin-bottom:clamp(28px,3.5vw,48px)}
+.dining .head h2{max-width:24ch;font-size:clamp(34px,4vw,56px)}
+.view{container-type:inline-size;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,16px);height:clamp(220px,36svh,400px);margin-inline:clamp(10px,2vw,28px)}
+.view div{position:relative;overflow:hidden;border-radius:clamp(10px,1.4vw,20px);background:#050b0c}
+.view img{position:absolute;top:0;left:calc(var(--i)*-33.34cqw);width:max(190cqw,125svh);max-width:none;height:100%;object-fit:cover;object-position:50% 40%;transform:translateX(calc((.12 + var(--p,0)*.88)*(100cqw - 100%)));will-change:transform}
+.cloth{position:relative;display:flow-root;margin-top:clamp(18px,2vw,28px);background:radial-gradient(60% 90% at 30% 0,rgba(255,178,107,.3),transparent),linear-gradient(#33241d,#1f1b19 60%,var(--deep));box-shadow:inset 0 1px rgba(255,208,143,.45)}
+.strip{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:calc(var(--plate)*-.42);overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+.strip:focus-visible{outline-offset:-4px}
+.course{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;grid-template-columns:var(--plate) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end;padding:20px var(--gut) 24px}
+.dish{width:var(--plate);aspect-ratio:1;border-radius:50%;overflow:hidden;border:clamp(8px,1vw,14px) solid #f4efe6;box-shadow:0 34px 50px -12px rgba(0,0,0,.7);transform:rotate(calc(var(--o,0)*70deg))}
+.dish img{width:100%;height:100%;object-fit:cover}
+.told h3{font-size:clamp(34px,4.2vw,60px);margin:4px 0 10px}
+.told p{max-width:38ch}
+.told p:first-child,.told .pour{color:#f0c690}
+.told .pour{margin-top:10px}
+.turns{display:flex;flex-wrap:wrap;gap:4px clamp(20px,3vw,40px);align-items:center;padding:8px var(--gut) clamp(48px,6vw,80px)}
+.turns button{min-height:48px;font:400 21px/1.2 Marcellus,serif;background:linear-gradient(var(--coral),var(--coral)) left calc(100% - 8px)/0 2px no-repeat;transition:background-size .4s var(--ease)}
+.turns button[aria-pressed=true]{background-size:100% 2px}
+.turns p{margin-left:auto;color:#d3c6ba;font-size:16px}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);align-items:center}
+.terms img{width:100%;height:auto;border-radius:6px}
+.terms h2{font-size:clamp(32px,3.8vw,52px);margin-bottom:18px}
+@media(max-width:860px){.terms{grid-template-columns:1fr}}
+@media(max-width:700px){
+.dining{--plate:min(66vw,36svh)}
+.view{height:32svh}
+.course{grid-template-columns:1fr;justify-items:center;gap:20px}
+.told{width:100%}
+.turns{justify-content:space-between}.turns p{margin:0}
+}
+</style>
 </head>
 <body>
 
@@ -58,30 +95,38 @@
 </dialog>
 
 <main>
-<section class="opening"><img src="assets/dinner-plate.webp" alt="A salad with mushrooms and balsamic, plated on white china" width="1800" height="1012" style="object-position:50% 45%" fetchpriority="high"><h1>Dinner extravaganza</h1><p>A chef, several courses and a city lit up outside.</p></section>
-<section class="intro">
- <div><p class="big">One table, one menu, and nobody waiting for your seats.</p>
- <p>An award-winning chef cooks in the galley and serves a menu written for your evening, with fresh local seafood. Wines are matched to each course.</p>
- <p>Outside, the Space Needle and the skyline go slowly by. Keep the galley open to talk to the chef, or close it for a private dinner.</p>
- <a class="btn" href="index.html?dest=seattle&amp;occ=food#contact">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div>
- <dl><div><dt>Time</dt><dd>Half a day</dd></div><div><dt>Guests</dt><dd>Up to 6</dd></div><div><dt>Leaves from</dt><dd>Lake Union, Seattle</dd></div><div><dt>Good for</dt><dd>Anniversaries, proposals, client dinners</dd></div></dl>
+<section class="opening long"><img src="assets/dinner-plate.webp" alt="A salad with mushrooms and balsamic, plated on white china" width="1800" height="1012" style="object-position:50% 45%" fetchpriority="high"><h1>Dinner extravaganza</h1><p>A chef, several courses and a city lit up outside.</p><a class="btn" href="#courses">See the menu <svg class="icon"><use href="#i-go"/></svg></a>
+<dl><div><dt>Time</dt><dd>4 hours</dd></div><div><dt>Guests</dt><dd>Up to 6</dd></div><div><dt>The whole yacht</dt><dd>From $9,000</dd></div><div><dt>Good for</dt><dd>Anniversaries, proposals, clients</dd></div></dl></section>
+<section class="dining" id="courses">
+ <div class="head"><h2>One table, one menu, and nobody waiting for your seats</h2><p class="lede">An award-winning chef writes it for your evening. Here is a taste.</p></div>
+ <div class="view" id="view" aria-hidden="true"><div><img src="assets/skyline-night.webp" alt="" width="1800" height="631" loading="lazy" style="--i:0"></div><div><img src="assets/skyline-night.webp" alt="" width="1800" height="631" loading="lazy" style="--i:1"></div><div><img src="assets/skyline-night.webp" alt="" width="1800" height="631" loading="lazy" style="--i:2"></div></div>
+ <div class="cloth"><div class="strip" id="strip" tabindex="0" role="group" aria-label="The courses">
+<article class="course"><div class="dish"><img src="assets/dinner-plate.webp" alt="" width="1100" height="618" loading="lazy" style="object-position:50% 45%;scale:1.12"></div><div class="told"><p>To start</p><h3>Mushroom salad</h3><p>Shaved mushrooms, soft leaves and a sweet, dark balsamic.</p><p class="pour">With a crisp white</p></div></article>
+<article class="course"><div class="dish"><img src="assets/fresh-pasta.webp" alt="" width="1100" height="618" loading="lazy" style="object-position:48% 50%;scale:1.15"></div><div class="told"><p>The main</p><h3>Fresh pasta</h3><p>Rolled and cut in the galley, with local seafood bought for your evening.</p><p class="pour">With a fuller white, or a light red</p></div></article>
+<article class="course"><div class="dish"><img src="assets/brunch-dessert.webp" alt="" width="1100" height="618" loading="lazy" style="object-position:22% 50%;scale:1.05"></div><div class="told"><p>To finish</p><h3>Chocolate cake</h3><p>Whipped cream, one good strawberry, and the skyline at its brightest.</p><p class="pour">With a small glass of something sweet</p></div></article>
+</div>
+ <div class="turns" id="turns"><button>To start</button><button>The main</button><button>To finish</button><p>A sample. We agree yours with you before the day.</p></div></div>
 </section>
-<section class="shots n3" aria-label="Photos">
-<figure><img src="assets/skyline-night.webp" alt="Seattle’s skyline at night across the water" width="1800" height="631" loading="lazy"><figcaption>Your view between courses</figcaption></figure>
-<figure><img src="assets/fresh-pasta.webp" alt="Fresh pasta on a floured board" width="1100" height="618" loading="lazy"><figcaption>Fresh pasta</figcaption></figure>
-<figure><img src="assets/galley.webp" alt="Voyager’s galley with marble floor and a breakfast table" width="1100" height="733" loading="lazy"><figcaption>The galley, open or closed</figcaption></figure>
+<section class="terms" id="terms">
+ <img src="assets/galley.webp" alt="Voyager’s galley with marble floor and a breakfast table" width="1100" height="733" loading="lazy">
+ <div><h2>Set the evening</h2><p class="say" id="say">Lay the table <select id="where" aria-label="Where to eat"><option>in the salon</option><option>on deck</option></select>, keep the galley <select id="galley" aria-label="Galley open or closed"><option value="open">open, to meet the chef</option><option value="closed">closed, just for us</option></select> and pour <select id="pour" aria-label="What to drink"><option>wine with each course</option><option>mocktails</option><option>some of both</option></select> for <select id="seats" aria-label="Guests"><option>two</option><option>three</option><option>four</option><option>five</option><option>six</option></select>.</p></div>
 </section>
-<section class="rows"><h2>How the evening works</h2><dl>
-<div><dt>The menu</dt><dd>Several courses, agreed with you before the day.</dd></div>
-<div><dt>The wine</dt><dd>Matched to each course, with spirits and mocktails too.</dd></div>
-<div><dt>The table</dt><dd>Set in the salon, or on deck on a warm night.</dd></div>
-</dl></section>
+<section class="invite yours" id="yours">
+ <div><h2>Your dinner</h2><div class="act"><a class="btn" id="book" href="index.html?dest=seattle&amp;occ=food#contact">Request this dinner <svg class="icon"><use href="#i-go"/></svg></a><a href="#terms">Change the evening</a></div></div>
+ <div><dl>
+  <div><dt>The table</dt><dd id="laid">In the salon, for two</dd></div>
+  <div><dt>The galley</dt><dd id="kitchen">Open, to meet the chef</dd></div>
+  <div><dt>To drink</dt><dd id="drinks">Wine with each course</dd></div>
+  <div><dt>The menu</dt><dd>Written with you</dd></div>
+  <div><dt>Charter fee, 4 hours</dt><dd>From $9,000</dd></div>
+ </dl><p>Food, drink, fuel and a tip for the crew are on top. <a href="pricing.html">See what a charter costs</a></p></div>
+</section>
+
 <section class="near"><h2>You might also like</h2><ul>
 <li><a href="sunset-cruise.html"><img src="assets/bridge-sunset.webp" alt="" width="1100" height="618" loading="lazy"><h3>Sunset cruise</h3><p>Out through the Montlake Cut, home as the skyline turns gold.</p></a></li>
 <li><a href="champagne-brunch.html"><img src="assets/galley.webp" alt="" width="1100" height="733" loading="lazy"><h3>Champagne brunch</h3><p>Pastries, omelets to order and the whole lake to yourselves.</p></a></li>
 <li><a href="weddings-engagements.html"><img src="assets/couple-sunset.webp" alt="" width="1100" height="618" loading="lazy"><h3>Weddings and engagements</h3><p>Ask the question, say the vows, or sail away afterwards.</p></a></li>
 </ul></section>
-<section class="invite"><h2>What are we celebrating?</h2><a class="btn" href="index.html?dest=seattle&amp;occ=food#contact">Plan your voyage <svg class="icon"><use href="#i-go"/></svg></a></section>
 </main>
 
 <footer>
@@ -102,5 +147,28 @@
 </footer>
 
 <script src="site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const list=a=>new Intl.ListFormat('en-US').format(a),cap=t=>t[0].toUpperCase()+t.slice(1);
+/* the closing button opens the reservation form with these choices written in */
+const request=(occ,trip)=>$('book').href='index.html?'+new URLSearchParams({dest:'seattle',occ,trip})+'#contact';
+const strip=$('strip'),courses=[...strip.children],turns=[...$('turns').querySelectorAll('button')],calm=matchMedia('(prefers-reduced-motion:reduce)');
+/* the strip's scroll position moves everything: which course, how far each plate has turned, where the city is */
+const slide=()=>{const at=strip.scrollLeft/strip.clientWidth;
+ $('view').style.setProperty('--p',calm.matches?.5:at/(courses.length-1));
+ courses.forEach((c,i)=>c.style.setProperty('--o',calm.matches?0:Math.min(1,Math.max(-1,i-at))));
+ turns.forEach((t,i)=>t.setAttribute('aria-pressed',i===Math.round(at)))};
+const turn=i=>strip.scrollTo({left:i*strip.clientWidth,behavior:calm.matches?'instant':'smooth'});
+strip.addEventListener('scroll',slide,{passive:true});addEventListener('resize',slide);slide();
+turns.forEach((t,i)=>t.addEventListener('click',()=>turn(i)));
+strip.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();turn(Math.min(courses.length-1,Math.max(0,Math.round(strip.scrollLeft/strip.clientWidth)+d)))}});
+
+const set=()=>{const word=id=>$(id).selectedOptions[0].text,table=`${word('where')}, for ${word('seats')}`;
+ $('laid').textContent=cap(table);$('kitchen').textContent=cap(word('galley'));$('drinks').textContent=cap(word('pour'));
+ request('food',`Dinner extravaganza, 4 hours, ${table}. Galley ${$('galley').value}, ${word('pour')}.`)};
+$('say').addEventListener('input',set);addEventListener('pageshow',set);set();
+}
+</script>
 </body>
 </html>

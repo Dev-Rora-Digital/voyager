@@ -13,6 +13,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="route.css">
+<link rel="stylesheet" href="experience.css">
+<style>
+/* the tide comes in on the breath in and goes out on the breath out */
+.tide{--ring:var(--ink);display:grid;place-items:center;align-content:center;gap:30px;min-height:100svh;text-align:center;overflow:hidden;isolation:isolate;color:var(--ink);background:linear-gradient(#f3f8f6,#cfe3de)}
+.tide h2{font-size:clamp(40px,7vw,104px);max-width:13ch;min-height:2.12em;display:grid;align-content:center}
+.tide .btn{background:var(--ink);color:var(--foam)}
+.tide p{max-width:44ch;min-height:3.2em}
+@media(hover:hover){.tide .btn:hover{background:#17454a}}
+.tide i{position:absolute;z-index:-1;left:0;right:0;top:66%;height:150%;background:#2b6a6a;opacity:.2;--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath d='M0 30c130-40 270-40 400 0s270 40 400 0v970H0z'/%3E%3C/svg%3E") 0 0/800px 100% repeat-x;-webkit-mask:var(--wave);mask:var(--wave);animation:swell 22s linear infinite}
+.tide i:nth-of-type(2){top:72%;animation-duration:31s;animation-direction:reverse}
+.tide i:nth-of-type(3){top:80%;animation-duration:26s}
+@keyframes swell{to{-webkit-mask-position:800px 0;mask-position:800px 0}}
+
+.treat{--tick:var(--coral);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);align-items:center}
+.treat>img{width:100%;height:auto;aspect-ratio:5/4;max-height:80svh;object-fit:cover;object-position:78% 50%;border-radius:6px}
+.treat h2{font-size:clamp(34px,4.4vw,60px)}
+.treat h2+p{color:#c6dad6;margin:16px 0 28px;max-width:46ch}
+.treat .say{margin-top:12px;padding-top:20px;border-top:1px solid #3d5a5c}
+.places h2{font-size:clamp(34px,4.4vw,60px)}
+.places ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.places h3{font-size:clamp(23px,2vw,28px)}
+@media(max-width:860px){.treat{grid-template-columns:1fr}.treat>img{aspect-ratio:3/2}}
+@media(max-width:700px){.places ul{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -58,29 +83,42 @@
 </dialog>
 
 <main>
-<section class="opening"><img src="assets/bow-morning.webp" alt="A guest resting on the bow sun pad, looking at the mountains" width="1800" height="1200" style="object-position:50% 60%" fetchpriority="high"><h1>Spa on the seas</h1><p>Massages, facials and nowhere you need to be.</p></section>
-<section class="intro">
- <div><p class="big">The quiet is part of the treatment.</p>
- <p>The therapists come to you. While one of you has a massage, the others can nap on the sun pad, swim, or sit in the beach club with a coffee.</p>
- <p>Stay out for a few hours or make a whole day of it. Lunch can be as light or as long as you like.</p>
- <a class="btn" href="index.html?dest=seattle&amp;occ=well#contact">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div>
- <dl><div><dt>Time</dt><dd>Half a day or a full day</dd></div><div><dt>Guests</dt><dd>Up to 12</dd></div><div><dt>Leaves from</dt><dd>Lake Union, Seattle</dd></div><div><dt>Good for</dt><dd>Couples, close friends, birthdays, bridal showers</dd></div></dl>
+<section class="opening"><img src="assets/bow-morning.webp" alt="A guest resting on the bow sun pad, looking at the mountains" width="1800" height="1200" style="object-position:50% 60%" fetchpriority="high"><h1>Spa on the seas</h1><p>Massages, facials and nowhere you need to be.</p><a class="btn" href="#tide">Slow down <svg class="icon"><use href="#i-go"/></svg></a>
+<dl><div><dt>Time</dt><dd>4 or 8 hours</dd></div><div><dt>Guests</dt><dd>Up to 12</dd></div><div><dt>The whole yacht</dt><dd>From $9,000</dd></div><div><dt>Good for</dt><dd>Couples, friends, showers</dd></div></dl></section>
+<section class="tide" id="tide"><i></i><i></i><i></i>
+ <h2 id="breath" aria-live="polite">The quiet is part of the treatment</h2>
+ <button class="btn" id="slow">Take three slow breaths</button>
+ <p id="how">Half a minute. Breathe in as the water rises, and out as it falls.</p>
 </section>
-<section class="shots n2" aria-label="Photos">
-<figure><img src="assets/spa-massage.webp" alt="A guest having a back massage outdoors" width="1100" height="471" loading="lazy"><figcaption>Massage in the open air</figcaption></figure>
-<figure><img src="assets/stateroom-vip.webp" alt="Voyager’s full-width VIP stateroom" width="1100" height="733" loading="lazy"><figcaption>A quiet cabin for afterwards</figcaption></figure>
+<section class="treat" id="treatments">
+ <img src="assets/spa-massage.webp" alt="A guest having a back massage outdoors" width="1100" height="471" loading="lazy">
+ <div><h2>Choose your treatments</h2><p>The therapists come to you, and set up wherever on board is quietest.</p>
+ <div id="picks"><label class="add line"><input type="checkbox" value="couples massage" checked><span>Couples massage<small>Side by side, with the sound of the water</small></span></label>
+<label class="add line"><input type="checkbox" value="facials"><span>Facials<small>Adjusted to your skin by the therapist</small></span></label>
+<label class="add line"><input type="checkbox" value="body treatments"><span>Body treatments<small>Scrubs and wraps, from head to toe</small></span></label>
+</div>
+ <p class="say">We have <select id="long" aria-label="How long you have"><option value="half">half a day</option><option value="full">a full day</option></select>.</p></div>
 </section>
-<section class="rows"><h2>Choose your treatments</h2><dl>
-<div><dt>Couples massage</dt><dd>Side by side, with the sound of the water.</dd></div>
-<div><dt>Facials</dt><dd>Adjusted to your skin by the therapist.</dd></div>
-<div><dt>Body treatments</dt><dd>Scrubs and wraps, from head to toe.</dd></div>
-</dl></section>
+<section class="places"><h2>Meanwhile, the rest of you</h2><ul>
+<li><img src="assets/sunpad.jpg" alt="Shaded sun pad on the foredeck" width="1300" height="866" loading="lazy"><h3>Nap on the sun pad</h3><p>Shade overhead, the bow in front and nobody walking past.</p></li>
+<li><img src="assets/water-toys.webp" alt="Guests on paddleboards and a float beside the yacht" width="1100" height="618" loading="lazy"><h3>Swim, or just float</h3><p>Off the beach club, with a coffee waiting when you climb out.</p></li>
+<li><img src="assets/stateroom-vip.webp" alt="Voyager’s full-width VIP stateroom" width="1100" height="733" loading="lazy"><h3>Close the cabin door</h3><p>A quiet room for afterwards, with windows on both sides.</p></li>
+</ul></section>
+<section class="invite yours" id="yours">
+ <div><h2>Your slow day</h2><div class="act"><a class="btn" id="book" href="index.html?dest=seattle&amp;occ=well#contact">Request this day <svg class="icon"><use href="#i-go"/></svg></a><a href="#treatments">Change the treatments</a></div></div>
+ <div><dl>
+  <div><dt>Treatments</dt><dd id="chosen">Couples massage</dd></div>
+  <div><dt>Time on board</dt><dd id="hours">4 hours</dd></div>
+  <div><dt>Lunch</dt><dd>As light or as long as you like</dd></div>
+  <div><dt>Charter fee</dt><dd id="fee">From $9,000</dd></div>
+ </dl><p>Therapists, food, fuel and a tip for the crew are on top. <a href="pricing.html">See what a charter costs</a></p></div>
+</section>
+
 <section class="near"><h2>You might also like</h2><ul>
 <li><a href="champagne-brunch.html"><img src="assets/galley.webp" alt="" width="1100" height="733" loading="lazy"><h3>Champagne brunch</h3><p>Pastries, omelets to order and the whole lake to yourselves.</p></a></li>
 <li><a href="sunset-cruise.html"><img src="assets/bridge-sunset.webp" alt="" width="1100" height="618" loading="lazy"><h3>Sunset cruise</h3><p>Out through the Montlake Cut, home as the skyline turns gold.</p></a></li>
 <li><a href="san-juans-to-alaska.html"><img src="assets/chatterbox-falls.webp" alt="" width="1100" height="618" loading="lazy"><h3>The San Juans to Alaska</h3><p>A long weekend, or a few weeks north to the ice.</p></a></li>
 </ul></section>
-<section class="invite"><h2>Ready for a slow day?</h2><a class="btn" href="index.html?dest=seattle&amp;occ=well#contact">Plan your voyage <svg class="icon"><use href="#i-go"/></svg></a></section>
 </main>
 
 <footer>
@@ -101,5 +139,30 @@
 </footer>
 
 <script src="site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const list=a=>new Intl.ListFormat('en-US').format(a),cap=t=>t[0].toUpperCase()+t.slice(1);
+/* the closing button opens the reservation form with these choices written in */
+const request=(occ,trip)=>$('book').href='index.html?'+new URLSearchParams({dest:'seattle',occ,trip})+'#contact';
+/* three breaths, four seconds in and six out. The words keep time even where motion is turned off */
+const words=$('breath'),btn=$('slow'),how=$('how'),quiet=[words.textContent,btn.textContent,how.textContent],water=[...document.querySelectorAll('.tide i')];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let timers=[],tides=[];
+const rest=(say,label,line)=>{timers.forEach(clearTimeout);timers=[];tides.forEach(t=>t.cancel());tides=[];words.textContent=say;btn.textContent=label;how.textContent=line};
+btn.addEventListener('click',()=>{
+ if(timers.length)return rest(...quiet);
+ btn.textContent='Stop';how.textContent='';
+ for(let n=0;n<3;n++)timers.push(setTimeout(()=>words.textContent='Breathe in',n*1e4),setTimeout(()=>words.textContent='and out',n*1e4+4000));
+ timers.push(setTimeout(()=>rest('That is the pace of the whole day','Breathe again','Now decide who goes first.'),3e4));
+ const ease='cubic-bezier(.45,0,.4,1)';
+ if(!still)tides=water.map((w,i)=>w.animate([{translate:'0 0',easing:ease},{translate:`0 ${i*4-52}svh`,offset:.4,easing:ease},{translate:'0 0'}],{duration:1e4,iterations:3}))});
+
+const set=()=>{const picks=[...$('picks').querySelectorAll(':checked')].map(b=>b.value),full=$('long').value==='full',hours=full?'8 hours':'4 hours';
+ $('chosen').textContent=picks.length?cap(list(picks)):'None yet';$('hours').textContent=hours;$('fee').textContent=full?'From $14,000':'From $9,000';
+ request('well',`Spa on the seas, ${hours}${picks.length?`, with ${list(picks)}`:''}.`)};
+$('treatments').addEventListener('input',set);addEventListener('pageshow',set);set();
+}
+</script>
 </body>
 </html>

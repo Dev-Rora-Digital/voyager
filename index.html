@@ -426,7 +426,7 @@ const asked=new URLSearchParams(location.search);
 /* the sunset page sends a date; the field ignores anything that is not one */
 if(asked.get('date'))$('dt').value=asked.get('date');
 /* it also sends the evening, and the pricing page the trip and season, as words for the message */
-const note=$('f').elements.message;if(asked.get('trip')&&!note.value)note.value=`Trip: ${asked.get('trip').slice(0,200)}`;
+const note=$('f').elements.message;if(asked.get('trip')&&!note.value)note.value=`Trip: ${asked.get('trip').slice(0,400)}`;
 
 /* swap a photo and its words, with the new photo decoded first so nothing flashes */
 const tell=(box,d)=>{box.querySelector('img').alt=d.alt;box.querySelector('p').textContent=d.p};

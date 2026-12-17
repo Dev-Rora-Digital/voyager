@@ -1,0 +1,28 @@
+/* shared by the six pages under "An evening or a day", after page.css and route.css: the opening's shade, the add buttons, the closing summary */
+:root{--ink:#0c2427}
+/* the title crosses a white hull, so the shade is deepest there */
+.opening::after{background:radial-gradient(75% 45% at 28% 62%,rgba(12,36,39,.62),transparent),linear-gradient(rgba(12,36,39,.6),rgba(12,36,39,.05) 26%,rgba(12,36,39,.5) 50%,rgba(12,36,39,.82) 74%,var(--deep))}
+.opening .btn{margin-top:6px}
+
+/* a choice to add: a checkbox drawn as a plus that turns into a tick. .line is the plain row, for long lists */
+.add{display:inline-grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;margin-top:24px;padding:12px 24px 12px 14px;border:1.5px solid currentColor;border-radius:34px;cursor:pointer;font-weight:700;line-height:1.35;transition:background .25s,color .25s,border-color .25s}
+.add small{display:block;font-size:15px;font-weight:500}
+.add input{appearance:none;-webkit-appearance:none;width:30px;height:30px;margin:0;border-radius:50%;cursor:pointer;color:inherit;background:currentColor;-webkit-mask:var(--mark) center/22px no-repeat;mask:var(--mark) center/24px no-repeat;outline:0;
+ --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M4 12h16'/%3E%3C/svg%3E")}
+.add input:checked{--mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l5 5L20 6'/%3E%3C/svg%3E")}
+.add:has(:checked){background:var(--ink);border-color:var(--ink);color:var(--foam)}
+.add:has(:focus-visible){outline:3px solid var(--ring);outline-offset:4px}
+.add.line{display:grid;margin:0;padding:14px 0;border:0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:0}
+.add.line:has(:checked){background:none;color:inherit}
+.add.line input:checked{background:var(--tick,#c4451d)}
+
+/* what they have chosen, ready to send */
+.yours{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:36px clamp(36px,6vw,96px);align-items:start}
+.yours h2{max-width:12ch}
+.yours .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:clamp(24px,3vw,40px)}
+.yours .act a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.yours dl div{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-top:1px solid rgba(12,36,39,.4)}
+.yours dd{font-weight:700;text-align:right}
+.yours dl+p{font-size:16px;padding-top:14px;border-top:1px solid rgba(12,36,39,.4)}
+@media(max-width:860px){.yours{grid-template-columns:1fr}}
+@media(max-width:700px){.opening dl{display:grid;grid-template-columns:1fr 1fr}}
