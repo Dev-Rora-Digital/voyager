@@ -1,4 +1,4 @@
-/* shared by the five destination pages, after page.css; route.js lights the chart */
+/* shared by the five destination pages, after page.css; route.js lights the chart. sunset-cruise.html uses its opening */
 /* opening: the name runs the width of the photo, with the facts under it */
 .opening{min-height:min(100svh,1000px);gap:clamp(14px,1.6vw,22px)}
 .opening::after{background:linear-gradient(rgba(12,36,39,.6),rgba(12,36,39,.05) 26%,rgba(12,36,39,.5) 50%,rgba(12,36,39,.82) 74%,var(--deep))}

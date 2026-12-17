@@ -1,3 +1,15 @@
+/* the sun over Lake Union (47.63 N, 122.34 W) on one day, given as midnight UTC of that date: NOAA's short solar equations.
+   Hours are Seattle clock time. half(d) is the time from noon until the sun stands d degrees high; ahead is 1 in daylight saving time */
+const seattleHour=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',hourCycle:'h23'});
+const sunOn=day=>{const rad=Math.PI/180,lat=47.63*rad,offset=seattleHour.format(day+20*36e5)-20;
+ const g=2*Math.PI/365*((day-Date.UTC(new Date(day).getUTCFullYear(),0,1))/864e5);
+ const tilt=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+ const noon=(720+4*122.34-229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)))/60+offset;
+ return{noon,ahead:offset+8,
+  height:h=>Math.asin(Math.sin(lat)*Math.sin(tilt)+Math.cos(lat)*Math.cos(tilt)*Math.cos((h-noon)*15*rad))/rad,
+  half:d=>Math.acos(Math.max(-1,Math.sin(d*rad)/(Math.cos(lat)*Math.cos(tilt))-Math.tan(lat)*Math.tan(tilt)))/rad/15}};
+const clock=h=>{const m=Math.round(h*60)%1440,k=Math.floor(m/60);return `${k%12||12}:${String(m%60).padStart(2,'0')} ${k<12?'am':'pm'}`};
+
 /* shared by every page: solid header on scroll, mega menu, full-screen menu */
 {
 const top=document.getElementById('top'),menu=document.getElementById('menu');
@@ -89,15 +101,8 @@ if(foot){
  /* the time on the wall in Seattle, wherever the visitor is */
  const wall=zone=>new Date(new Date().toLocaleString('en-US',{timeZone:zone}));
  const now=()=>{const d=wall('America/Los_Angeles');return d.getHours()+d.getMinutes()/60};
- /* NOAA's short solar equations, for 47.63 N, 122.34 W */
- const here=wall('America/Los_Angeles'),offset=Math.round((here-wall('UTC'))/36e5),rad=Math.PI/180,lat=47.63*rad;
- const g=2*Math.PI/365*((Date.UTC(here.getFullYear(),here.getMonth(),here.getDate())-Date.UTC(here.getFullYear(),0,1))/864e5);
- const tilt=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
- const noon=(720+4*122.34-229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)))/60+offset;
- const height=h=>Math.asin(Math.sin(lat)*Math.sin(tilt)+Math.cos(lat)*Math.cos(tilt)*Math.cos((h-noon)*15*rad))/rad;
- const half=Math.acos(Math.sin(-.833*rad)/(Math.cos(lat)*Math.cos(tilt))-Math.tan(lat)*Math.tan(tilt))/rad/15;
+ const here=wall('America/Los_Angeles'),{noon,height,half:until}=sunOn(Date.UTC(here.getFullYear(),here.getMonth(),here.getDate())),half=until(-.833);
  const sunrise=noon-half,sunset=noon+half;
- const clock=h=>{const m=Math.round(h*60)%1440,k=Math.floor(m/60);return `${k%12||12}:${String(m%60).padStart(2,'0')} ${k<12?'am':'pm'}`};
  /* a winter sun stays low, so small heights are stretched to keep it clear of the skyline */
  const lift=d=>Math.sign(d)*(Math.abs(d)/70)**.6;
  /* until this hour, this is the one to suggest */

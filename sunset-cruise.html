@@ -13,12 +13,108 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="route.css">
+<style>
+/* the page is one evening: night at the top of the year chart, daylight at its foot, then the sun goes down as you scroll */
+:root{--day:#ffe3bd;--gold:#ffc08f;--ink:#0c2427}
+time,.say b{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+/* the title crosses a white hull, so the shade is deepest there */
+.opening::after{background:radial-gradient(75% 45% at 28% 62%,rgba(12,36,39,.62),transparent),linear-gradient(rgba(12,36,39,.6),rgba(12,36,39,.05) 26%,rgba(12,36,39,.5) 50%,rgba(12,36,39,.82) 74%,var(--deep))}
+.opening .btn{margin-top:6px}
+
+/* a year of sunsets. --x is the chosen day, --set, --on and --off are sunset, boarding and return, all 0 to 1, set by the script */
+.year{--tw:64px;padding:clamp(64px,7vw,96px) 0 0}
+.year .head{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px clamp(32px,5vw,80px);align-items:end;margin-bottom:0;padding-inline:var(--gut)}
+.year h2{max-width:19ch;font-size:clamp(34px,4vw,56px)}
+.year .say b{font-weight:400;color:var(--coral)}
+.year .lede{margin-top:10px}
+.field{--at:calc(var(--tw)/2 + var(--x)*(100% - var(--tw)));position:relative;height:clamp(400px,58svh,640px);overflow:hidden}
+.field svg{position:absolute;left:calc(var(--tw)/2);width:calc(100% - var(--tw));height:100%;max-width:none;overflow:visible}
+.field .span{position:absolute;left:var(--at);top:calc((1 - var(--off))*100%);bottom:calc(var(--on)*100%);width:2px;margin-left:-1px;background:linear-gradient(var(--foam),var(--ink) 70%)}
+.field .span::before,.field .span::after{content:"";position:absolute;left:-4px;width:10px;height:10px;border-radius:50%}
+.field .span::before{top:-5px;background:var(--foam)}.field .span::after{bottom:-5px;background:var(--ink)}
+.field .span b,.field .span span{position:absolute;left:12px;white-space:nowrap;font-size:16px;line-height:20px;font-weight:500}
+.field .span :is(b,span){padding:3px 10px;border-radius:999px}
+.field .span b{top:-13px;background:rgba(12,36,39,.62)}.field .span span{bottom:-13px;color:var(--ink);background:rgba(255,227,189,.86)}
+.field.flip .span :is(b,span){left:auto;right:12px}
+.field .disc{position:absolute;left:var(--at);top:calc((1 - var(--set))*100%);width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff3dc;box-shadow:0 0 0 7px rgba(255,243,220,.28),0 0 70px 26px rgba(255,214,160,.55);transition:box-shadow .3s}
+.field .disc .icon{position:absolute;inset:16px 14px;width:30px;height:26px;color:var(--ink)}
+.field input{appearance:none;-webkit-appearance:none;position:absolute;z-index:3;inset:0;width:100%;height:100%;margin:0;background:none;outline:0;cursor:grab;touch-action:pan-y}
+.field input:active{cursor:grabbing}
+.field input:is(:hover,:active)~.disc{box-shadow:0 0 0 12px rgba(255,243,220,.32),0 0 80px 32px rgba(255,214,160,.6)}
+.field input:focus-visible~.disc{outline:3px solid var(--ink);outline-offset:3px}
+.field input::-webkit-slider-runnable-track{height:100%}
+.field input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--tw);height:100%;background:none;border:0}
+.field input::-moz-range-thumb{width:var(--tw);height:100%;background:none;border:0;opacity:0}
+.months span{position:absolute;bottom:14px;left:calc(var(--tw)/2 + var(--m)*(100% - var(--tw)));font-size:15px;line-height:1.3;font-weight:600;color:var(--ink);transform:translateX(-50%)}
+
+/* the evening. One sun keeps pace with the page, and the water rises over it */
+.evening{--ring:var(--ink);--orb:clamp(150px,23vw,330px);padding:0;overflow-x:clip}
+.light{position:relative;color:var(--ink);padding:clamp(64px,9vw,128px) var(--gut) 0;background:linear-gradient(var(--day),var(--gold) 48%,#ff8a65 84%,#f3734f)}
+.light>:not(.track){position:relative;z-index:1}
+.light .head{margin-bottom:clamp(48px,7vw,96px)}
+.light .head h2{max-width:14ch}
+.light .head p{max-width:46ch;font-size:clamp(17px,1.5vw,19px)}
+.track{position:absolute;inset:clamp(300px,50svh,520px) 0 calc(var(--orb)*-1.1)}
+.track i{position:sticky;top:calc(52svh - var(--orb)/2);display:block;width:var(--orb);height:var(--orb);margin-inline:auto;border-radius:50%;background:#fff3dc;box-shadow:0 0 120px 40px rgba(255,243,220,.5)}
+.moment{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,5vw,80px);align-items:center;margin-bottom:clamp(88px,13vw,200px)}
+.moment:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.moment:nth-of-type(even) img{order:1}
+.moment img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.moment h3 time{display:block;white-space:normal;font-size:clamp(50px,6.4vw,96px);letter-spacing:-.02em;margin-bottom:8px}
+.moment p{max-width:38ch;margin-top:14px}
+.add{display:inline-grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;margin-top:24px;padding:12px 24px 12px 14px;border:1.5px solid currentColor;border-radius:34px;cursor:pointer;font-weight:700;line-height:1.35;transition:background .25s,color .25s,border-color .25s}
+.add small{display:block;font-size:15px;font-weight:500}
+.add input{appearance:none;-webkit-appearance:none;width:30px;height:30px;margin:0;border-radius:50%;cursor:pointer;color:inherit;background:currentColor;-webkit-mask:var(--mark) center/22px no-repeat;mask:var(--mark) center/24px no-repeat;outline:0;
+ --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M4 12h16'/%3E%3C/svg%3E")}
+.add input:checked{--mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l5 5L20 6'/%3E%3C/svg%3E")}
+.add:has(:checked){background:var(--ink);border-color:var(--ink);color:var(--foam)}
+.add:has(:focus-visible){outline:3px solid var(--ring);outline-offset:4px}
+
+.dusk{text-align:center;height:clamp(560px,104svh,1000px)}
+.dusk h3 time{display:block;font-size:clamp(84px,19vw,290px);line-height:1;letter-spacing:-.035em;margin-bottom:.1em}
+.dusk h3{font-size:clamp(28px,3.4vw,48px)}
+.dusk img{position:absolute;bottom:-10px;left:50%;width:clamp(230px,34vw,520px);height:auto;filter:brightness(.2) sepia(.5);animation:moored 7s ease-in-out infinite alternate}
+
+.dark{--ring:var(--coral);position:relative;z-index:2;background:linear-gradient(#b3574a,#54474f 170px,#173c42 420px,var(--deep) 760px)}
+.dark::before{content:"";position:absolute;inset:auto 0 calc(100% - 1px);height:10px;background:#b3574a;-webkit-mask:var(--wave);mask:var(--wave);--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14' preserveAspectRatio='none'%3E%3Cpath d='M0 8c20-8 40-8 80 0s60 8 80 0v6H0z'/%3E%3C/svg%3E") 0 0/160px 10px repeat-x;animation:lap 9s linear infinite}
+.dark::after{content:"";position:absolute;inset:14px 0 auto;height:300px;width:calc(var(--orb)*1.5);margin-inline:auto;background:repeating-linear-gradient(#ffd3a3 0 3px,transparent 3px 15px);-webkit-mask:radial-gradient(50% 100% at 50% 0,#000,transparent);mask:radial-gradient(50% 100% at 50% 0,#000,transparent);opacity:.75;animation:glint 5s ease-in-out infinite alternate}
+@keyframes glint{from{transform:scaleX(.82)}to{transform:scaleX(1.12)}}
+.dark>.last{position:relative;z-index:1;max-width:28ch;margin-inline:auto;padding:310px 18px 0;text-align:center;font:400 clamp(26px,3vw,42px)/1.25 Marcellus,serif}
+.city-lights{position:relative;margin-top:clamp(56px,9vw,130px)}
+.city-lights>img{width:100%;height:clamp(300px,42vw,700px);object-fit:cover;object-position:72% 50%;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.city-lights .moment{align-items:end;margin:0;padding:0 var(--gut) var(--pad)}
+/* the windows come on as the photo comes up the screen */
+@supports(animation-timeline:view()){.city-lights>img{animation:lights linear both;animation-timeline:view();animation-range:entry 30% cover 50%}}
+@keyframes lights{from{filter:brightness(.12)}to{filter:none}}
+
+/* what they have chosen, ready to send */
+.yours{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:36px clamp(36px,6vw,96px);align-items:start}
+.yours h2{max-width:12ch}
+.yours .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:clamp(24px,3vw,40px)}
+.yours .act a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.yours dl div{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-top:1px solid rgba(12,36,39,.4)}
+.yours dd{font-weight:700;text-align:right}
+.yours dl+p{font-size:16px;padding-top:14px;border-top:1px solid rgba(12,36,39,.4)}
+
+@media(max-width:860px){.yours,.year .head{grid-template-columns:1fr}}
+@media(max-width:700px){
+.opening dl{display:grid;grid-template-columns:1fr 1fr}
+.year{--tw:56px;padding-top:32px}.year h2{font-size:30px}
+.field{height:clamp(340px,50svh,460px)}
+.city-lights>img{object-position:97% 50%}
+.months span:nth-child(even){display:none}
+.moment,.moment:nth-of-type(even){grid-template-columns:1fr}.moment:nth-of-type(even) img{order:0}
+.dusk{height:86svh}.dusk img{left:34%}
+}
+</style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="i-drag" viewBox="0 0 24 20"><path d="M7 4l-6 6 6 6M17 4l6 6-6 6"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
 </svg>
 
@@ -58,30 +154,60 @@
 </dialog>
 
 <main>
-<section class="opening"><img src="assets/sunset-yacht.webp" alt="Voyager on calm water beneath an orange sky" width="1800" height="1011" style="object-position:50% 60%" fetchpriority="high"><h1>Sunset cruise</h1><p>Out through the Montlake Cut, home as the skyline turns gold.</p></section>
-<section class="intro">
- <div><p class="big">The best light in Seattle lasts about an hour. We time the whole evening around it.</p>
- <p>You leave Lake Union and slip through the Montlake Cut, past Husky Stadium, onto Lake Washington. The shore here is all old trees and waterfront estates.</p>
- <p>Then we turn back. By the time the sun drops you are on Lake Union again, with the city lit up in front of you and a glass in your hand.</p>
- <a class="btn" href="index.html?dest=seattle&amp;occ=scenic#contact">Plan this <svg class="icon"><use href="#i-go"/></svg></a></div>
- <dl><div><dt>Time</dt><dd>Half a day</dd></div><div><dt>Guests</dt><dd>Up to 12</dd></div><div><dt>Leaves from</dt><dd>Lake Union, Seattle</dd></div><div><dt>Good for</dt><dd>Date nights, birthdays, anniversaries</dd></div></dl>
+<section class="opening"><img src="assets/sunset-yacht.webp" alt="Voyager on calm water beneath an orange sky" width="1800" height="1011" style="object-position:50% 60%" fetchpriority="high"><h1>Sunset cruise</h1><p>Out through the Montlake Cut, home as the skyline turns gold.</p><a class="btn" href="#year">Pick your sunset <svg class="icon"><use href="#i-go"/></svg></a>
+<dl><div><dt>Time</dt><dd>4 hours</dd></div><div><dt>Guests</dt><dd>Up to 12</dd></div><div><dt>The whole yacht</dt><dd>From $9,000</dd></div><div id="today" hidden><dt>Sunset today</dt><dd></dd></div></dl></section>
+
+<section class="year" id="year">
+ <div class="head"><h2>The best light lasts about an hour. We time the evening around it.</h2>
+ <div><p class="say">On <input id="date" type="date" aria-label="Date of your cruise"> the sun sets at <b data-t="set"></b>.</p>
+ <p class="lede">Drag the sun to find your evening.</p></div></div>
+ <div class="field" id="field">
+  <svg id="bands" viewBox="0 0 364 1" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="months" id="months" aria-hidden="true"></div>
+  <input id="dial" type="range" min="0" max="364" aria-label="Day of the year">
+  <div class="span" aria-hidden="true"><b>Home <time data-t="off"></time></b><span>Aboard <time data-t="on"></time></span></div>
+  <div class="disc" aria-hidden="true"><svg class="icon"><use href="#i-drag"/></svg></div>
+ </div>
 </section>
-<section class="shots n3" aria-label="Photos">
-<figure><img src="assets/bridge-sunset.webp" alt="Fremont Bridge raised at sunset" width="1100" height="618" loading="lazy"><figcaption>Fremont Bridge, opening up</figcaption></figure>
-<figure><img src="assets/husky-stadium.webp" alt="Husky Stadium in silhouette at sunset" width="1100" height="618" loading="lazy"><figcaption>Husky Stadium from the water</figcaption></figure>
-<figure><img src="assets/skyline-night.webp" alt="Seattle’s skyline at night across the water" width="1800" height="631" loading="lazy"><figcaption>The skyline after dark</figcaption></figure>
+
+<section class="evening" id="evening">
+ <div class="light">
+  <div class="track" aria-hidden="true"><i></i></div>
+  <div class="head"><h2>How the evening goes</h2><p>These are the times for <span data-t="day">your date</span>. <a href="#year">Change the date</a> and they move with the sun.</p></div>
+  <article class="moment"><img src="assets/lake-union.webp" alt="Sailboats on Lake Union, with Mount Rainier behind the city" width="1800" height="1032" loading="lazy">
+   <div><h3><time data-t="on">3 hours before</time> Step aboard</h3><p>Voyager waits on Lake Union. Lines off, then out through the Montlake Cut with the whole yacht to yourselves.</p>
+   <label class="add"><input type="checkbox" value="music"><span>Add your music<small>Your playlist, or something quiet</small></span></label></div></article>
+  <article class="moment"><img src="assets/lake-washington.webp" alt="Voyager cruising past tall evergreens on Lake Washington" width="1800" height="1012" loading="lazy">
+   <div><h3><time data-t="lake">2 hours before</time> Lake Washington</h3><p>The shore here is all old trees and waterfront estates. Take a seat on the upper deck and watch it go by.</p>
+   <label class="add"><input type="checkbox" value="wine and charcuterie"><span>Add wine and charcuterie<small>Chosen for your group, set out on deck</small></span></label></div></article>
+  <article class="moment"><img src="assets/husky-stadium.webp" alt="Husky Stadium in silhouette against a golden sky" width="1100" height="618" loading="lazy">
+   <div><h3><time data-t="gold">1 hour before</time> Golden hour</h3><p>We turn for home. Husky Stadium goes dark against the sky, and the water around you turns gold.</p></div></article>
+  <div class="dusk"><h3><time data-t="set">Sunset</time> The sun goes down</h3><img src="assets/vessel.webp" alt="" width="1629" height="617" loading="lazy"></div>
+ </div>
+ <div class="dark">
+  <p class="last">You are back on Lake Union, a glass in your hand and nothing to do but watch.</p>
+  <div class="city-lights"><img src="assets/skyline-night.webp" alt="Seattle’s skyline and the Space Needle lit up across the water" width="1800" height="631" loading="lazy">
+  <article class="moment"><div><h3><time data-t="dusk">Half an hour after</time> City lights</h3><p>The skyline comes on for a last slow pass. You are back at the dock by <time data-t="off">an hour after sunset</time>.</p></div>
+   <div><label class="add"><input type="checkbox" value="a photo with the Space Needle"><span>Add the photo<small>All of you, with the Space Needle behind</small></span></label></div></article></div>
+ </div>
 </section>
-<section class="rows"><h2>Add to your evening</h2><dl>
-<div><dt>Wine and charcuterie</dt><dd>Chosen for your group and set out on deck.</dd></div>
-<div><dt>Music</dt><dd>Your playlist, or something quiet, on the Sonos system.</dd></div>
-<div><dt>The photo</dt><dd>Tell us if you want one with the Space Needle behind you.</dd></div>
-</dl></section>
+
+<section class="invite yours" id="yours">
+ <div><h2 data-t="day">Your evening</h2><div class="act"><a class="btn" id="book" href="index.html?dest=seattle&amp;occ=scenic#contact">Request this evening <svg class="icon"><use href="#i-go"/></svg></a><a href="#year">Change the date</a></div></div>
+ <div><dl>
+  <div><dt>Step aboard, Lake Union</dt><dd data-t="on">3 hours before sunset</dd></div>
+  <div><dt>Sunset</dt><dd data-t="set">On the water</dd></div>
+  <div><dt>Back at the dock</dt><dd data-t="off">1 hour after sunset</dd></div>
+  <div><dt>Extras</dt><dd id="extras">None yet</dd></div>
+  <div><dt>Charter fee, up to 12 guests</dt><dd data-t="fee">From $9,000</dd></div>
+ </dl><p>Food, drink, fuel and a tip for the crew are on top. <a href="pricing.html">See what a charter costs</a></p></div>
+</section>
+
 <section class="near"><h2>You might also like</h2><ul>
 <li><a href="dinner-extravaganza.html"><img src="assets/fresh-pasta.webp" alt="" width="1100" height="618" loading="lazy"><h3>Dinner extravaganza</h3><p>A chef, several courses and a city lit up outside.</p></a></li>
 <li><a href="champagne-brunch.html"><img src="assets/galley.webp" alt="" width="1100" height="733" loading="lazy"><h3>Champagne brunch</h3><p>Pastries, omelets to order and the whole lake to yourselves.</p></a></li>
 <li><a href="lake-washington-tour.html"><img src="assets/hunts-point.webp" alt="" width="1100" height="669" loading="lazy"><h3>Lake Washington tour</h3><p>Landmark homes, floating bridges and a swim at Andrews Bay.</p></a></li>
 </ul></section>
-<section class="invite"><h2>Who are you bringing?</h2><a class="btn" href="index.html?dest=seattle&amp;occ=scenic#contact">Plan your voyage <svg class="icon"><use href="#i-go"/></svg></a></section>
 </main>
 
 <footer>
@@ -101,6 +227,58 @@
  </div>
 </footer>
 
-<script src="site.js"></script>
+<script src="site.js?v=2"></script><!-- v=2: an older cached copy has no sunOn -->
+<script>
+{
+const $=id=>document.getElementById(id),DAY=864e5;
+/* every day from today in Seattle to a year ahead, so any spot on the chart can be booked */
+const first=Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})),LAST=364;
+const iso=i=>new Date(first+i*DAY).toISOString().slice(0,10);
+const say=(i,how)=>new Date(first+i*DAY).toLocaleDateString('en-US',{timeZone:'UTC',...how});
+const five=h=>Math.round(h*12)/12;
+/* the 4 hours run from 3 before sunset to 1 after. Golden hour starts with the sun 6 degrees up, city lights at 6 below */
+const evening=i=>{const s=sunOn(first+i*DAY),set=s.noon+s.half(-.833);
+ return{ahead:s.ahead,set,on:five(set-3),lake:five(set-2),gold:five(s.noon+s.half(6)),dusk:five(s.noon+s.half(-6)),off:five(set-3)+4}};
+
+/* the chart: dusk by dusk, 12:20 pm at the foot to half past midnight at the top. Drawn in standard time, so the clocks changing leaves no step in it */
+const up=(h,ahead)=>(h-ahead-12.35)/12.25;
+const curve=deg=>{let d='';for(let i=-44;i<=LAST+44;i+=2){const s=sunOn(first+i*DAY);d+=`L${i} ${(1-up(s.noon+s.half(deg),s.ahead)).toFixed(4)}`}return `M-44 1${d}V1z`};
+$('bands').innerHTML=[[-18,'#21343e'],[-12,'#7d4650'],[-6,'#f0795a'],[-.833,'#ffc08f'],[6,'#ffe3bd']].map(([deg,fill])=>`<path fill="${fill}" d="${curve(deg)}"/>`).join('');
+for(let i=0;i<=LAST;i++)if(iso(i).endsWith('-15'))$('months').insertAdjacentHTML('beforeend',`<span style="--m:${i/LAST}">${say(i,{month:'short'})}</span>`);
+
+const field=$('field'),dial=$('dial'),date=$('date'),extras=[...document.querySelectorAll('.add input')];
+let day=0,run=0;
+const draw=at=>{const i=day=Math.round(at),e=evening(i),put=(k,v)=>field.style.setProperty(k,v);
+ put('--x',at/LAST);for(const k of ['set','on','off'])put('--'+k,up(e[k],e.ahead));
+ field.classList.toggle('flip',at>LAST*.6);
+ dial.value=i;if(date.value!==iso(i))date.value=iso(i);
+ const name=say(i,{weekday:'long',month:'long',day:'numeric'}),summer=/-0[5-9]-/.test(iso(i));
+ const words={day:name,fee:summer?'$10,000':'$9,000'};
+ document.querySelectorAll('[data-t]').forEach(t=>t.textContent=words[t.dataset.t]??clock(e[t.dataset.t]));
+ dial.setAttribute('aria-valuetext',`${name}. Sunset at ${clock(e.set)}`);
+ const more=new Intl.ListFormat('en-US').format(extras.filter(x=>x.checked).map(x=>x.value));
+ $('extras').textContent=more?more[0].toUpperCase()+more.slice(1):'None yet';
+ $('book').href='index.html?'+new URLSearchParams({dest:'seattle',occ:'scenic',date:iso(i),trip:`Sunset cruise, 4 hours, aboard at ${clock(e.on)}${more?`. Please add ${more}`:''}`})+'#contact'};
+const choose=i=>{cancelAnimationFrame(run);run=-1;draw(i)};
+dial.addEventListener('input',()=>choose(+dial.value));
+/* a date half typed is not yet in range, so it waits; leaving the field puts the last good one back */
+date.min=iso(0);date.max=iso(LAST);
+date.addEventListener('input',()=>{const i=(Date.parse(date.value)-first)/DAY;if(i>=0&&i<=LAST)choose(i)});
+date.addEventListener('focus',()=>choose(day));
+date.addEventListener('blur',()=>draw(day));
+extras.forEach(x=>x.addEventListener('change',()=>draw(day)));
+/* coming back to the page, the browser may have kept the extras ticked */
+addEventListener('pageshow',()=>draw(day));
+
+$('today').hidden=false;$('today').lastChild.textContent=clock(evening(0).set);
+/* open on the Saturday with the latest sunset. The first time the chart is seen, the sun climbs there from today */
+const best=Array.from({length:LAST+1},(_,i)=>i).filter(i=>new Date(first+i*DAY).getUTCDay()===6).reduce((a,b)=>evening(b).set>evening(a).set?b:a);
+draw(best);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver((es,o)=>{
+ if(!es.some(e=>e.isIntersecting))return;o.disconnect();if(run)return;
+ const t0=performance.now(),tick=t=>{const k=Math.min(1,Math.max(0,(t-t0)/2400)),ease=k*k*(3-2*k);draw(best*ease);if(k<1)run=requestAnimationFrame(tick)};
+ run=requestAnimationFrame(tick)},{threshold:.45}).observe(field);
+}
+</script>
 </body>
 </html>
