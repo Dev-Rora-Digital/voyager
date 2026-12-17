@@ -26,9 +26,9 @@
 /* morning light through the salon windows */
 .linen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(112deg,rgba(255,220,165,.2) 0 17%,transparent 17% 21%);mix-blend-mode:multiply;-webkit-mask:linear-gradient(112deg,transparent 12%,#000 30% 62%,transparent 80%);mask:linear-gradient(112deg,transparent 12%,#000 30% 62%,transparent 80%)}
 .setting{position:absolute;left:var(--l);top:var(--t);width:var(--w);aspect-ratio:1;translate:-50% -50%;cursor:pointer;border-radius:50%;border:2px dashed #b5cec8}
-.setting svg{position:absolute;inset:-2px;width:calc(100% + 4px);max-width:none;height:calc(100% + 4px);overflow:visible;opacity:0;transform:scale(1.3) rotate(14deg);filter:drop-shadow(0 26px 22px rgba(12,36,39,.1));transition:opacity .22s,transform .5s var(--ease),filter .5s var(--ease)}
+.setting img{position:absolute;inset:-2px;width:calc(100% + 4px);max-width:none;height:calc(100% + 4px);overflow:visible;opacity:0;transform:scale(1.3) rotate(14deg);filter:drop-shadow(0 26px 22px rgba(12,36,39,.1));transition:opacity .22s,transform .5s var(--ease),filter .5s var(--ease)}
 .setting.on{border-color:transparent}
-.setting.on svg{opacity:1;transform:rotate(var(--r));filter:drop-shadow(0 7px 8px rgba(12,36,39,.24))}
+.setting.on img{opacity:1;transform:rotate(var(--r));filter:drop-shadow(0 7px 8px rgba(12,36,39,.24))}
 .carte p{font:400 26px/1.2 Marcellus,serif;margin:0 0 10px}
 .carte div+p{margin-top:32px}
 .diet{display:grid;gap:4px;margin-top:32px;font-weight:700}
@@ -97,7 +97,7 @@
 <label class="add line"><input type="checkbox" value="omelets" checked><span>Omelets<small>Made to order, the way each of you likes them</small></span></label>
 <label class="add line"><input type="checkbox" value="pastries"><span>Pastries<small>Warm from the galley</small></span></label>
 <label class="add line"><input type="checkbox" value="fruit"><span>Seasonal fruit<small>Whatever is best that week</small></span></label>
-<label class="add line"><input type="checkbox" value="fruit tarts"><span>Fruit tarts<small>Strawberries, blueberries and cream</small></span></label>
+<label class="add line"><input type="checkbox" value="fruit tarts"><span>Fruit tarts<small>Strawberry, raspberry and blueberry</small></span></label>
 </div>
    <p id="drink">To drink</p><div role="group" aria-labelledby="drink">
 <label class="add line"><input type="checkbox" value="Aperol spritz" checked><span>Aperol spritz<small>To start, or all morning</small></span></label>
@@ -156,29 +156,18 @@ const $=id=>document.getElementById(id);
 const list=a=>new Intl.ListFormat('en-US').format(a),cap=t=>t[0].toUpperCase()+t.slice(1);
 /* the closing button opens the reservation form with these choices written in */
 const request=(occ,trip)=>$('book').href='index.html?'+new URLSearchParams({dest:'seattle',occ,trip})+'#contact';
-/* the dishes, drawn from above on a 200 by 200 plate */
-const dot=(x,y,r,f,more='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${more}/>`;
-const plate=dot(100,100,97,'#fff')+dot(100,100,70,'#eef4f2','stroke="#d5e2de" stroke-width="2"');
-/* an orange slice: the dashes of one fat ring are its segments */
-const slice=(x,y,r)=>dot(x,y,r,'#ff9838')+dot(x,y,r*.86,'#ffe2b0')+`<circle cx="${x}" cy="${y}" r="${r*.4}" fill="none" stroke="#ffab45" stroke-width="${r*.72}" stroke-dasharray="${r*.27} ${r*.044}"/>`;
-const glass=fill=>dot(100,100,96,'#fff','fill-opacity=".75" stroke="#c3d8d3" stroke-width="5"')+dot(100,100,80,fill);
-const croissant=(x,y,a)=>{const arc='d="M-32 16A35 35 0 0 1 32 16"';return `<g transform="translate(${x} ${y}) rotate(${a})" fill="none" stroke-linecap="round"><path ${arc} stroke="#b96f2e" stroke-width="32"/><path ${arc} stroke="#e3a155" stroke-width="27"/><path ${arc} stroke="#c98239" stroke-width="27" stroke-linecap="butt" stroke-dasharray="3 12"/></g>`};
-const berry=(x,y,r=10)=>dot(x,y,r,'#3b4c87')+dot(x,y,r*.36,'#27345f');
-const straw=(x,y,a,k=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><path d="M0-18C14-18 18-6 12 6 8 14 4 18 0 20-4 18-8 14-12 6-18-6-14-18 0-18z" fill="#e04a3a"/><path d="M0-10C7-10 9-3 6 4 4 8 2 10 0 11-2 10-4 8-6 4-9-3-7-10 0-10z" fill="#f48a74"/></g>`;
-const tart=(x,y)=>dot(x,y,33,'#d7964f')+dot(x,y,32,'none','stroke="#bd7a36" stroke-width="5" stroke-dasharray="5 5"')+dot(x,y,26,'#fff0cf')+[0,72,144,216,288].map(a=>straw(x+15*Math.sin(a*Math.PI/180),y-15*Math.cos(a*Math.PI/180),a+180,.62)).join('')+berry(x,y,7);
-const kiwi=(x,y)=>dot(x,y,21,'#7d5a35')+dot(x,y,19,'#9ccb52')+dot(x,y,7,'#f3f6d2')+dot(x,y,11,'none','stroke="#2e3a1c" stroke-width="3" stroke-dasharray="1.6 4.2"');
-/* each dish: centre and width on the table in percent, its turn in degrees, the drawing */
+/* each dish is a photo taken from above and cut out: its centre and width on the table in percent, its turn in degrees */
 const dishes={
- omelets:[29,29,36,-8,plate+'<path d="M38 108C36 66 92 42 138 60C166 71 172 98 154 110C120 134 66 136 38 108z" fill="#ffcb52"/><path d="M38 108C60 92 112 84 160 102C150 128 68 138 38 108z" fill="#ffdd85"/><path d="M62 78c14-9 28-13 44-13M118 74c12 2 20 6 26 12M76 120c22 5 40 3 56-3" fill="none" stroke="#e39d33" stroke-width="6" stroke-linecap="round" opacity=".7"/><path d="M82 92l10-5M104 99l9 5M126 92l9-6M70 106l10 3M112 82l3-9M140 104l8-3M94 112l9-3" stroke="#3d8150" stroke-width="4" stroke-linecap="round"/>'+dot(120,146,13,'#e04a3a')+dot(120,146,8,'#f48a74')+dot(94,150,12,'#e04a3a')+dot(94,150,7,'#f48a74')],
- pastries:[71,28,35,6,plate+croissant(72,78,-24)+croissant(132,88,38)+croissant(96,138,176)],
- fruit:[29,74,33,0,dot(100,100,97,'#2b6a6a')+dot(100,100,84,'#1c5051')+slice(70,66,28)+kiwi(124,62)+straw(98,100,20,1.2)+straw(62,118,-30,1.15)+kiwi(88,146)+straw(140,104,64,1.2)+slice(132,140,24)+[[100,64],[92,78],[46,92],[112,122],[156,80],[110,164],[60,146],[158,122]].map(b=>berry(...b)).join('')],
- 'fruit tarts':[71,74,35,-4,plate+tart(100,62)+tart(62,124)+tart(138,124)],
- 'Aperol spritz':[50,51,14,0,glass('#ff6a35')+'<g fill="#fff" fill-opacity=".42" stroke="#fff" stroke-opacity=".6" stroke-width="3"><rect x="50" y="52" width="46" height="46" rx="8" transform="rotate(-16 73 75)"/><rect x="66" y="108" width="44" height="44" rx="8" transform="rotate(22 88 130)"/></g>'+slice(134,94,38)],
- champagne:[50,11,12,0,glass('#f4d67c')+dot(100,100,58,'#fbe7a6')+[[74,82,6],[112,70,5],[128,104,7],[92,118,5],[108,138,6],[70,112,4],[100,94,4]].map(([x,y,r])=>dot(x,y,r,'#fff')).join('')],
- mimosas:[86,51,12.5,0,glass('#ffae33')+dot(100,100,60,'#ffc461')+slice(100,100,40)],
- espresso:[50.5,89,13,24,dot(100,100,97,'#fff')+dot(100,100,74,'#e4eeeb')+'<rect x="150" y="90" width="42" height="20" rx="10" fill="#fff" stroke="#cfdeda" stroke-width="3"/>'+dot(100,100,60,'#fff','stroke="#cfdeda" stroke-width="3"')+dot(100,100,49,'#5a3420')+dot(100,100,41,'#a56c3b')+'<path d="M76 96c12-14 34-16 46-4" fill="none" stroke="#d6a36b" stroke-width="7" stroke-linecap="round"/>']};
+ omelets:[29,28,37,-8,'omelets'],
+ pastries:[71,28,37,6,'pastries'],
+ fruit:[29,74,37,0,'fruit'],
+ 'fruit tarts':[71,74,37,-4,'tarts'],
+ 'Aperol spritz':[50,51,14.5,0,'spritz'],
+ champagne:[50,11,12,0,'champagne'],
+ mimosas:[86,51,13,0,'mimosas'],
+ espresso:[50,89,14,100,'espresso']};
 const boxes=[...$('carte').querySelectorAll('[type=checkbox]')];
-$('linen').innerHTML=boxes.map(b=>{const [l,t,w,r,art]=dishes[b.value];return `<div class="setting" style="--l:${l}%;--t:${t}%;--w:${w}%;--r:${r}deg"><svg viewBox="0 0 200 200">${art}</svg></div>`}).join('');
+$('linen').innerHTML=boxes.map(b=>{const [l,t,w,r,art]=dishes[b.value];return `<div class="setting" style="--l:${l}%;--t:${t}%;--w:${w}%;--r:${r}deg"><img src="assets/brunch-${art}.webp" alt="" width="640" height="640"></div>`}).join('');
 const settings=[...$('linen').children];
 const lay=()=>{const on=part=>boxes.filter(b=>b.checked&&b.closest('[role=group]').getAttribute('aria-labelledby')===part).map(b=>b.value);
  boxes.forEach((b,i)=>settings[i].classList.toggle('on',b.checked));
