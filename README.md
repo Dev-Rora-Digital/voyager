@@ -10,7 +10,7 @@ Website mockup for Voyager, a luxury superyacht charter in the Pacific Northwest
 - `lake-washington-tour.html`: the route is timed from the distances on its map at 7 knots in the canal and 10 on the lake, plus the minutes at each stop in `pause`. Edit those to match how the captain runs it.
 - `about.html`: turn the wind around Sucia Island and the yacht moves to a calm bay. The bays and their words are in `bays` at the top of its script; the shoreline itself decides which one is sheltered. It opens on the live wind at Friday Harbor from the National Weather Service (`api.weather.gov`, no key), or a southeast wind if that cannot be reached.
 - The mega menu: one list at the top of `site.js` fills the header panels and the phone menu. Add a new page there once.
-- `portal.html`: a sample guest portal. It has no login and its data is made up; the lists are at the top of its script.
+- `portal.html`: a sample guest portal. Its links are hidden for now by the last line of `site.css`; the page still opens at its address. It has no login and its data is made up; the lists are at the top of its script.
 - `site.css`, `site.js`: styles, header and menu shared by every page. The header, menu and footer HTML is repeated in each file except the portal, so change it in every page.
 - Destinations, decks and occasions are lists at the top of the script in `index.html`; edit them there.
 - The footer: the sky over Lake Union is drawn by the end of `site.js` from Seattle's real time, sunrise and sunset. `plans` there lists which cruise it suggests at each hour.

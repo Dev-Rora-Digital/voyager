@@ -176,3 +176,6 @@ main>section:first-of-type>:is(img,video){animation:settle 1.8s var(--ease) back
 
 @media(max-width:350px){.btn{white-space:normal}.say{font-size:21px}.logo img{display:none}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* the guest portal is hidden for now: delete this line to show its links in every header, menu and footer again */
+li:has(>a[href="portal.html"]),a[href="portal.html"]{display:none!important}
