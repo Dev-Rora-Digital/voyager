@@ -91,3 +91,14 @@ stuart-island.webp           <- https://static.wixstatic.com/media/416ad0_1835fd
 rate card                    <- https://static.wixstatic.com/media/416ad0_c66aca832ce94c1e99901ae9d6e3cd4f~mv2.jpeg
 # Shoreline in lake-washington-tour.html, simplified from OpenStreetMap, (c) OpenStreetMap contributors, ODbL. Keep the credit on the page
 lake map                     <- https://www.openstreetmap.org/copyright
+# Stock photos for the table in champagne-brunch.html, cut out. Free under the Unsplash License, read 2026-12-17
+brunch-omelets.webp          <- https://unsplash.com/photos/ivFdoHieX08
+brunch-pastries.webp         <- https://unsplash.com/photos/lOAibPIy8WA
+brunch-fruit.webp            <- https://unsplash.com/photos/h4XEpzG4Y-I
+brunch-tarts.webp            <- https://unsplash.com/photos/K8z5FJUay74
+brunch-spritz.webp           <- https://unsplash.com/photos/JjGLEN7T8xI
+brunch-champagne.webp        <- https://unsplash.com/photos/S2OCc7a67H4
+brunch-mimosas.webp          <- https://unsplash.com/photos/bxVau3z64kU
+brunch-espresso.webp         <- https://unsplash.com/photos/Ae6BaCsQZeg
+# Map in about.html: Sucia Island's shoreline, simplified from OpenStreetMap, (c) OpenStreetMap contributors, ODbL. Keep the credit on the page
+yacht-above.webp             <- wedding-aerial.webp, cut out and turned bow up

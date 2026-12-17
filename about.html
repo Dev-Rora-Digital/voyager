@@ -13,26 +13,103 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
-.open{position:relative;min-height:min(86svh,820px);display:grid;align-content:end;padding-top:140px;isolation:isolate;overflow:hidden}
-.open>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.open::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(12,36,39,.55),rgba(12,36,39,.1) 30%,rgba(12,36,39,.94))}
-.open h1{max-width:9ch}
-.story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
-.story div{display:grid;gap:18px}
-.story p{max-width:60ch;color:#c6dad6}
-.story .big{font:400 clamp(24px,2.5vw,34px)/1.35 Marcellus,serif;color:var(--foam)}
-.story img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
-@media(max-width:860px){.story{grid-template-columns:1fr}.story img{aspect-ratio:3/2}}
-.care{--ring:#0c2427;background:var(--mist);color:var(--deep)}
-.care .lede{color:#35565a}
-.care li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px clamp(24px,5vw,80px);padding:24px 0;border-top:1px solid #a9c3bd}
-.care li p{max-width:60ch;color:#2c4d51}
-@media(max-width:760px){.care li{grid-template-columns:1fr}}
-.prizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,64px)}
-.prizes h2{grid-column:1/-1}
-.prizes h3{font-size:25px;margin-bottom:8px}.prizes p{color:#c6dad6}
-@media(max-width:760px){.prizes{grid-template-columns:1fr}}
-.deal{display:grid;gap:12px;justify-items:start;padding-top:0}.deal h2{font-size:clamp(28px,3vw,42px)}.deal p{color:#c6dad6}
+:root{--ink:#0c2427}
+/* opening: the yacht comes straight at you, with the words in the water under her bow */
+.hail{min-height:clamp(560px,100svh,1000px);display:grid;align-content:end;justify-items:center;gap:clamp(14px,1.8vw,24px);padding-block:96px clamp(36px,5vw,64px);text-align:center;isolation:isolate;overflow:hidden}
+.hail>img{position:absolute;z-index:-2;inset:-15% 0 auto;width:100%;height:100%;object-fit:cover;object-position:48% 50%}
+.hail::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(12,36,39,.6),transparent 22%,transparent 46%,rgba(12,36,39,.78) 70%,var(--deep) 85%)}
+.hail h1{max-width:12ch;font-size:clamp(50px,8.4vw,124px);line-height:.96;letter-spacing:-.025em}
+.hail p{font-size:clamp(18px,1.6vw,21px);max-width:46ch;color:#d5e5e1}
+
+/* the wind: turn it, and she moves to the calm side of the island */
+.wind{--ring:var(--ink);--mark:#c4451d;background:var(--mist);color:var(--deep);display:grid;grid-template:"ask rose" auto "stay rose" 1fr/minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,3.6vw,52px) clamp(32px,5vw,80px);padding-block:clamp(64px,7vw,104px)}
+.ask{grid-area:ask;display:grid;gap:18px;align-self:end}
+.ask .lede{color:#2c4d51}
+.stay{grid-area:stay;align-self:start;padding-top:clamp(22px,2.4vw,32px);border-top:1px solid #a9c3bd}
+.stay h3{font-size:clamp(38px,4.6vw,64px);margin:4px 0 12px}
+.stay #from{font-weight:700;color:#a93a17}
+.stay #why{max-width:42ch;min-height:4.8em;color:#2c4d51}
+.real :empty{display:none}
+.real{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;min-height:44px;font-size:16px;color:#2c4d51}
+.real button{min-height:44px;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.rose{grid-area:rose;position:relative;align-self:center;justify-self:center;width:min(100%,86svh);aspect-ratio:1}
+.rose canvas{position:absolute;inset:9.155%;width:81.69%;height:81.69%;border-radius:50%;background:radial-gradient(#2b6a6a,#1d5155 70%,#174449)}
+.rose svg{position:relative;width:100%;height:100%;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rose text{font:700 19px Manrope,sans-serif;fill:#2c4d51;text-anchor:middle;dominant-baseline:central}
+.rose .bay{font:600 15px Manrope,sans-serif;fill:var(--foam);text-anchor:start;paint-order:stroke;stroke:#1d5155;stroke-width:5px;stroke-linejoin:round;transition:fill .3s}
+.rose .bay.on{fill:#ffb59c}
+.rose .land{fill:var(--mist);stroke:#9dc4bb;stroke-width:5;stroke-opacity:.5;paint-order:stroke;stroke-linejoin:round}
+.rose .track{fill:none;stroke:var(--coral);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:.1 8;opacity:0;transition:opacity .6s}
+.rose .track.on{opacity:1}
+.grip{cursor:grab;touch-action:none}
+.grip:active{cursor:grabbing}
+.grip .dot{fill:var(--mark);stroke:var(--mist);stroke-width:5;transition:r .35s var(--ease)}
+.grip path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.grip:hover .dot{r:32px}}
+.rose input{position:absolute;inset:auto auto 0 50%;width:1px;height:1px;opacity:0;pointer-events:none}
+.rose input:focus-visible~svg .dot{stroke:var(--ink)}
+.credit{grid-column:1/-1;font-size:15px;color:#3b5a5d}
+.credit a{display:inline-block;padding-block:6px}
+@media(max-width:600px),(max-width:860px) and (orientation:portrait){
+ .wind{grid-template:"ask" "rose" "stay" "note"/minmax(0,1fr);gap:12px;padding-top:48px}
+ .ask{gap:12px}
+ .rose{width:min(100% + 12px,66svh,620px)}
+ .stay{padding:0;border:0}.stay h3{margin-top:0}.stay #why{min-height:0;max-width:none}
+}
+@media(max-width:560px),(max-height:480px){.rose text{font-size:25px}.rose .bay{font-size:22px}.grip .dot{r:34px}}
+
+/* the captain */
+.crew{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.crew>img{width:100%;height:auto;aspect-ratio:4/5;max-height:86svh;object-fit:cover;object-position:46% 50%;border-radius:6px}
+.crew h2+p{margin:20px 0 clamp(28px,3vw,44px);max-width:52ch;color:#c6dad6}
+.crew li{padding:20px 0;border-top:1px solid #2a4d50}
+.crew h3{font-size:clamp(23px,2vw,28px);margin-bottom:6px}
+.crew li p{max-width:52ch;color:#c6dad6}
+@media(max-width:860px){.crew{grid-template-columns:1fr}.crew>img{aspect-ratio:3/2;object-position:50% 50%}}
+
+/* quiet: she lies on the line between air and water. The generators ring through the sea until you turn them off, then the orcas come in */
+.quiet{padding-block:0 var(--pad);isolation:isolate;overflow:hidden}
+.quiet::before{content:"";position:absolute;z-index:-2;inset:var(--line) 0 0;background:linear-gradient(#2b6a6a,#1a4b4e 30%,#12383d 58%,var(--deep))}
+.quiet{--line:clamp(300px,25vw,380px);--ship:clamp(270px,42vw,600px)}
+.quiet h2{position:absolute;top:calc(var(--line) - 36px);transform:translateY(-100%);max-width:9ch}
+.ride{position:absolute;right:var(--gut);top:calc(var(--line) - var(--ship)*.352);width:var(--ship);animation:ride 7s ease-in-out infinite alternate}
+.ride img{width:100%;height:auto}
+@keyframes ride{from{transform:translateY(2px) rotate(-.2deg)}to{transform:translateY(-2px) rotate(.25deg)}}
+.hum{position:absolute;z-index:-1;inset:var(--line) 0 0;overflow:hidden;transition:opacity 1.2s}
+.hum i{position:absolute;right:calc(var(--gut) + var(--ship)*.62);top:0;width:min(1500px,170vw);aspect-ratio:1;margin:calc(min(1500px,170vw)/-2) calc(min(1500px,170vw)/-2) 0 0;border:3px solid #ffb59c;border-radius:50%;opacity:0}
+.loud .hum i{animation:hum 4s linear infinite}
+.hum i:nth-child(2){animation-delay:-.8s!important}.hum i:nth-child(3){animation-delay:-1.6s!important}.hum i:nth-child(4){animation-delay:-2.4s!important}.hum i:nth-child(5){animation-delay:-3.2s!important}
+@keyframes hum{from{transform:scale(.05);opacity:.75}to{transform:scale(1);opacity:0}}
+.quiet:not(.loud) .hum{opacity:0}
+.hush{padding-top:calc(var(--line) + clamp(40px,5vw,76px));max-width:min(430px,42vw);min-height:calc(var(--line) + clamp(430px,44vw,620px))}
+.hush .btn{margin:24px 0 20px}
+.hush p{font-size:clamp(17px,1.5vw,19px)}
+.hush p+p,.hush output{display:block;color:#d5e5e1;min-height:4.8em}
+.pod{position:absolute;right:var(--gut);top:calc(var(--line) + clamp(70px,8vw,120px));width:clamp(300px,46vw,640px);transition:transform 3.6s cubic-bezier(.22,.7,.2,1),opacity 1.6s}
+.pod svg{width:100%;height:auto;overflow:visible}
+.pod g>g{animation:swim 6s ease-in-out infinite alternate}
+.pod g:nth-child(2)>g{animation-delay:-2.2s}.pod g:nth-child(3)>g{animation-delay:-4s}
+@keyframes swim{from{transform:translate(6px,-5px) rotate(-1.2deg)}to{transform:translate(-8px,6px) rotate(1.4deg)}}
+.loud .pod{transform:translate(70vw,60px);opacity:0}
+.care h3{font-size:clamp(28px,3vw,42px);margin-bottom:10px}
+.care ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,60px) clamp(32px,6vw,96px)}
+.care p{max-width:44ch;color:#c6dad6}
+@media(max-width:700px){
+ .quiet{--line:clamp(236px,56vw,390px);--ship:min(82vw,520px)}
+ .quiet h2{top:0;transform:none}
+ .ride{right:calc(var(--gut)*.4)}
+ .hush{min-height:0;max-width:none}
+ .pod{position:relative;right:auto;top:auto;width:100%;margin:28px 0 76px}
+ .care ul{grid-template-columns:1fr;gap:30px}
+}
+
+/* what others say: the achievement first, then who gave it */
+.known{--ring:var(--ink);background:var(--mist);color:var(--deep);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px clamp(32px,6vw,96px)}
+.known h2{font-size:clamp(32px,3.8vw,52px);max-width:9ch}
+.known li{padding:22px 0;border-top:1px solid #a9c3bd}
+.known li:last-child{border-bottom:1px solid #a9c3bd}
+.known p{color:#2c4d51;margin-top:6px}
+@media(max-width:860px){.known{grid-template-columns:1fr}.known h2{max-width:none}}
 </style>
 </head>
 <body>
@@ -79,27 +156,64 @@
 </dialog>
 
 <main>
-<section class="open"><img src="assets/wake.jpg" alt="Voyager under way between forested shores" width="1920" height="1080"><h1>We know this coast by heart</h1></section>
-<section class="story">
- <div><p class="big">Our crew has logged more than 100,000 nautical miles, from Puget Sound to Glacier Bay and the fjords of Southeast Alaska.</p>
- <p>Your captain holds a 200-ton Master license from the U.S. Coast Guard and has sailed these waters in person. That is how we know which coves are sheltered tonight, which harbor does the best breakfast and when the tide opens a way through.</p>
- <p>Most of the photos you see were taken on our own trips and our guests’ charters.</p>
- <a class="more" href="yacht.html">Meet the yacht <svg class="icon"><use href="#i-go"/></svg></a></div>
- <img src="assets/pilothouse.jpg" alt="Voyager’s pilothouse and bow" width="1290" height="860" loading="lazy">
+<section class="hail"><img src="assets/wake.jpg" alt="Voyager under way between forested shores, her wake spreading behind her" width="1920" height="1080" fetchpriority="high"><h1>We know this coast by heart</h1><p>Our crew has logged more than 100,000 nautical miles, from Puget Sound to Glacier Bay.</p></section>
+
+<section class="wind" id="wind">
+ <div class="ask"><h2>Where would we anchor tonight?</h2><p class="lede">It depends on the wind. Turn it around Sucia Island, in the San Juans, and Voyager moves to the calm side.</p></div>
+ <div class="rose" id="rose">
+  <canvas aria-hidden="true"></canvas>
+  <input type="range" min="0" max="360" step="5" value="135" aria-label="Where the wind comes from, in degrees">
+  <svg viewBox="-284 -284 568 568" aria-hidden="true">
+   <path class="land" d="M-8 1l-6-3-1-3-3-1 2 10 5 3 7 9 7 1 2-2 0-2-3-1-1-3zM109 90l-1-3-2 1-2-4-6-2 1-1-30-24-8-5-4 0-2-2-2 0-5-2-1-6 2-1-3 0-7-10-8-3-2-4-17-9-3 1-1 4 3 7 10 10 11 7 11 4 3 4 4 0-1 4 3 4 21 17 13 6 6 2 6 4 8 2 5 4 5-1-1-2zM99-73l2 3 2-3-2-3zM67 23l12 14 3 2 4-1 4 2 3 6 5 3 6 7 4 1 17 15 12 6 8 7 4 1 0 3 4 0 3 4 5 0 2-4-2-2-4 0 2-2-22-18 1-1 1 1 4 0-5-5-6-5-2 0-5-7-12-9 0 1 0-2-8-6-2-4-4 0 0-4-10-10-16-6-3 1-6-3-3 1 1-4-5-2 0 7 3 1 0 5zM-85-89l-2 0-7-5 5-11 6-1 6-3-1-1 5-1-1-1 3-3 15-1 4 3 3 8 4 1-1 3 1 2 8 2 3 2 8 3 6 3 11-1 6 3 11-3 2 2 3-1 3 2 2-1 8 1 1-1 5 3 4-2 5 2 2 3 3 0-1-2 3-2 2 2 4-1 2 1 3 2-1 2 6 4 1-3 1-1 3 3 0-2 3-2 2 1 4-3 6 5-2 3 6 2 2-2 6 5 1-1 2-6-3-1 0-3-1-1-2 5-2 0-3-4-4-3-1-7 4-7 7 2 5 0 1-1-1-1 2 0-3-2 2 0-1-3-9-6-5-1-6-4-7-1 0-2-7-5-41-19-23-3-6-4-22-1-9-2-4 2-8-2-11 5-1 5-3 2-4-4-8-3-28 1-22 5-8 5-14 14-7 7-2 6-4 5-1 8-2 1-4 9 2 3 4-2-1 4-1-1-3 4 0 1 2 0 2-3 1 2 1 10-3 5 3-2 3-9 5-4 10-15 3-2 8 4 8 7 2 4-1 1 4 10-1 3 3-1 2 6-1 3-5-1-3 3 2 9-1 3 2 4 3 18-14 11-13-10-2-3-10-9 0-3-3-4-5-3-4 2 2 4-2 9 6 9-1 3 1-1 4 7 12 17 9 7 11 14 7 6 4 7 5 5 7 7 4 1 1 3 4-1 9 8 13 0 2 3-1 11-9 12-5 1-8-5-16-5-8 1 11 13 16 4 3-2 3 2 8-5 7-1 19 7 15 11 7 10 1 5 3 3 13 8 2 4 0-2 14 8 13 4-1-2 3-2 12-8-31-19-18-14-18-4-15-8-16-12 3-13 2-2 4 0 4-5 6 6 8-4 8 4 1 3 0 2 4 2 4-5-6-10 2-2 8-3 21 12 16 12 18 12 1 4-2 2-4 1-22-12-2 1 0 4 7 5 5-1 3 7 6 5 4-1 3 4 2 0 1 3 27 18 10 3 7 1 3-2-2-2-42-27-1-2 4-7 3 0 10 9 22 11 12 8 23 8 10-2 0-2 2 0-2-5-44-29-15-8-14-12-25-14-15-15-5-2-7-6-8-3-25-19-2 0-31-29-6-3-5-6-2 3-5-3-6-7-1-5-3-1 1-4-8 3-3-3 2-20 3-3 3 3 1-2 1-5 3-1 4-8-2-5 5-6zM45-70l2 3 5 0-4-3zM190-56l-4-6 2-2-2-5-2 0 0 1-3-4-5 1-4-6-5 0-1-3-4 0-6-3-1 3-2-3-4 0-5-2-1-2-3-2-3 1-1-2-2-1-1 1-2-2-10-2-2 2-3-4-8-2-1 1 2 3-2-1 0 3 3 2 12 4 4 3 5 1 4 3 32 13 1 3 2-1zM105-69l3 3 0-2zM-144 68l1 7 6-5 6-16-1-4-7-9-12-7-4-1-12 6-3 0-7-8-15 6 7 5 17 1 9 5 6 5zM112-68l6 5 3-3 3 0 0-3-2 2 1-3-2-3-6-1-4 1-2-2-2 1 3 3 2-1 1 2-1 0zM-12 77l0 4 2 2 2 5 2 1 1-2 2-1 3-2-1-3-6-4-4-1z"/>
+   <path class="track"/>
+   <text class="bay" data-bay="echo" x="36" y="-38">Echo Bay</text><text class="bay" data-bay="shallow" x="-216" y="-6">Shallow Bay</text><text class="bay" data-bay="fossil" x="-74" y="172">Fossil Bay</text>
+   <image class="boat" href="assets/yacht-above.webp" x="-11.75" y="-35" width="23.5" height="70"/>
+   <text y="-268">N</text><text x="268">E</text><text y="268">S</text><text x="-268">W</text>
+   <g class="grip"><circle r="44" cy="-232" fill="transparent"/><circle class="dot" r="28" cy="-232"/><path d="M0-243v22M-9-230l9 10 9-10"/></g>
+  </svg>
+ </div>
+ <div class="stay"><div aria-live="polite"><p id="from">Wind from the southeast</p><h3 id="bay">Shallow Bay</h3><p id="why">The island stands between you and the wind. The bay opens west, so dinner comes with the sunset.</p></div>
+  <p class="real"><span id="real">Drag the orange arrow to turn the wind.</span> <button id="back" hidden>Back to the real wind</button></p></div>
+ <p class="credit">A sketch, not a chart for navigation. On the night your captain also weighs the tide, the depth and who is already there. Shoreline © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
 </section>
-<section class="care"><div class="head"><h2>Leaving it as we found it</h2><p class="lede">This coast is the reason people come. Here is what we do to protect it.</p></div><ul>
-<li><h3>Silent nights</h3><p>A large lithium battery bank lets us turn the generators off for more than 12 hours a day. It is quieter for you, and for the sea life around us.</p></li>
-<li><h3>Less waste on board</h3><p>We have cut out nearly all single-use plastic, we compost and recycle, and our menus are plant-based and local where possible.</p></li>
-<li><h3>Offsets for every trip</h3><p>We run at fuel-efficient speeds and buy carbon offsets through Cool Effect for each voyage.</p></li>
-<li><h3>Trees and whales</h3><p>We have planted nearly 20,000 trees through The Nature Conservancy, and we support Wild Orca’s work for the Southern Resident killer whales.</p></li>
-<li><h3>$455,000 and counting</h3><p>Given to conservation and community causes, including through charter trips auctioned for local nonprofits.</p></li>
+
+<section class="crew">
+ <img src="assets/pilothouse.jpg" alt="Voyager at anchor beneath a forested shore, her helm behind dark glass" width="1290" height="860" loading="lazy">
+ <div><h2>Your captain has been there</h2><p>Your captain holds a 200-ton Master license from the U.S. Coast Guard and has sailed these waters in person. Ask which harbor does the best breakfast, or when the tide opens a way through.</p>
+ <ul>
+  <li><h3>They can marry you</h3><p>On deck, in full dress uniform.</p><a class="more" href="weddings-engagements.html">Weddings and engagements <svg class="icon"><use href="#i-go"/></svg></a></li>
+  <li><h3>They can help you find your own yacht</h3><p>Our captains also help people buy and sell.</p><a class="more" href="brokerage.html">Yacht brokerage <svg class="icon"><use href="#i-go"/></svg></a></li>
+  <li><h3>They were there for the photos</h3><p>Most of the pictures you see were taken on our own trips and our guests’ charters.</p></li>
+ </ul></div>
+</section>
+
+<section class="quiet" id="quiet">
+ <h2>Quiet enough for orcas</h2>
+ <div class="hum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="ride"><img src="assets/vessel.webp" alt="Voyager at anchor, seen from the side" width="1629" height="617" loading="lazy"></div>
+ <div class="hush"><p>A large lithium battery bank lets us turn the generators off for more than 12 hours a day.</p>
+  <button class="btn" id="gen" hidden>Turn the generators off</button>
+  <output id="heard">Orcas find their food by sound. A quiet yacht is better company for them, and a better night’s sleep for you.</output></div>
+ <div class="pod" aria-hidden="true"><svg viewBox="0 0 640 330"><defs><g id="orca">
+  <path fill="#081d20" d="M3 63C8 49 30 38 60 33c22-4 44-5 63-5 6-17 13-38 29-56 2 4-1 14 0 26 1 13 5 24 12 33 34 6 66 17 94 27 13-2 26-9 41-11-5 8-12 14-19 18 8 4 14 12 15 22-13-6-27-12-41-14-34 10-66 18-102 21-48 4-104 2-133-12C8 77 2 70 3 63z"/>
+  <path fill="#081d20" d="M84 84c2 17 14 33 34 41 4-13-2-31-14-43z"/>
+  <path fill="#a9c8c3" d="M7 70c18 9 48 11 76 13 32 2 60 2 80-5 12-5 24-9 40-8-9 8-18 13-29 17-48 7-112 6-142-5-12-3-22-6-25-12z"/>
+  <path fill="#a9c8c3" d="M37 51c7-7 21-11 31-7 1 6-9 11-19 12-6 1-13 0-12-5z"/>
+  <path fill="#3d6b6e" d="M166 36c14 2 26 6 35 12-14 2-28-2-35-12z"/></g></defs>
+  <g transform="translate(30 60)"><g><use href="#orca"/></g></g><g transform="translate(330 150) scale(.86)"><g><use href="#orca"/></g></g><g transform="translate(196 218) scale(.5)"><g><use href="#orca"/></g></g></svg></div>
+ <div class="care"><ul>
+  <li><h3>Research on wild orcas</h3><p>We support Wild Orca’s work for the Southern Resident killer whales.</p></li>
+  <li><h3>Nearly 20,000 trees</h3><p>Planted through The Nature Conservancy. We buy carbon offsets for every voyage too, through Cool Effect.</p></li>
+  <li><h3>$455,000 given</h3><p>To conservation and community causes, including charter trips auctioned for local nonprofits.</p></li>
+  <li><h3>Almost no single-use plastic</h3><p>We compost and recycle on board, and menus are plant-based and local where possible.</p></li>
+ </ul></div>
+</section>
+
+<section class="known"><h2>Recognized for it</h2><ul>
+ <li><h3>Best Yacht Charter in America</h3><p>LUXlife, three years running, 2024 to 2026</p></li>
+ <li><h3>Excellence in maritime luxury</h3><p>Luxury Travel Guide, global award</p></li>
+ <li><h3>Exclusive yacht partner</h3><p>Four Seasons Hotel Seattle</p></li>
 </ul></section>
-<section class="prizes"><h2>Recognized for it</h2>
-<div><h3>LUXlife</h3><p>Best Yacht Charter in America, three years running, 2024 to 2026.</p></div>
-<div><h3>Luxury Travel Guide</h3><p>Global award for excellence in maritime luxury.</p></div>
-<div><h3>Four Seasons Hotel Seattle</h3><p>We are the hotel’s exclusive yacht partner.</p></div>
-</section>
-<section class="deal"><h2>Looking for a yacht of your own?</h2><p>Our captains also help people buy and sell.</p><a class="more" href="brokerage.html">Yacht brokerage <svg class="icon"><use href="#i-go"/></svg></a></section>
 <section class="invite"><h2>Come sailing with us</h2><a class="btn" href="index.html#contact">Plan your voyage <svg class="icon"><use href="#i-go"/></svg></a></section>
 </main>
 
@@ -121,5 +235,97 @@
 </footer>
 
 <script src="site.js"></script>
+<script>
+/* the wind over Sucia Island. The shoreline itself decides which bay is calm: from each anchorage we look upwind
+   and measure how far the wind has run over open water. Units are the map's: 112 to a kilometre, north up */
+{
+const $=s=>document.querySelector('#wind '+s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rose=$('.rose'),svg=$('svg'),canvas=$('canvas'),pen=canvas.getContext('2d'),dial=$('input'),grip=$('.grip'),boat=$('.boat'),track=$('.track'),back=$('#back'),R=232;
+/* at: where she lies. way: from there to the loop around the island. gate: where the way meets the loop */
+const bays={
+ echo:{name:'Echo Bay',at:[-39,-58],way:[[22,-41],[112,-25]],gate:6,why:'The island’s long north arm takes the wind. The bay faces east, so you wake up to Mount Baker.'},
+ shallow:{name:'Shallow Bay',at:[-137,-53],way:[[-168,-54]],gate:0,why:'The island stands between you and the wind. The bay opens west, so dinner comes with the sunset.'},
+ fossil:{name:'Fossil Bay',at:[11,110],way:[[58,143]],gate:9,why:'Two long fingers of rock keep the water flat, and the trail to the point starts at the dock.'}};
+const loop=[[-202,-56],[-190,-109],[-134,-165],[-34,-184],[90,-153],[196,-109],[213,-36],[202,54],[157,132],[84,166],[11,186],[-78,138],[-162,110],[-218,48]];
+const names=['north','northeast','east','southeast','south','southwest','west','northwest'];
+const name=d=>names[Math.round(d/45)%8],turn=(a,b)=>((b-a)%360+540)%360-180;
+
+/* the island as a grid: land or water */
+const grid=new OffscreenCanvas(2*R,2*R).getContext('2d');grid.translate(R,R);grid.fill(new Path2D($('.land').getAttribute('d')));
+const land=grid.getImageData(0,0,2*R,2*R).data;
+const ashore=(x,y)=>{const i=Math.round(x+R),j=Math.round(y+R);return i>=0&&j>=0&&i<2*R&&j<2*R&&land[(j*2*R+i)*4+3]>127};
+const reach=(x,y,deg)=>{const a=deg*Math.PI/180;for(let s=0;s<200;s+=3)if(ashore(x+Math.sin(a)*s,y-Math.cos(a)*s))return s;return 200};
+const exposed=(b,deg)=>[-30,-20,-10,0,10,20,30].reduce((sum,o)=>sum+reach(...bays[b].at,deg+o),0)/7;
+
+/* ripples: long where the wind has room to build them, gone in the lee */
+const ripples=[];
+for(let y=-R;y<R;y+=16)for(let x=-R;x<R;x+=16){const px=x+Math.random()*15,py=y+Math.random()*15;if(Math.hypot(px,py)<R+8&&!ashore(px,py))ripples.push({x:px,y:py,p:Math.random(),now:0,to:0})}
+
+let wind=135,lie='shallow',goal='shallow',trip=null,pos=bays.shallow.at,head=135,wait=0,seen=false,run=0,last=0,live=null,touched=false;
+const place=()=>boat.setAttribute('transform',`translate(${pos[0].toFixed(1)} ${pos[1].toFixed(1)}) rotate(${head.toFixed(1)})`);
+const route=(a,b)=>{const A=bays[a],B=bays[b],n=loop.length,ahead=(B.gate-A.gate+n)%n,step=ahead<=n/2?1:-1,ring=[];
+ for(let i=A.gate;;i=(i+step+n)%n){ring.push(loop[i]);if(i===B.gate)break}
+ const p=[A.at,...A.way,...ring,...B.way.toReversed(),B.at];
+ /* rounded corners: curve through the middle of each leg */
+ return `M${p[0]}`+p.slice(1,-1).map((q,i)=>`Q${q} ${(q[0]+p[i+2][0])/2} ${(q[1]+p[i+2][1])/2}`).join('')+`L${p.at(-1)}`};
+const sail=()=>{if(trip||goal===lie)return;
+ if(still){lie=goal;pos=bays[lie].at;head=wind;return place()}
+ track.setAttribute('d',route(lie,goal));const long=track.getTotalLength();
+ trip={to:goal,long,t0:performance.now(),time:Math.min(4200,1400+long*3.6)};track.classList.add('on')};
+const draw=(t,dt)=>{
+ const a=wind*Math.PI/180,dx=-Math.sin(a),dy=Math.cos(a),k=canvas.width/(2*R);
+ pen.setTransform(k,0,0,k,canvas.width/2,canvas.height/2);pen.clearRect(-R,-R,2*R,2*R);pen.strokeStyle='#dff0ec';pen.lineCap='round';
+ for(const r of ripples){r.now+=(r.to-r.now)*(still?1:Math.min(1,dt*3));r.p=(r.p+dt*(.25+r.now*.2))%1;
+  if(r.now<.06)continue;
+  const x=r.x+dx*(r.p-.5)*22,y=r.y+dy*(r.p-.5)*22,w=2+r.now*6.5;
+  pen.globalAlpha=r.now*.65*(still?.8:Math.sin(Math.PI*r.p));pen.lineWidth=.8+r.now*1.1;
+  pen.beginPath();pen.moveTo(x-dy*w,y+dx*w);pen.quadraticCurveTo(x+dx*w*.8,y+dy*w*.8,x+dy*w,y-dx*w);pen.stroke()}
+ if(trip){const u=Math.min(1,(t-trip.t0)/trip.time),s=(u<.5?2*u*u:1-2*(1-u)**2)*trip.long,p=track.getPointAtLength(s),q=track.getPointAtLength(Math.min(trip.long,s+10)),o=track.getPointAtLength(Math.max(0,Math.min(s,trip.long-10)));
+  pos=[p.x,p.y];head+=turn(head,Math.atan2(q.x-o.x,o.y-q.y)*180/Math.PI)*Math.min(1,dt*7);
+  if(u===1){lie=trip.to;trip=null;track.classList.remove('on');sail()}
+ }else head+=turn(head,wind+Math.sin(t/1900)*4)*Math.min(1,dt*2.2);
+ place()};
+const tick=t=>{draw(t,Math.min(.05,(t-last)/1000));last=t;run=seen?requestAnimationFrame(tick):0};
+
+const blow=deg=>{wind=(Math.round(deg)%360+360)%360;dial.value=wind;grip.setAttribute('transform',`rotate(${wind})`);
+ ripples.forEach(r=>r.to=Math.min(1,reach(r.x,r.y,wind)/130));
+ /* the roomiest bay that is calm enough, in the order they are listed; failing that, the calmest */
+ const all=Object.keys(bays);goal=all.find(b=>exposed(b,wind)<55)??all.reduce((a,b)=>exposed(b,wind)<exposed(a,wind)?b:a);
+ const put=(id,text)=>{const el=$(id);if(el.textContent!==text)el.textContent=text};
+ put('#from',`Wind from the ${name(wind)}`);put('#bay',bays[goal].name);put('#why',bays[goal].why);
+ svg.querySelectorAll('.bay').forEach(b=>b.classList.toggle('on',b.dataset.bay===goal));
+ dial.setAttribute('aria-valuetext',`${name(wind)}. Voyager anchors in ${bays[goal].name}`);
+ clearTimeout(wait);if(still){sail();head=wind;place();draw(0,0)}else wait=setTimeout(sail,300)};
+const say=()=>{$('#real').textContent=live&&!touched?`That is the real wind at Friday Harbor right now: ${live.knots} knots. Drag the arrow to turn it.`:live?'':'Drag the orange arrow to turn the wind.';back.hidden=!(live&&touched)};
+const choose=deg=>{touched=true;say();blow(deg)};
+
+const bearing=e=>{const b=svg.getBoundingClientRect();return Math.atan2(e.clientX-b.x-b.width/2,b.y+b.height/2-e.clientY)*180/Math.PI};
+let held=0,moved=false;
+grip.addEventListener('pointerdown',e=>{if(e.button)return;grip.setPointerCapture(e.pointerId);held=turn(bearing(e),wind);moved=true});
+grip.addEventListener('pointermove',e=>{if(grip.hasPointerCapture(e.pointerId))choose(bearing(e)+held)});
+/* or tap the side it should blow from. The click that ends a drag is not a tap */
+svg.addEventListener('click',e=>{if(moved)return moved=false;choose(bearing(e))});
+dial.addEventListener('input',()=>choose(+dial.value));
+back.addEventListener('click',()=>{touched=false;say();blow(live.deg);dial.focus({preventScroll:true})});
+
+const size=()=>{canvas.width=canvas.height=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio));if(still)draw(0,0)};
+new ResizeObserver(size).observe(canvas);
+blow(wind);
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!run&&!still){last=performance.now();run=requestAnimationFrame(tick)}}).observe(rose);
+/* tonight's wind, from the National Weather Service at Friday Harbor airport. Without it the arrow starts in the southeast */
+new IntersectionObserver((es,o)=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();
+ fetch('https://api.weather.gov/stations/KFHR/observations/latest').then(r=>r.ok?r.json():Promise.reject(r.status)).then(({properties:p})=>{
+  const deg=p.windDirection.value,knots=Math.round(p.windSpeed.value/1.852);
+  if(deg===null||!knots||Date.now()-Date.parse(p.timestamp)>3*36e5)return;
+  live={deg,knots};if(!touched)blow(deg);say()}).catch(()=>{})},{rootMargin:'400px'}).observe(rose);
+}
+
+/* the generators: loud until you turn them off */
+{
+const quiet=document.getElementById('quiet'),gen=document.getElementById('gen'),heard=document.getElementById('heard'),hush=heard.textContent;
+const set=loud=>{quiet.classList.toggle('loud',loud);gen.textContent=loud?'Turn the generators off':'Turn them back on';heard.textContent=loud?'Right now they are running, and the sound carries a long way under water.':hush};
+gen.hidden=false;set(true);gen.addEventListener('click',()=>set(!quiet.classList.contains('loud')));
+}
+</script>
 </body>
 </html>
